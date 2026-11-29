@@ -35,6 +35,17 @@ htmlcov/
 # mkdocs output
 /site
 
+# Paper draft: the PDF and by-products of `tectonic main.tex` in docs/paper
+docs/paper/*.pdf
+docs/paper/*.aux
+docs/paper/*.bbl
+docs/paper/*.blg
+docs/paper/*.out
+docs/paper/*.toc
+docs/paper/*.xdv
+docs/paper/*.synctex.gz
+docs/paper/*.tar.gz
+
 # Editors and macOS
 .idea
 **/.DS_Store

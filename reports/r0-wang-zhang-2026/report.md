@@ -114,7 +114,8 @@ reads "(9.6%)" for "(−9.6%)").
   0.71; 0.90 before the correction of 2026-11-07) ([sum] `detectability`). A one-sided 5% test needs about 1.13. The
   claimed edge of the best agent over 1/N (1.38 vs 1.10, a difference of 0.28)
   is far below this: the window cannot confirm or reject a Sharpe advantage of
-  that size, so rule 1 (no seed reaches the claimed value) is the only way a
+  that size (too strong for setup B; corrected 2026-11-29, see Corrections),
+  so rule 1 (no seed reaches the claimed value) is the only way a
   claim is rejected here.
 
 ## Results
@@ -220,7 +221,8 @@ Sharpe, so the one most favourable to the claims).
 15 DDPG runs is 40.5% (B, seed 3) and the best of all 75 DRL runs is 46.0%
 (SAC, B, seed 0; [sum] `pooled_75`), so no seed reaches the claimed value in any setup. DDPG's
 seed-mean annual return (A 24.6%, B 30.6%, C 16.2%) is below 1/N (29.7% / 29.7% /
-29.9%) in A and C and 0.9 points above it in B, and DDPG is not the agent with
+29.9%) in A and C and 0.96 points above it in B (0.9 before the correction of
+2026-11-29), and DDPG is not the agent with
 the highest seed-mean return in any setup (A: SAC 25.1%; B: SAC 38.5%; C: A2C
 25.1%).
 
@@ -270,9 +272,10 @@ above are the uncorrected ones.
 
 ### Observations that are not verdicts
 
-- *Setup A against B.* The rule sells everything on five sessions, 2020-03-17,
-  -20, -23, -24 and -25, in all 25 runs with the rule on; no run without the
-  rule has such a session (table above, [E]). That one difference moves the
+- *Setup A against B.* In all 25 runs with the rule on, equity is unchanged on
+  five sessions, 2020-03-17, -20, -23, -24 and -25, after the rule sold every
+  position at an earlier open (corrected 2026-11-29, see Corrections); no run
+  without the rule has such a session (table above, [E]). That one difference moves the
   measured exposure: beta against 1/N is 0.30–0.56 with the rule and 0.95–1.00
   without it, and the mean maximum drawdown is −17.2% to −19.0% (PPO −9.2%) with
   it and −27.0% to −29.0% without ([sum] `per_setup`). The paper's reported
@@ -329,8 +332,9 @@ above are the uncorrected ones.
 - A universe picked in 2021 from the largest companies: survivorship bias,
   which the paper discloses and we did not remove (the task is a re-test of the
   paper's setup, not a ranking).
-- Five seeds and one configuration per agent; no hyperparameter search by
-  either side that we can account for.
+- Five seeds and one configuration per agent on our side. On the authors'
+  side, the 2021 configurations were changed between sessions that were each
+  scored on the 2019–2020 test window (corrected 2026-11-29, see Corrections).
 - The setups differ from the paper in execution (next-open, fees) and, for C,
   in environment design, so a ◐ or ✗ says "does not reproduce under this
   setup", not "cannot be produced by any setup".
@@ -344,6 +348,121 @@ above are the uncorrected ones.
   pre-registration and in `.plan/lab-protocol.md`, now corrected there. The
   bootstrap standard error (0.69), the 1.13 threshold derived from it and
   every verdict are unchanged. Found while drafting the R2 pre-registration.
+- **2026-11-29, audit for arXiv v2.** The entries below dated 2026-11-29 come
+  from an audit of this report, made for arXiv v2 of the paper (P2.6), that
+  read the 2021 code in git history. The plan for v2 is `.plan/paper-v2.md`,
+  and its drafts are in `docs/paper/`. No verdict changes.
+  `preregistration.md` and `claims.json` are not edited. Sentences above that
+  were wrong as they stood are corrected in place and dated; the two universe
+  sentences, which state a rule the records do not settle, are kept and
+  answered in the universe entry below; the README was corrected the same day.
+- **2026-11-29, no L1 (banner; Deviation 2).** The paper's PDF gives no fill
+  timing or fees, but the 2021 notebooks behind Table 4 do: the share
+  environment of `2c4428f` fills at the decision session's close
+  (`git show 2c4428f:rl/env/env_stocktrading.py`), and
+  `rl_portfolio_trading.ipynb` charges 0.1% per side (cell 25,
+  `buy_cost_pct` and `sell_cost_pct` 0.001). An L1 run from that code was
+  possible, and this report did not make one. The notebooks left `main` on
+  2026-10-13 (`0feaad7`), the day before `preregistration.md` was written, and
+  remain only in git history; this report did not cite them.
+- **2026-11-29, hyperparameters (Deviation 4).** The hyperparameters behind
+  Table 4's trained-once rows are in cells 30–43 of
+  `rl_portfolio_trading.ipynb`, with 100,000 timesteps; DDPG, for example, uses
+  batch 128, buffer 10,000 and learning rate 0.0005. Between the sessions saved
+  at `3b608ce` and `848a611` (both 2021-06-01), the only configuration change
+  is the replay buffer of DDPG, TD3 and SAC, from 100,000 to 10,000, and the
+  earlier configurations had each been scored on 2019–2020. The 55.51% is the
+  single, unseeded DDPG run of the `848a611` session, the once-trained DDPG
+  that the paper calls "individually tuned".
+- **2026-11-29, the rule's footprint (Observations).** "The rule sells
+  everything on five sessions" was wrong in mechanism. A liquidation fills at
+  the next session's open (`rl/env/env_stocktrading.py`, `_execute`), so the
+  session that carries it still moves (the overnight change and the fees). The
+  five sessions of unchanged equity are cash sessions that follow earlier
+  liquidations, which the table does not list. The rule emptied the accounts
+  in at least five episodes. The first followed the signal of 2019-01-16: in
+  all 25 pairs, the A and B account values are identical through 2019-01-16 and
+  differ from 2019-01-17 on ([E]).
+- **2026-11-29, which setup copies the paper (Observations).** The
+  [INFERENCE] that setup B "may be the closer copy" is confirmed for the
+  notebook behind Table 4, which passes no turbulence threshold (cell 25; the
+  2021 environment's default is none). Setup A follows the 2021 training script
+  instead (`git show 2c4428f:rl/autotrain/training.py`) in its rule, its reward
+  scale of 1e-4, its 80,000 timesteps and its default hyperparameters; the
+  script's rule is a fixed threshold of 250, where setup A uses the 0.99
+  quantile. That script trains SAC alone on the Dow 30 list; it did not
+  produce Table 4.
+- **2026-11-29, DDPG against 1/N in setup B (Verdicts).** "0.9 points above"
+  is 0.96 points (30.616% against 29.66%, [sum] and [S]); corrected in place.
+- **2026-11-29, smallest detectable effect (Method).** The 0.69 standard error
+  and the 1.13 threshold are those of a single Sharpe ratio. The test this
+  report uses compares paired series, which is less noisy. Computed from [E]
+  with the same stationary bootstrap (2,000 resamples, mean block 8), the sd
+  of ΔSharpe against 1/N in B is 0.145 to 0.189 across the five agents, so a
+  one-sided 5% test needs 0.238 to 0.311, and the power against an edge of
+  0.28 is 0.44 to 0.61 (normal approximation). For B, "the window cannot
+  confirm or reject a Sharpe advantage of that size" was too strong. In A the
+  sd is 0.345 to 0.524. No verdict changes.
+- **2026-11-29, alpha (Sharpe against 1/N; Observations).** The alpha column
+  is annualised linearly, as 252 times the daily intercept
+  (`rl/bench/scoring.py`, `metrics`). The paper's alpha is compounded,
+  (1 + daily intercept)^252 − 1, as in empyrical 0.5.5, which the 2021 code
+  pins (`git show 2c4428f:requirements.txt`). SAC's 7.5% a year in B is 7.83%
+  compounded. As the table's note says, alpha, beta and *t* are those of the
+  seed-averaged series in A and B and means of per-seed values in C.
+- **2026-11-29, code behind the runs (Method).** The Method section describes
+  setups A and B from the repository's code, but [S] and [E] record no commit,
+  library versions or time, so the code that produced A and B is not identified;
+  `rl/model/models.py`, `rl/autotrain/training.py` and `rl/cli.py` have changed
+  since the per-run file was first committed (`fd538fa`, 2026-10-14). The [B]
+  records cite commit `68c03c7`, which does not contain `rl/bench`.
+- **2026-11-29, the PDF in `docs/` (banner; Claims).** The PDF is dated June 8,
+  2021, but it was typeset on 2026-09-24 (its PDF metadata) and committed that
+  day (`07110ca`). The 2021 version of the paper is a CS230 course report of
+  2021-06-04, which is not in this repository.
+- **2026-11-29, deviations not recorded above.** Four more differences from the
+  2021 setup apply to A and B. (a) DDPG and TD3 update once per environment
+  step under SB3 2.9, the version in `requirements.txt` and in the [B] records;
+  no code in `rl/` sets `train_freq` or `gradient_steps`, and the version used
+  for A and B is not recorded. Under SB3 0.11.0a4, pinned at
+  `git show 2c4428f:requirements.txt`, they collected one whole episode and then
+  made as many gradient steps as it had. (b) The share environment was changed
+  before these runs, by #65 (`40273a6`, 2026-10-06: fee-inclusive buys, a clean
+  reset) and #80 (`7ae5566`, 2026-10-11: next-open fills). (c) We evaluate
+  deterministic actions. The 2021 code calls `model.predict` with SB3 0.11.0a4's
+  default `deterministic=False`, so A2C, PPO and SAC traded sampled actions there;
+  DDPG's and TD3's actors are deterministic either way. (d) Price levels, and
+  with them the dollar value of the 100-share cap, differ from 2021. Rebuilt
+  from Yahoo's current history (this report's price file is not committed),
+  AMZN's prices are 20.0000 and NVDA's 40.1925 times lower than in 2021, so on
+  2019-01-02 the cap allowed $7,695.65 a session in AMZN against $153,913 in
+  2021.
+- **2026-11-29, claims not addressed (Deviation 8).** This report does not
+  address two comparative claims: DDPG's "highest … alpha (0.22)" and the
+  LSTM's "lowest beta (0.31)". Deviation 8 lists the paper's alpha and beta as
+  not tested, but not these two rankings. DDPG's "highest annual return" is
+  tested in prose only (Verdicts, `ddpg-annual-return`). None of the
+  comparative claims has an id or a verdict.
+- **2026-11-29, configurations on the authors' side (Limitations).** "No
+  hyperparameter search by either side that we can account for" was wrong for
+  the authors' side. In the 2021 history, configurations were changed between
+  sessions that were each scored on 2019–2020, among them the buffer change
+  before the 55.51% run (Deviation 4 entry above). Our side is unchanged.
+- **2026-11-29, the universe (Method, Data; Limitations).** "Chosen in 2021 by
+  market capitalisation" and "picked in 2021 from the largest companies" state
+  a rule the records do not settle. The list was fixed on 2021-05-16
+  (`ceb0f21`), after the test window. The 2021 milestone notebook describes the
+  choice both as "top 20 market capitalization stocks" and as "20 stocks with
+  top performance" (`git show d34ede4:CS230_milestone.ipynb`); which rule chose
+  the list is not recorded. The paper's Limitations paragraph, cited above for
+  the survivorship bias, was first written in 2026: it is in v1, posted
+  2026-09-25, and not in the 2021 course report of 2021-06-04.
+- **2026-11-29, title of arXiv:2609.31870.** `reply.md` (lines 3–4) and
+  `preregistration.md` (lines 17–18) give arXiv:2609.31870 the title *Applying
+  Deep Learning to Stock Trading: LSTM Forecasting and Deep Reinforcement
+  Learning*. That is the title of the PDF in `docs/`. arXiv v1 is titled *Deep
+  Reinforcement Learning for Equity Trading: Benchmarking Actor-Critic Methods
+  with Forward Retraining*. `preregistration.md` is not edited.
 
 ## Reproduce
 

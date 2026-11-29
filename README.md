@@ -86,17 +86,21 @@ publication.
 Full report: [`reports/r0-wang-zhang-2026/report.md`](reports/r0-wang-zhang-2026/report.md).
 
 Our preprint ([Wang & Zhang, arXiv:2609.31870](https://arxiv.org/abs/2609.31870))
-reported DDPG with a 55.5% annual return and Sharpe 1.38 on 20 large-cap
+reported DDPG with a 55.51% annual return and Sharpe 1.38 on 20 large-cap
 stocks in 2019–2020, with TD3 and SAC close behind. Those are single runs on a
-universe picked in 2021 from the largest companies, which the paper itself
-lists as limitations.
+universe fixed on 2021-05-16, after the test window, by a rule the 2021
+records describe two ways (top market capitalisation, top performance). The
+paper lists survivorship bias and the missing run-to-run variability as
+limitations, in a paragraph first written in 2026.
 
 We re-ran it three ways, 5 seeds per agent, same 20 stocks, same 2019–2020
 window, 0.1% fees:
 
-- **Share env + crash rule**: the paper's own share-trading environment
-  (`python main.py --mode train`, now with next-open fills), including its
-  default rule that sells everything when a market-turbulence index spikes.
+- **Share env + crash rule**: the paper's 2021 share-trading environment as
+  changed in 2026 (#65, #80: fee-inclusive buys, next-open fills), run through
+  `python main.py --mode train` with that script's default rule that sells
+  everything when a market-turbulence index spikes. Table 4 came from the 2021
+  notebooks, which used no such rule.
 - **Share env, no rule**: the same with `--no-turbulence`.
 - **Benchmark**: this repository's `paper-2021` task (portfolio weights, no
   hand-coded exits).
@@ -115,19 +119,25 @@ Sharpe ratio, mean ± sd over 5 seeds [best seed]:
 
 What holds up and what doesn't:
 
-- **The 55.5% return does not.** The best of the 50 share-environment runs
-  earned 46% a year and the median 26%. Holding the 20 stocks in equal
-  weight earned 29.7%, so the hindsight-chosen universe and the 2019–2020
-  bull market account for most of the headline.
-- **The Sharpe ratios are best-of-five, not typical.** Values like the
-  reported 1.33–1.38 show up as the best seed for most agents.
-- **The crash rule is not learning.** With it on, all 25 runs were moved to
-  cash on the same five sessions of March 2020 by the environment, not the agent.
-  Switching it off drops every agent's mean Sharpe except SAC's below 1/N.
+- **The 55.51% return does not.** The best of the 50 share-environment runs
+  earned 46.0% a year and the median 26.1%. Holding the 20 stocks in equal
+  weight earned 29.7%. The 55.51% was one unseeded 2021 run, made after the
+  replay buffer was changed from 100,000 to 10,000; the earlier configurations
+  had each been scored on the test window.
+- **The reported Sharpe ratios of DDPG, TD3 and SAC sit near the top of our
+  seed ranges.** Values like the reported 1.33–1.38 show up as the best seed
+  for most agents. The paper's trained-once rows come from one 2021 session,
+  not a pick per seed.
+- **The crash rule is not learning.** With it on, the environment, not the
+  agent, sold every position in at least five episodes from January 2019, and
+  all 25 runs sat in cash on the same five sessions of March 2020. With the
+  rule on, A2C's and TD3's mean Sharpe (1.0934, 1.1028) are already below
+  1/N's 1.1049; switching it off drops DDPG's and PPO's below it too, and
+  SAC's stays above.
 - **SAC is the one survivor, but not a significant one.** Without the rule
-  its seed-averaged Sharpe is 1.32 against 1/N's 1.10, alpha 7.5% a year. Over
-  a two-year window that is not significant (bootstrap p = 0.13, alpha
-  *t* = 1.6).
+  its seed-averaged Sharpe is 1.32 against 1/N's 1.10, alpha 7.5% a year
+  against 1/N (annualised linearly). Over a two-year window that is not
+  significant (bootstrap p = 0.133, alpha *t* = 1.6).
 - **The benchmark environment flips the picture.** There the same agents
   trail 1/N. Which difference drives that is open: share counts versus
   weights, the features, or the share environment's per-trade limits.
@@ -413,7 +423,8 @@ GitHub's "Cite this repository" uses [`CITATION.cff`](CITATION.cff). The
 original study is Wang & Zhang, *Deep Reinforcement Learning for Equity
 Trading: Benchmarking Actor-Critic Methods with Forward Retraining*,
 [arXiv:2609.31870](https://arxiv.org/abs/2609.31870)
-([local PDF](docs/Wang_Zhang_2021_Deep_Learning_Stock_Trading_arxiv.pdf)).
+([local PDF](docs/Wang_Zhang_2021_Deep_Learning_Stock_Trading_arxiv.pdf) of an
+earlier version, compiled 2026-09-24).
 
 ```bibtex
 @software{rl_pricing,
