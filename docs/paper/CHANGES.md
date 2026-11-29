@@ -224,7 +224,7 @@ Each appears in the draft in bold red brackets.
 
 | Placeholder | Where | Filled by |
 | --- | --- | --- |
-| `A0-REG`, `A0-REG-DATE` | Section 5, Appendix D | commit and date of the merged A0 registration (`reports/r7-wang-zhang-retest/preregistration.md`), which merges first, in its own pull request |
+| `A0-REG`, `A0-REG-DATE` | Section 5, Appendix D | merge commit and date of A0's registration, `reports/r7-wang-zhang-retest/preregistration.md`, registered on 2026-11-29 in its own pull request, before A0's code |
 | `A0-CODE`, `A0-OUT` | Appendices E, F | main commit holding A0's code, and the commit of its outputs; both follow the registration |
 | `A0:T7-MDE`, `A0:T7` (planning-value marks) | abstract, Section 6.2, Table 8 | A0.5: the primary test's standard errors and MDEs, setup B; until then the planning values of the A0 registration's §9 stand, marked |
 | `A0:F1N-min-p`, `A0:F1N-holm-count` | Section 6.2 | A0.4: smallest primary p of family F-1N and the number of Holm rejections out of 15 |
@@ -234,10 +234,11 @@ Each appears in the draft in bold red brackets.
 | `DATE-V2` | date line, Section 11 | posting date of v2, once A0's outputs are in and arXiv has answered in writing |
 | `AFFILIATION-BW` | author block | B. Wang's affiliation for this version, as the owner records it |
 | `CS230-ARCHIVE` | Section 3 | where the authors' copy of the CS230 report is archived with its sha256 `1169ac41…f18b` |
-| `DECISION-D11` | Table 5 caption | the owner's ruling whether per-ticker cap values may be printed under the rule on vendor prices; drop the mark if not |
+| `DECISION-D11` | Table 5 caption | the owner's ruling (WHITEBOARD row 24, open) whether per-ticker cap values may be printed under the rule on vendor prices; drop the mark if not |
 
-The A0 registration draft (its §18) uses the same names for `A0-REG`,
-`A0-REG-DATE`, `A0-CODE`, `A0-OUT` and the `A0:` values.
+A0's registration (its §18) uses the same names for `A0-REG`, `A0-CODE`,
+`A0-OUT` and the `A0:` values; it gives its own date, `A0-REG-DATE`, as
+2026-11-29.
 
 Before posting: set `\draftfalse`, remove every mark, and rebuild.
 

@@ -1,0 +1,10 @@
+== c31b3c8
+== 7d56c53
+== 6ce8688
+  cell 43: evaluation_a2c performance backtest | Annual return          0.269491 | Sharpe ratio           0.932570 | evaluation_ppo performance backtest | Annual return          0.191074 | Sharpe ratio           0.782907
+  cell 44: Annual return          0.244922 | Sharpe ratio           0.997196
+== ea8ef30
+== 3b608ce
+== 848a611
+  cell 51: evaluation_a2c performance backtest | Annual return          0.204651 | Sharpe ratio           0.821682 | evaluation_ppo performance backtest | Annual return          0.278853 | Sharpe ratio           1.094789 | evaluation_ddpg performance backtest | Annual return          0.555118 | Sharpe ratio           1.384265
+  cell 52: Annual return          0.244922 | Sharpe ratio           0.997196

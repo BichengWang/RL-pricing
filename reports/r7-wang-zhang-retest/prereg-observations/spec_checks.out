@@ -1,0 +1,184 @@
+== one-sided predictive p of v1's printed value under the 95% single-run PI (n = 5)
+   p_hi = P(T4 >= (x - mean)/(sd*sqrt(1+1/n))); 'above' iff p_hi < 0.025; 'below' iff p_lo < 0.025
+  A a2c  annual_return mean   0.2153 sd  0.0507 v1  0.2047 t  -0.190 p_hi 0.5708 Holm15 1.0000 inside
+  A a2c  sharpe        mean   1.0934 sd  0.1459 v1  0.8200 t  -1.710 p_hi 0.9188 Holm15 1.0000 inside
+  A a2c  max_drawdown  mean  -0.1717 sd  0.0180 v1 -0.3111 t  -7.085 p_hi 0.9990 Holm15 1.0000 below
+  A ppo  annual_return mean   0.1599 sd  0.0467 v1  0.2789 t   2.328 p_hi 0.0402 Holm15 0.5226 inside
+  A ppo  sharpe        mean   1.1692 sd  0.2146 v1  1.0900 t  -0.337 p_hi 0.6234 Holm15 1.0000 inside
+  A ppo  max_drawdown  mean  -0.0922 sd  0.0208 v1 -0.2533 t  -7.057 p_hi 0.9989 Holm15 1.0000 below
+  A ddpg annual_return mean   0.2458 sd  0.0586 v1  0.5551 t   4.820 p_hi 0.0043 Holm15 0.0597 above
+  A ddpg sharpe        mean   1.1610 sd  0.1860 v1  1.3800 t   1.075 p_hi 0.1715 Holm15 1.0000 inside
+  A ddpg max_drawdown  mean  -0.1805 sd  0.0050 v1 -0.3352 t -28.355 p_hi 1.0000 Holm15 1.0000 below
+  A td3  annual_return mean   0.2330 sd  0.0943 v1  0.4200 t   1.809 p_hi 0.0723 Holm15 0.8678 inside
+  A td3  sharpe        mean   1.1028 sd  0.3351 v1  1.3700 t   0.728 p_hi 0.2535 Holm15 1.0000 inside
+  A td3  max_drawdown  mean  -0.1898 sd  0.0115 v1 -0.2524 t  -4.966 p_hi 0.9962 Holm15 1.0000 below
+  A sac  annual_return mean   0.2510 sd  0.0247 v1  0.3895 t   5.117 p_hi 0.0035 Holm15 0.0518 above
+  A sac  sharpe        mean   1.2327 sd  0.1293 v1  1.3300 t   0.687 p_hi 0.2650 Holm15 1.0000 inside
+  A sac  max_drawdown  mean  -0.1766 sd  0.0260 v1 -0.2419 t  -2.293 p_hi 0.9582 Holm15 1.0000 inside
+  A: 'above' readings 2 of 15; expected by chance under exchangeability 15 x 0.025 = 0.375; Holm-adjusted p_hi < 0.05: 0
+  B a2c  annual_return mean   0.2597 sd  0.0647 v1  0.2047 t  -0.777 p_hi 0.7596 Holm15 1.0000 inside
+  B a2c  sharpe        mean   0.9658 sd  0.1454 v1  0.8200 t  -0.915 p_hi 0.7941 Holm15 1.0000 inside
+  B a2c  max_drawdown  mean  -0.2902 sd  0.0182 v1 -0.3111 t  -1.049 p_hi 0.8233 Holm15 1.0000 inside
+  B ppo  annual_return mean   0.2527 sd  0.0792 v1  0.2789 t   0.301 p_hi 0.3891 Holm15 1.0000 inside
+  B ppo  sharpe        mean   0.9465 sd  0.2057 v1  1.0900 t   0.637 p_hi 0.2795 Holm15 1.0000 inside
+  B ppo  max_drawdown  mean  -0.2745 sd  0.0279 v1 -0.2533 t   0.693 p_hi 0.2633 Holm15 1.0000 inside
+  B ddpg annual_return mean   0.3062 sd  0.0834 v1  0.5551 t   2.726 p_hi 0.0263 Holm15 0.3951 inside
+  B ddpg sharpe        mean   1.0629 sd  0.1752 v1  1.3800 t   1.652 p_hi 0.0869 Holm15 1.0000 inside
+  B ddpg max_drawdown  mean  -0.2782 sd  0.0199 v1 -0.3352 t  -2.613 p_hi 0.9704 Holm15 1.0000 inside
+  B td3  annual_return mean   0.2875 sd  0.1227 v1  0.4200 t   0.986 p_hi 0.1899 Holm15 1.0000 inside
+  B td3  sharpe        mean   0.9955 sd  0.3043 v1  1.3700 t   1.123 p_hi 0.1621 Holm15 1.0000 inside
+  B td3  max_drawdown  mean  -0.2825 sd  0.0336 v1 -0.2524 t   0.817 p_hi 0.2298 Holm15 1.0000 inside
+  B sac  annual_return mean   0.3852 sd  0.0700 v1  0.3895 t   0.057 p_hi 0.4788 Holm15 1.0000 inside
+  B sac  sharpe        mean   1.2297 sd  0.1843 v1  1.3300 t   0.497 p_hi 0.3227 Holm15 1.0000 inside
+  B sac  max_drawdown  mean  -0.2698 sd  0.0444 v1 -0.2419 t   0.574 p_hi 0.2983 Holm15 1.0000 inside
+  B: 'above' readings 0 of 15; expected by chance under exchangeability 15 x 0.025 = 0.375; Holm-adjusted p_hi < 0.05: 0
+  C a2c  annual_return mean   0.2513 sd  0.0041 v1  0.2047 t -10.395 p_hi 0.9998 Holm15 1.0000 below
+  C a2c  sharpe        mean   1.0256 sd  0.0128 v1  0.8200 t -14.641 p_hi 0.9999 Holm15 1.0000 below
+  C a2c  max_drawdown  mean  -0.2816 sd  0.0011 v1 -0.3111 t -23.489 p_hi 1.0000 Holm15 1.0000 below
+  C ppo  annual_return mean   0.2389 sd  0.0116 v1  0.2789 t   3.150 p_hi 0.0173 Holm15 0.1899 above
+  C ppo  sharpe        mean   0.9825 sd  0.0356 v1  1.0900 t   2.759 p_hi 0.0255 Holm15 0.2154 inside
+  C ppo  max_drawdown  mean  -0.2806 sd  0.0047 v1 -0.2533 t   5.353 p_hi 0.0029 Holm15 0.0411 above
+  C ddpg annual_return mean   0.1617 sd  0.0538 v1  0.5551 t   6.676 p_hi 0.0013 Holm15 0.0196 above
+  C ddpg sharpe        mean   0.7005 sd  0.1684 v1  1.3800 t   3.683 p_hi 0.0106 Holm15 0.1269 above
+  C ddpg max_drawdown  mean  -0.2925 sd  0.0159 v1 -0.3352 t  -2.450 p_hi 0.9648 Holm15 1.0000 inside
+  C td3  annual_return mean   0.1570 sd  0.0577 v1  0.4200 t   4.158 p_hi 0.0071 Holm15 0.0921 above
+  C td3  sharpe        mean   0.6984 sd  0.2097 v1  1.3700 t   2.924 p_hi 0.0215 Holm15 0.2154 above
+  C td3  max_drawdown  mean  -0.2925 sd  0.0272 v1 -0.2524 t   1.349 p_hi 0.1244 Holm15 0.6218 inside
+  C sac  annual_return mean   0.1509 sd  0.0761 v1  0.3895 t   2.861 p_hi 0.0230 Holm15 0.2154 above
+  C sac  sharpe        mean   0.6579 sd  0.2633 v1  1.3300 t   2.330 p_hi 0.0401 Holm15 0.2808 inside
+  C sac  max_drawdown  mean  -0.3021 sd  0.0252 v1 -0.2419 t   2.180 p_hi 0.0474 Holm15 0.2842 inside
+  C: 'above' readings 7 of 15; expected by chance under exchangeability 15 x 0.025 = 0.375; Holm-adjusted p_hi < 0.05: 2
+
+== power of the PI rule: true excess delta (in sd) of v1's run over the seed mean, one-sided 2.5%
+  n= 4: PI half-width 3.5581 sd; power at delta = half-width 0.577; delta for 80% power 4.758 sd
+  n= 5: PI half-width 3.0414 sd; power at delta = half-width 0.557; delta for 80% power 4.120 sd
+  n=10: PI half-width 2.3726 sd; power at delta = half-width 0.524; delta for 80% power 3.303 sd
+  n=20: PI half-width 2.1447 sd; power at delta = half-width 0.511; delta for 80% power 3.027 sd
+  DDPG annual return A: sd 5.857 pp; v1 excess over mean 30.93 pp = 5.280 sd
+  DDPG annual return B: sd 8.338 pp; v1 excess over mean 24.89 pp = 2.986 sd
+  DDPG annual return C: sd 5.379 pp; v1 excess over mean 39.34 pp = 7.313 sd
+
+== estimands: Sharpe of the seed-averaged series against the mean of per-seed Sharpe
+  A a2c  seed-averaged 1.1408  mean per-seed 1.0934  gap +0.0474  dSharpe(avg) +0.0359
+  A ppo  seed-averaged 1.2558  mean per-seed 1.1692  gap +0.0866  dSharpe(avg) +0.1510
+  A ddpg seed-averaged 1.2221  mean per-seed 1.1610  gap +0.0611  dSharpe(avg) +0.1172
+  A td3  seed-averaged 1.1998  mean per-seed 1.1028  gap +0.0970  dSharpe(avg) +0.0949
+  A sac  seed-averaged 1.3262  mean per-seed 1.2327  gap +0.0935  dSharpe(avg) +0.2213
+  B a2c  seed-averaged 0.9941  mean per-seed 0.9658  gap +0.0283  dSharpe(avg) -0.1108
+  B ppo  seed-averaged 0.9964  mean per-seed 0.9465  gap +0.0498  dSharpe(avg) -0.1085
+  B ddpg seed-averaged 1.1056  mean per-seed 1.0629  gap +0.0427  dSharpe(avg) +0.0008
+  B td3  seed-averaged 1.0628  mean per-seed 0.9955  gap +0.0673  dSharpe(avg) -0.0420
+  B sac  seed-averaged 1.3244  mean per-seed 1.2297  gap +0.0947  dSharpe(avg) +0.2195
+  C a2c  seed-averaged 1.0259  mean per-seed 1.0256  gap +0.0002  dSharpe(avg) -0.0849
+  C ppo  seed-averaged 0.9830  mean per-seed 0.9825  gap +0.0005  dSharpe(avg) -0.1278
+  C ddpg seed-averaged 0.7148  mean per-seed 0.7005  gap +0.0142  dSharpe(avg) -0.3960
+  C td3  seed-averaged 0.7088  mean per-seed 0.6984  gap +0.0104  dSharpe(avg) -0.4020
+  C sac  seed-averaged 0.6767  mean per-seed 0.6579  gap +0.0189  dSharpe(avg) -0.4340
+
+== C-94: v1's retraining delta against seed noise of a difference of two single runs
+   95% PI of x1 - x2 for two new runs: +- t(0.975, n-1) * sd * sqrt(2); also counted: sd > |delta|
+  A a2c  sd  5.068 pp  |delta|   9.36  sd>|delta| False  diff-PI half-width  19.90  inside True
+  A ppo  sd  4.666 pp  |delta|   4.27  sd>|delta| True   diff-PI half-width  18.32  inside True
+  A ddpg sd  5.857 pp  |delta|  25.69  sd>|delta| False  diff-PI half-width  23.00  inside False
+  A td3  sd  9.433 pp  |delta|   0.11  sd>|delta| True   diff-PI half-width  37.04  inside True
+  A sac  sd  2.470 pp  |delta|   1.49  sd>|delta| True   diff-PI half-width   9.70  inside True
+  A: sd > |delta| 3/5; inside the difference PI 4/5 ('supported' needs >= 3 inside in B)
+  B a2c  sd  6.468 pp  |delta|   9.36  sd>|delta| False  diff-PI half-width  25.40  inside True
+  B ppo  sd  7.924 pp  |delta|   4.27  sd>|delta| True   diff-PI half-width  31.11  inside True
+  B ddpg sd  8.338 pp  |delta|  25.69  sd>|delta| False  diff-PI half-width  32.74  inside True
+  B td3  sd 12.267 pp  |delta|   0.11  sd>|delta| True   diff-PI half-width  48.17  inside True
+  B sac  sd  7.003 pp  |delta|   1.49  sd>|delta| True   diff-PI half-width  27.50  inside True
+  B: sd > |delta| 3/5; inside the difference PI 5/5 ('supported' needs >= 3 inside in B)
+  C a2c  sd  0.409 pp  |delta|   9.36  sd>|delta| False  diff-PI half-width   1.61  inside False
+  C ppo  sd  1.160 pp  |delta|   4.27  sd>|delta| False  diff-PI half-width   4.55  inside True
+  C ddpg sd  5.379 pp  |delta|  25.69  sd>|delta| False  diff-PI half-width  21.12  inside False
+  C td3  sd  5.774 pp  |delta|   0.11  sd>|delta| True   diff-PI half-width  22.67  inside True
+  C sac  sd  7.615 pp  |delta|   1.49  sd>|delta| True   diff-PI half-width  29.90  inside True
+  C: sd > |delta| 2/5; inside the difference PI 3/5 ('supported' needs >= 3 inside in B)
+
+== A0.9 comparative readings (Welch, Holm within each claim x metric x setup)
+  DDPG highest annual_return A: ?   [a2c t +0.88 df 7.8 p2 0.4039 Holm2 1.0000; ppo t +2.57 df 7.6 p2 0.0347 Holm2 0.1388; td3 t +0.26 df 6.7 p2 0.8043 Holm2 1.0000; sac t -0.18 df 5.4 p2 0.8610 Holm2 1.0000]
+  DDPG highest sharpe        A: ?   [a2c t +0.64 df 7.6 p2 0.5413 Holm2 1.0000; ppo t -0.06 df 7.8 p2 0.9501 Holm2 1.0000; td3 t +0.34 df 6.3 p2 0.7452 Holm2 1.0000; sac t -0.71 df 7.1 p2 0.5014 Holm2 1.0000]
+  TD3/SAC shallower MDD than DDPG A: ?   [td3 t -1.66 df 5.4 p1 0.9233 p2 0.1534; sac t +0.33 df 4.3 p1 0.3787 p2 0.7573]
+     per agent td3: ?
+     per agent sac: ◐
+  DDPG highest annual_return B: ?   [a2c t +0.98 df 7.5 p2 0.3556 Holm2 0.9885; ppo t +1.04 df 8.0 p2 0.3295 Holm2 0.9885; td3 t +0.28 df 7.0 p2 0.7861 Holm2 0.9885; sac t -1.62 df 7.8 p2 0.1445 Holm2 0.5780]
+  DDPG highest sharpe        B: ?   [a2c t +0.95 df 7.7 p2 0.3687 Holm2 1.0000; ppo t +0.96 df 7.8 p2 0.3644 Holm2 1.0000; td3 t +0.43 df 6.4 p2 0.6819 Holm2 1.0000; sac t -1.47 df 8.0 p2 0.1808 Holm2 0.7234]
+  TD3/SAC shallower MDD than DDPG B: ?   [td3 t -0.25 df 6.5 p1 0.5938 p2 0.8123; sac t +0.38 df 5.5 p1 0.3579 p2 0.7158]
+     per agent td3: ?
+     per agent sac: ◐
+  DDPG highest annual_return C: ?   [a2c t -3.71 df 4.0 p2 0.0202 Holm2 0.0808; ppo t -3.13 df 4.4 p2 0.0310 Holm2 0.0931; td3 t +0.13 df 8.0 p2 0.8964 Holm2 1.0000; sac t +0.26 df 7.2 p2 0.8019 Holm2 1.0000]
+  DDPG highest sharpe        C: ✗   [a2c t -4.30 df 4.0 p2 0.0123 Holm2 0.0492; ppo t -3.66 df 4.4 p2 0.0185 Holm2 0.0556; td3 t +0.02 df 7.6 p2 0.9864 Holm2 1.0000; sac t +0.31 df 6.8 p2 0.7693 Holm2 1.0000]
+  TD3/SAC shallower MDD than DDPG C: ?   [td3 t +0.00 df 6.5 p1 0.4999 p2 0.9997; sac t -0.72 df 6.8 p1 0.7511 p2 0.4979]
+     per agent td3: ◐
+     per agent sac: ?
+
+== Holm bars and multipliers for a 15-test family (LSTM outside) and a 16-test family (LSTM inside)
+  m=15: first bar 0.003333; MC SE at B=20,000 0.000408 (12.2% of bar); MDE80 multiplier 3.5547
+  m=16: first bar 0.003125; MC SE at B=20,000 0.000395 (12.6% of bar); MDE80 multiplier 3.5760
+  unadjusted MDE80 multiplier 2.4865
+
+== power against v1's implied edge at Holm's first bar (planning SEs of setup B, a0_planning.out block P3)
+  ddpg m=15: unadjusted 0.478; at first bar 0.131
+  ddpg m=16: unadjusted 0.478; at first bar 0.126
+  td3 m=15: unadjusted 0.563; at first bar 0.181
+  td3 m=16: unadjusted 0.563; at first bar 0.176
+  sac m=15: unadjusted 0.325; at first bar 0.064
+  sac m=16: unadjusted 0.325; at first bar 0.061
+
+== annualisation exponent: v1 used 252/505 (pyfolio), R0 A/B use 252/504 (504 returns)
+  a2c  cum 0.4523: at 252/505 20.467%  at 252/504 20.511%  B PI upper 45.643%
+  ppo  cum 0.6371: at 252/505 27.887%  at 252/504 27.949%  B PI upper 49.375%
+  ddpg cum 1.4226: at 252/505 55.511%  at 252/504 55.647%  B PI upper 55.974%
+  td3  cum 1.0193: at 252/505 42.003%  at 252/504 42.102%  B PI upper 66.055%
+  sac  cum 0.9332: at 252/505 38.949%  at 252/504 39.040%  B PI upper 59.814%
+  DDPG stored cumulative 1.422632: at 252/504 55.648
+
+== C-93 rule at the planning SEs (a0_planning.out block P3): MDE80 vs v1 edge
+  A ddpg SE 0.370 MDE80 0.920 edge 0.275 MDE>edge True  SE at which MDE80 = edge 0.111 (70% below planning)
+  A td3  SE 0.345 MDE80 0.858 edge 0.265 MDE>edge True  SE at which MDE80 = edge 0.107 (69% below planning)
+  A sac  SE 0.349 MDE80 0.868 edge 0.225 MDE>edge True  SE at which MDE80 = edge 0.090 (74% below planning)
+  B ddpg SE 0.173 MDE80 0.430 edge 0.275 MDE>edge True  SE at which MDE80 = edge 0.111 (36% below planning)
+  B td3  SE 0.147 MDE80 0.366 edge 0.265 MDE>edge True  SE at which MDE80 = edge 0.107 (27% below planning)
+  B sac  SE 0.189 MDE80 0.470 edge 0.225 MDE>edge True  SE at which MDE80 = edge 0.090 (52% below planning)
+  C ddpg SE 0.143 MDE80 0.356 edge 0.269 MDE>edge True  SE at which MDE80 = edge 0.108 (24% below planning)
+  C td3  SE 0.168 MDE80 0.418 edge 0.259 MDE>edge True  SE at which MDE80 = edge 0.104 (38% below planning)
+  C sac  SE 0.119 MDE80 0.296 edge 0.219 MDE>edge True  SE at which MDE80 = edge 0.088 (26% below planning)
+
+== Friedman test of a common seed effect on per-seed Sharpe ranks (agents as blocks, seeds as treatments)
+share-rule sharpe ranks chi2 11.68 p 0.019896 ties False
+share-no-rule sharpe ranks chi2 8.96 p 0.062107 ties False
+benchmark sharpe ranks chi2 5.28 p 0.259755 ties False
+
+== C-61 arithmetic at point values: mu solves ln(1 + g) = mu - mu^2/(2 S^2) - mu^2/504; mu_b = (mu - alpha_ann)/beta
+LSTM      mu 0.1668  mu_b linear 0.2477  mu_b compounded 0.2600
+LSTM lev  mu 0.3342  mu_b linear 0.2200  mu_b compounded 0.2489
+A2C       mu 0.2235  mu_b linear 0.2485  mu_b compounded 0.2489
+A2C r     mu 0.3104  mu_b linear 0.2460  mu_b compounded 0.2463
+PPO       mu 0.2789  mu_b linear 0.2515  mu_b compounded 0.2528
+PPO r     mu 0.3069  mu_b linear 0.2463  mu_b compounded 0.2519
+DDPG      mu 0.5105  mu_b linear 0.2343  mu_b compounded 0.2512
+DDPG r    mu 0.2987  mu_b linear 0.2536  mu_b compounded 0.2544
+TD3       mu 0.3919  mu_b linear 0.2381  mu_b compounded 0.2543
+TD3 r     mu 0.3997  mu_b linear 0.2430  mu_b compounded 0.2500
+SAC       mu 0.3674  mu_b linear 0.2415  mu_b compounded 0.2528
+SAC r     mu 0.3852  mu_b linear 0.2352  mu_b compounded 0.2544
+point mu_b spread: linear 0.22 0.2536 sd 0.0093 | compounded 0.2463 0.26 sd 0.0035
+SPY cell 52 (annual 0.244922, Sharpe 0.997196): mu_b = 0.2508
+
+== power of the PI rule at DDPG's excess in setup B (n = 5)
+power of PI rule if true excess = 2.986 sd (DDPG B observed): 0.542
+
+== drawdown PI half-widths in setup B (n = 5)
+a2c B MDD sd pp 1.819 PI half-width pp 5.53
+ppo B MDD sd pp 2.789 PI half-width pp 8.48
+ddpg B MDD sd pp 1.993 PI half-width pp 6.06
+td3 B MDD sd pp 3.36 PI half-width pp 10.22
+sac B MDD sd pp 4.44 PI half-width pp 13.5
+
+== MDE80 at Holm's first bar for 15 tests, at the planning SEs of setup B (a0_planning.out block P3)
+a2c MDE80 Holm15 0.515
+ppo MDE80 Holm15 0.672
+ddpg MDE80 Holm15 0.615
+td3 MDE80 Holm15 0.523
+sac MDE80 Holm15 0.672
