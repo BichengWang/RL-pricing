@@ -1,0 +1,60 @@
+== C1 Friedman test of a common seed effect (agents as blocks, seeds as treatments, chi2 with 4 df)
+  A: sharpe ranks chi2 11.68 p 0.019896 ties False; annual_return ranks chi2 11.52 p 0.021302 ties False
+  B: sharpe ranks chi2 8.96 p 0.062107 ties False; annual_return ranks chi2 8.16 p 0.085890 ties False
+  C: sharpe ranks chi2 5.28 p 0.259755 ties False; annual_return ranks chi2 5.12 p 0.275205 ties False
+
+== C2 best seed per agent in setup A (index of the largest per-seed value)
+  a2c  Sharpe: seed 0 (1.2670); annual return: seed 0 (0.2818)
+  ppo  Sharpe: seed 0 (1.3243); annual return: seed 0 (0.2227)
+  ddpg Sharpe: seed 0 (1.4252); annual return: seed 0 (0.3037)
+  td3  Sharpe: seed 0 (1.3726); annual return: seed 0 (0.3126)
+  sac  Sharpe: seed 0 (1.4212); annual return: seed 0 (0.2780)
+
+== C3 Jobson-Korkie statistic with Memmel's correction, SAC in setup B (seed-averaged series) against 1/N
+  ddof 1: T 504  rho 0.9551  z 1.0331  one-sided p 0.1508
+  ddof 0: T 504  rho 0.9551  z 1.0341  one-sided p 0.1505
+
+== C4 R0's test (rl.bench.scoring.sharpe_difference), SAC in setup B, block 8, generator seed 0
+  B 2000: delta 0.2195  p 0.132934 = 266/2001
+  B 20000: delta 0.2195  p 0.118144 = 2363/20001
+  1/N in setups A and B: annual return 0.2966, Sharpe 1.1049
+
+== C5 stored DDPG (retrained) performance blocks: every distinct blob of the two paths, reachable from HEAD
+  distinct blobs over both paths: 23
+  4ceee79d6ae46ac47a7effcd898f107ecc0091cc cell 43: max drawdown -27.696% (checkpoint path only)
+  6a9a0e122cbc436bdee380a663b5e90cfbb94429 cell 42: max drawdown -27.696% (notebook path)
+  9279041ff12b7177c7c640ae4d53d80df46196c8 cell 44: max drawdown -27.696% (checkpoint path only)
+  9bec32e15e02bd5f927baaa6c60422e104fe078e cell 44: max drawdown -27.696% (notebook path)
+  a6330db2dd4636d1af4010c3bc38639ee5fa211a cell 44: max drawdown -27.696% (notebook path)
+  c67eb161ba23019b7dbd46f27d0e39f593f5a2cb cell 42: max drawdown -27.696% (notebook path)
+  d2f4ed3ff05e5feeeb4531176f94c5c1ae8df6a1 cell 44: max drawdown -27.696% (notebook path)
+  blobs with an annual return of 29.823%: 7
+
+== C6 trained-once evaluation values with six decimals (Table 4 session)
+  848a611:rl_portfolio_trading.ipynb cell 51: a2c 0.204651 / 0.452258 / 0.821682; ppo 0.278853 / 0.637063 / 1.094789; ddpg 0.555118 / 1.422632 / 1.384265
+  2c4428f:rl_portfolio_trading.ipynb cell 51: a2c 0.204651 / 0.452258 / 0.821682; ppo 0.278853 / 0.637063 / 1.094789; ddpg 0.555118 / 1.422632 / 1.384265; td3 0.420026 / 1.019282 / 1.368851; sac 0.389493 / 0.933214 / 1.326743
+  848a611 cell 61 tear sheet: annual return 42.003%, Sharpe ratio 1.37
+  848a611 cell 62 tear sheet: annual return 38.949%, Sharpe ratio 1.33
+
+== C7 SPY baseline (848a611:rl_portfolio_trading.ipynb cell 52) and the 2021 README line
+  calls get_baseline(ticker="SPY", ...): 2 times
+  evaluation Annual return: 0.244922
+  evaluation Cumulative returns: 0.551180
+  evaluation Sharpe ratio: 0.997196
+  evaluation Max drawdown: -0.337173
+  evaluation Skew: NaN
+  evaluation Kurtosis: NaN
+  2c4428f:README.md line 2: 'We beat 90% portfolio managers.'
+
+== C8 one-pass DDPG and TD3 (0384ee7:rl_portfolio_trading_phase2.ipynb)
+  cell 33: total_timesteps=1 in source: True
+  cell 34: total_timesteps=1 in source: True
+  cell 44 tear sheet: annual return 38.394%, Sharpe ratio 1.36
+  cell 45 tear sheet: annual return 18.982%, Sharpe ratio 0.77
+
+== C9 80-step SAC trial (aff8a54:FinRL_stock_trading_NeurIPS_2018.ipynb)
+  blob c9b7a96be31e1a031927a1a7189e99089b1a429e
+  cell 55: total_timesteps=80 in source: True
+  cell 74 tear sheet: Annual return 13.606%
+  cell 74 tear sheet: Sharpe ratio 0.65
+  cell 74 tear sheet: Max drawdown -32.546%

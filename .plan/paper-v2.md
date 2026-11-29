@@ -5,8 +5,9 @@ only, on existing evidence, with no new runs. Its analysis-only re-reading of
 committed records (A0) is report R7, `r7-wang-zhang-retest`. The plan was
 proposed on 2026-11-22, and its drafts are public under
 [`docs/paper/`](../docs/paper/README.md) from 2026-11-29
-([`decisions.md`](decisions.md), 2026-11-23). Still open: rows 17, 18 and 23 of
-[`WHITEBOARD.md`](../WHITEBOARD.md), each ending with its recommended option.
+([`decisions.md`](decisions.md), 2026-11-23). Still open: rows 17, 18, 23 and
+24 of [`WHITEBOARD.md`](../WHITEBOARD.md), each ending with its recommended
+option.
 Owner: Bicheng Wang.
 
 ## What P2.6 is, and what it is not
@@ -52,11 +53,12 @@ As of 2026-11-29:
 - **The drafts** (#159), public under [`docs/paper/`](../docs/paper/README.md)
   from 2026-11-29: the v2 text, [`main.tex`](../docs/paper/main.tex), with its
   bibliography and its claim-by-claim change list,
-  [`CHANGES.md`](../docs/paper/CHANGES.md); and A0's registration draft,
-  [`a0-registration.md`](../docs/paper/drafts/a0-registration.md), which
-  merges as R7's registration (gate 1). The stage-2 registration drafts and
-  the draft `decisions.md` entry, which #159 also published, are removed (Not
-  pursued).
+  [`CHANGES.md`](../docs/paper/CHANGES.md). A0's registration draft, which
+  #159 published with them, is R7's registration,
+  [`preregistration.md`](../reports/r7-wang-zhang-retest/preregistration.md),
+  registered on 2026-11-29 in its own pull request (gate 1). The stage-2
+  registration drafts and the draft `decisions.md` entry, which #159 also
+  published, are removed (Not pursued).
 - **The corrections of #159.** Of the 26 corrections to the R0 report and the
   README that the research round listed, 23 merged on 2026-11-29: the R0 ones
   under R0's dated Corrections section, the README's in place. No verdict
@@ -110,9 +112,10 @@ is required to replace a jointly authored v1 with a sole-author v2.
 
 ## Gates before v2 posts
 
-1. **A0's registration before its code, as R7.** The A0 draft merges as
-   `reports/r7-wang-zhang-retest/preregistration.md`, in its own docs-only
-   pull request, with the planning observations it cites by hash in
+1. **A0's registration before its code, as R7.** The registration,
+   [`reports/r7-wang-zhang-retest/preregistration.md`](../reports/r7-wang-zhang-retest/preregistration.md),
+   is registered on 2026-11-29 in its own docs-only pull request, with the
+   planning observations it cites by hash in
    `reports/r7-wang-zhang-retest/prereg-observations/`. A0's code follows in a
    code pull request, and its outputs in a third, after the run
    ([`lab-protocol.md`](lab-protocol.md), Pre-registration). After the
@@ -159,7 +162,7 @@ Pre-registration). The paper's source is public as a draft from 2026-11-29.
 
 | Item | When |
 | --- | --- |
-| R7's registration: the A0 draft as `reports/r7-wang-zhang-retest/preregistration.md`, with the planning observations it cites by hash in `reports/r7-wang-zhang-retest/prereg-observations/` | first, in a docs-only pull request |
+| R7's registration, `reports/r7-wang-zhang-retest/preregistration.md`, with the planning observations it cites by hash in `reports/r7-wang-zhang-retest/prereg-observations/` | first, in a docs-only pull request: registered 2026-11-29 |
 | A0's scripts in `reports/r7-wang-zhang-retest/evidence/a0/` (the input manifest, v1's cells, the extraction of the 2021 records from git, the statistics, the runner, the figures and the reproduction commands), their tests in `tests/`, and a CI job, `a0`, that runs them on the lock with full history | second, in a code pull request |
 | A0's outputs: manifest, extracted history, summary, readings, tables and figures, from one run and a repeat in a second fresh checkout at the same commit that matches it byte for byte, run times and log aside | third, after the run; the pull request's message records the code commit, the registration's commit and the hashes of both runs |
 | The paper's source under [`docs/paper/`](../docs/paper/README.md), which the site's publication globs leave out (`docs/site_hooks.py`, `SOURCES`); `.gitignore` keeps the built PDF and tectonic's by-products (`.aux`, `.bbl`, `.out`, `.xdv`, `.tar.gz`) out of git, a rule added with the drafts on 2026-11-29 | public as a draft from 2026-11-29 (#159); final when v2 posts |
@@ -173,12 +176,13 @@ matplotlib.
 
 ## Timeline
 
-The first row is a record; the other dates are proposals.
+The first two rows are a record; the other dates are proposals.
 
 | Dates | Work | Beside it |
 | --- | --- | --- |
 | 2026-11-29 | This record: whiteboard rows 13 to 16 decided ([`decisions.md`](decisions.md), 2026-11-29); this plan, the whiteboard and the paper's text, change list and README under `docs/paper/` brought into line; the stage-2 registration drafts and the draft `decisions.md` entry removed from `docs/paper/drafts/` | – |
-| 11-30 → 12-04 | Rows 17, 18 and 23 decided. R7's registration in its own docs-only pull request: the A0 draft brought into line with these decisions and merged as `reports/r7-wang-zhang-retest/preregistration.md`, with its observation files. The questions to arXiv support in writing by 12-04 | R1 published and the R2 pre-registration due 12-01 |
+| 2026-11-29 | R7's registration in its own docs-only pull request: the A0 draft brought into line with these decisions and registered as `reports/r7-wang-zhang-retest/preregistration.md`, with its observation files; whiteboard row 24 opened for its D11 | – |
+| 11-30 → 12-04 | Rows 17, 18 and 23 decided, and row 24 before A0's code pull request. The questions to arXiv support in writing by 12-04 | R1 published and the R2 pre-registration due 12-01 |
 | 12-07 → 12-18 | A0's code pull request; the A0 run and its repeat; the outputs pull request. No v2 work on 12-15 | R4 gate and R5 L1 on 12-15 |
 | 12-21 → 01-02 | The paper's placeholders filled: A0's values and commits in the text, the other placeholders closed; the citation PR prepared | R5's L2 holds the laptop from 12-22 to 2027-01-15 |
 | On arrival | arXiv's written answer; v2 follows it | – |

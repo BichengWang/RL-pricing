@@ -1,86 +1,88 @@
-# A0 registration: an analysis-only re-reading of Wang & Zhang (arXiv:2609.31870v1) from committed records
+# R7 pre-registration — POST HOC: an analysis-only re-reading of Wang & Zhang (arXiv:2609.31870v1) from committed records
 
-> **Draft, published 2026-11-29.** This file is not a registration until it
-> merges as `reports/NEW-ID/a0-registration.md`, under the new report's id, in
-> its own pull request. The decisions it assumes are still open on the
-> whiteboard ([`WHITEBOARD.md`](../../../WHITEBOARD.md), rows 13 to 23), and its
-> dates are the proposals of [`.plan/paper-v2.md`](../../../.plan/paper-v2.md).
-> The observation files it cites by hash in §5.4 (`a0_planning.py`,
-> `a0_planning.out`, `session_sharpes.py`, `session_sharpes.out`,
-> `spec_checks.py`, `spec_checks.out`, `dsr_floor.py`, `dsr_floor.out`,
-> `run_inventory.tsv`, `registration_checks.py`, `registration_checks.out` and
-> the folder's `README.md`) are not in the repository yet: they are added in
-> `reports/NEW-ID/prereg-observations/` when this registration merges.
+> **POST HOC, ANALYSIS ONLY.** This file registers A0, an analysis of records
+> already committed to this repository and its git history. A0 trains
+> nothing, runs no backtest and downloads nothing. Every reading it defines is
+> post hoc: R0's records, the 2019–2020 window and the stored 2021 outputs had
+> been examined, and the values listed in §3.1 were known, before this file
+> was written (§1). It is registered before its code, on 2026-11-29, in its own
+> docs-only pull request: no A0 script or output may be committed before it
+> merges, and the observation files of §5.4, committed with it, are not A0
+> code. The git commit time of this file is therefore evidence that the
+> analysis was fixed before its code, not before the data were seen. A0's
+> readings describe v1's printed values against R0's seed distributions and
+> against stored 2021 outputs. They are not verdicts of a test registered
+> before the runs, and they are never called "pre-registered" or
+> "confirmatory". The lab-rule symbol (✗ when no seed reaches v1's value, the
+> rule R0's verdicts used) is printed beside every reading. The deviations
+> from `.plan/lab-protocol.md` are listed in §15.
 
-## Assumed decisions
+## Decisions this file rests on
 
-The owner has not yet decided the open rows. This draft uses the recommended
-option of each. A different choice changes the items named.
+**Decided by the owner on 2026-11-29** ([`.plan/decisions.md`](../../.plan/decisions.md),
+the entry of that date, which decided rows 13 to 16 of
+[`WHITEBOARD.md`](../../WHITEBOARD.md)):
 
-From the public whiteboard (`WHITEBOARD.md`, rows 13 to 23, and row 6) and the
-list of decisions in the private notes, which are not in the repository:
+| # | Decision | Where it is used here |
+| --- | --- | --- |
+| 1 | P2.6 is arXiv v2 only, on existing evidence, with no new runs; stage 2 is dropped. v2 does not post without A0 | Summary; §1; §2; §8.5; §17 |
+| 2 | A0 is report R7, `r7-wang-zhang-retest`, which holds only A0: this registration, its code and its outputs | File location; §1; §10; §11 |
+| 3 | No further wait before this registration merges under R7 and v2 posts | §17 |
+| 4 | Forward retraining and the other claims R0 did not test stay untested, and v2 says so; the forecast (LSTM) strategy is not re-tested | §2; §7.2 |
 
-| # | Recommendation relied on | Whiteboard row | Where it is used here |
+**Defaults that remain this file's own.** The owner has not decided these.
+Rows 5 and 6 follow the recommended option of an open whiteboard row, and
+row 7 is this file's answer to whiteboard row 6, which is open and lists no
+options; a different choice changes the items named. Rows 8 and 9 followed
+whiteboard rows 21 and 20, which the decision of 2026-11-29 made moot, and
+are kept as this file's own. Rows 10 to 15 come from the list of decisions in
+the private notes, which are not in the repository.
+
+| # | Default | Whiteboard row | Where it is used here |
 | --- | --- | --- | --- |
-| 1 | Two arXiv replacements under one title; stage 1 (v2) rests on existing evidence plus A0, and cannot post without A0 | 13 (c) | Summary; §2; §17 |
-| 2 | A new report id, named by the owner, with its own registration and `claims.json`; R0's verdicts, `preregistration.md` and `claims.json` untouched. Written here as NEW-ID | 14 (c) | File location; §10; §11 |
-| 3 | One co-author notice with every draft, proposed for 2026-12-07; the registrations merge under the report's id 14 days after it; a change to a rule, family or arm restarts the 14 days | 16 (b) | Status; §17 |
-| 4 | A0's December run is an explicit exception to the one-report-a-month cap, recorded in the same `decisions.md` entry as the March waiver | 18 (a) | §17 |
-| 5 | What v2, v3 and the new report cite is published with its sources in the new report's `evidence/`. The planning computations and checks made before this file go into `reports/NEW-ID/prereg-observations/` with it, as R2 did, because the stage-2 registration admits no file under `evidence/` before it merges | 17 (b) | Status ("Sources outside the repository"); §5.4 |
-| 6 | The seed-averaged series is the estimand of the family against 1/N; the per-seed mean must also show an edge for ✅; both printed | 6 | §7.2; §8.1 |
-| 7 | 1/N is the primary baseline; the risk-free rate is 0 on 2019–2020 | 21 (a) | §6; §7.2 |
-| 8 | The LSTM comparative claims are not re-tested; the LSTM series stays outside the family | 20 (b) | §2; §7.2 |
-| 9 | One rulebook: the level-cell rule (SD-5) with the conjoint ✗, an edge required for every ✅, deviations declared, the lab symbol printed beside | – | §8.1; §15 |
-| 10 | R0 is restated as post hoc evidence; R0's verdicts, `preregistration.md` and `claims.json` are not edited; C-05, C-69, C-81 and C-89 read "withdrawn", not "refuted" | – | §3.2; §8.5 |
-| 11 | The 2021 run history is disclosed in full, including the 2021 README line, in one neutral sentence | – | §7.6 (A0.2); §11 |
-| 12 | The 2021 notebooks are cited by commit and blob | – | §5.2 |
-| 13 | The CS230 report is cited and archived outside A0; A0.1 compares v1 with the stored notebook outputs only | – | §7.6 (A0.1); §16 |
-| 14 | Alpha is shown in both conventions, labelled, with conversions | – | §7.5 |
+| 5 | R7's December work (its code, run and outputs) is an explicit exception to the one-report-a-month cap, recorded in `.plan/decisions.md` | 18 (a), open | §17; D15 |
+| 6 | What v2 and R7 cite from the private notes is published with its sources in R7's `evidence/`, after this file merges and before A0's code. The planning computations and checks made before this file are committed with it in `reports/r7-wang-zhang-retest/prereg-observations/`, as R2 did, whatever row 17's answer (§5.4) | 17 (b), open | "Sources outside the repository"; §5.4 |
+| 7 | The seed-averaged series is the estimand of the family against 1/N; the per-seed mean must also show an edge for ✅; both printed | 6, open | §7.2; §8.1; D16 |
+| 8 | 1/N is the primary baseline; the risk-free rate is 0 on 2019–2020 | – | §6; §7.2 |
+| 9 | The LSTM series stays outside the family | – | §2; §7.2 |
+| 10 | One rulebook: the level-cell rule of §8.1, with the conjoint ✗, an edge required for every ✅, deviations declared, the lab symbol printed beside. The rule is taken from the design of the dropped stage 2 (§15) | – | §8.1; §15 |
+| 11 | R0 is restated as post hoc evidence; R0's verdicts, `preregistration.md` and `claims.json` are not edited; C-05, C-69, C-81 and C-89 read "withdrawn", not "refuted" | – | §3.2; §8.5 |
+| 12 | The 2021 run history is disclosed in full, including the 2021 README line, in one neutral sentence | – | §7.6 (A0.2); §11 |
+| 13 | The 2021 notebooks are cited by commit and blob | – | §5.2 |
+| 14 | The CS230 report is cited and archived outside A0; A0.1 compares v1 with the stored notebook outputs only | – | §7.6 (A0.1); §16 |
+| 15 | Alpha is shown in both conventions, labelled, with conversions | – | §7.5 |
 
 From the A0 specification, in the private notes, defaults kept unless the
 private notes changed them; each is restated in §16:
 
 | # | Default relied on | Restated in §16 |
 | --- | --- | --- |
-| 15 | Setup B is the headline setup; A and C are printed beside it | D3 |
-| 16 | "Better risk–return balance" means a shallower drawdown than DDPG, accepted as post hoc | D5 |
-| 17 | The primary test is the studentised circular block bootstrap at the automatic block, B = 20,000, over 15 cells | D6 |
-| 18 | Readings go to `readings.json`, not `claims.json` | D7 |
-| 19 | DSR: normal moments; variance max(V, 1/T); markers N = 4, 21, 46 | D8 |
-| 20 | Only `v1_cells.json` and the two source hashes are committed; v1's source goes under `docs/paper/` with stage 1 | D10 |
-| 21 | Cap values published for AMZN, NVDA and the basket totals only | D11 |
-| 22 | Laptop outputs are canonical; CI checks them | D14 |
-| 23 | The declared deviations from Ledoit and Wolf (§15, 7 and 8) stand; no calibrated block column | D17 |
-| 24 | The JKM column cites both its references, checked against their records on 2026-11-29 | D18 |
-| 25 | The 2021 run inventory is committed as a labelled derivative | D19 |
-| 26 | The size-test band [0.03, 0.08] and the 3-Monte-Carlo-SE reproduction tolerance stand; they change only by an addendum before Step 0 | D20 |
-| 27 | The two CI facts (numpy 2.5.3 on Python 3.10; the lock surviving `pip install -e . --no-deps`) are settled by the code PR's first CI run, not here | limits, after the table |
+| 16 | Setup B is the headline setup; A and C are printed beside it | D3 |
+| 17 | "Better risk–return balance" means a shallower drawdown than DDPG, accepted as post hoc | D5 |
+| 18 | The primary test is the studentised circular block bootstrap at the automatic block, B = 20,000, over 15 cells | D6 |
+| 19 | Readings go to `readings.json`, not `claims.json` | D7 |
+| 20 | DSR: normal moments; variance max(V, 1/T); markers N = 4, 21, 46 | D8 |
+| 21 | Only `v1_cells.json` and the two source hashes are committed; v2's source is under `docs/paper/` | D10 |
+| 22 | Cap values published for AMZN, NVDA and the basket totals only, unless the owner rules otherwise (whiteboard row 24, open) | D11 |
+| 23 | Laptop outputs are canonical; CI checks them | D14 |
+| 24 | The declared deviations from Ledoit and Wolf (§15, 7 and 8) stand; no calibrated block column | D17 |
+| 25 | The Jobson–Korkie column cites both its references, checked against their records on 2026-11-29 | D18 |
+| 26 | The 2021 run inventory is committed as a labelled derivative | D19 |
+| 27 | The size-test band [0.03, 0.08] and the 3-Monte-Carlo-SE reproduction tolerance stand; they change only by an addendum before Step 0 | D20 |
+| 28 | The two CI facts (numpy 2.5.3 on Python 3.10; the lock surviving `pip install -e . --no-deps`) are settled by the code PR's first CI run, not here | limits, after the table |
 
 ---
 
-> **Status.** Post hoc, analysis only. This file specifies A0 after R0's
-> results, and the values listed in §3.1, were known. It is registered before
-> its code: no A0 script or output may be committed before it merges (the
-> observation files of §5.4, committed with it, are not A0 code). A0
-> trains nothing, runs no backtest and downloads nothing. Its readings describe
-> v1's printed values against R0's seed distributions and against stored 2021
-> outputs. They are not verdicts of a test registered before the runs, and
-> they are never called "pre-registered" or "confirmatory". The lab-rule
-> symbol (✗ when no seed reaches v1's value, the rule R0's verdicts used) is
-> printed beside every reading. The deviations from `.plan/lab-protocol.md`
-> are listed in §15.
-
-Drafted 2026-11-23. It goes to X. Zhang with the co-author notice, and is
-committed as `reports/NEW-ID/a0-registration.md` in its own pull request on
-[A0-REG-DATE], commit [A0-REG]. The git commit time of this file is the evidence
-that the plan came before the code. This file is not edited after it merges
-(§11.3).
+Written 2026-11-23, and brought into line with the owner's decisions of
+2026-11-29 on that day. Registered 2026-11-29 as
+`reports/r7-wang-zhang-retest/preregistration.md`, in its own pull request.
+This file is not edited after it merges (§11.3).
 
 **Sources outside the repository.** "The private notes" are the private
 notes, which are not in the repository. If row 17 is decided as recommended
 (option (b)), the parts of them that this file cites are committed with their
-sources in `reports/NEW-ID/evidence/`, after the stage-2 registration merges
-(it admits no earlier file there) and before A0's code.
+sources in `reports/r7-wang-zhang-retest/evidence/`, after this file merges
+and before A0's code.
 
 ## Summary
 
@@ -112,15 +114,15 @@ rule's 0.025 (K19). At R0's annualisation exponent it is inside by 0.33 pp
 (K26). Five seeds detect an excess of 4.120 sd with 80% power, and DDPG's
 excess in B is 2.99 sd (§9), so "inside" in B
 carries little information either way. The withdrawal of the headline in
-stage 1 therefore rests on the 2021 run history (K15), not on R0.
+v2 therefore rests on the 2021 run history (K15), not on R0.
 
 ## 1. Status, order, and what was looked at
 
 **What A0 is.** An analysis of committed records, specified here before its
-code is written. Its outputs feed stage 1 of P2.6 (`.plan/paper-v2.md`).
-It belongs to the report NEW-ID, whose stage-2 registration
-(`reports/NEW-ID/preregistration.md`) merges after this file on the same day
-and governs the new runs. A0 governs no run.
+code is written. Its outputs feed arXiv v2 (P2.6, `.plan/paper-v2.md`). It is
+the whole of report R7, `r7-wang-zhang-retest`, which holds only A0: this
+registration, its code and its outputs (`.plan/decisions.md`, 2026-11-29).
+A0 governs no run.
 
 **Order.** This file merges first, in its own docs-only pull request. The A0
 code merges second, in a code pull request. The outputs merge third, in their
@@ -154,11 +156,14 @@ before this file, A0 is labelled "unregistered" (void condition X3, §13.2).
   values of §7.4, SPY's 2021 statistics, the 2021 README line, the one-pass
   DDPG cells and the 80-step SAC trial (K7, K8, K10, K14, K15, K17;
   `registration_checks.out`).
+- On 2026-11-29 the planning and check scripts of §5.4 were run again from
+  the repository root to regenerate their outputs. Every printed value other
+  than wall times equals the first computation (§5.4).
 
 All of these are listed in §3.1 as known. The planning and check scripts,
 with their outputs, are committed with this file (§5.4). The other
 computations are in the private notes, which are not in the repository. Nothing was trained or backtested,
-and no file in the repository was changed.
+and no committed file was changed.
 
 **What no one has computed.** U1–U8 in §3.2: the studentised family, the
 automatic block lengths, the analytic columns at every cell, the per-run tests
@@ -205,10 +210,11 @@ their ids in v2's claim ledger (Appendix A of the v2 draft).
   and C-84 to C-87, except C-85's "individually tuned", which is a fact of the
   run history. Their cells are traced for fidelity (A0.1), and their annual
   returns enter C-94's printed retraining Δ (§8.4), but no run in the
-  repository tests retraining. Their readings are the stage-2 registration's.
+  repository tests retraining. They stay untested (`.plan/decisions.md`,
+  2026-11-29), and v2 marks them untested.
 - Alpha and beta against the S&P 500 or SPY (C-06, C-82, and the alpha parts
-  of C-05 and C-81). No daily SPY series is committed. These are the stage-2
-  registration's (E4).
+  of C-05 and C-81). No daily SPY series is committed. They stay untested in
+  v2.
 - The LSTM rows and Table 3. Their cells are traced for fidelity only (A0.1).
   R0's LSTM is a different strategy from v1's (R0 report, Deviation 5).
 
@@ -243,7 +249,7 @@ investigated and reported (§13.2).
 | K7 | R0's unstudentised paired bootstrap against 1/N (B = 2,000, block 8, seed 0) | smallest p 0.133 (SAC B); all 16 p in `summary.json`. SAC B over blocks 1 / 8 / 32 / 63 at B = 20,000: 0.150 / 0.118 / 0.093 / 0.065; SAC A from 0.326 (block 1) to 0.104 (block 63). Monte Carlo range for SAC B over 50 generator seeds 0.1039–0.1384. At seed 0, B = 2,000, block 8, SAC B's p is 0.132934 = 266/2001; at B = 20,000 it is 0.118144 | `summary.json`, `per_setup.share-no-rule.sac.p_value`; private notes; the two seed-0 values in `prereg-observations/registration_checks.out`, block C4 |
 | K8 | Jobson–Korkie statistic with Memmel's correction, SAC B | z = 1.033, one-sided p 0.1508 (ρ = 0.9551, T = 504, per-period Sharpe with ddof 1) | private notes; `registration_checks.out`, block C3 |
 | K9 | Paired SE of ΔSharpe against 1/N (planning: B = 2,000, block 8) | A 0.345–0.524; B 0.145–0.189; C 0.095–0.168 | `a0_planning.out`, block "P3 paired SE" |
-| K10 | Friedman test of a common seed effect, on the ranks of per-seed **Sharpe** (seeds as treatments, agents as blocks, χ² with 4 df, no ties) | p = 0.019896 (A), 0.062107 (B), 0.259755 (C). On per-seed annual-return ranks: 0.021302 / 0.085890 / 0.275205 | Sharpe ranks: `prereg-observations/spec_checks.out` (Friedman lines) and the private notes; both rankings: `registration_checks.out`, block C1 |
+| K10 | Friedman test of a common seed effect, on the ranks of per-seed **Sharpe** (seeds as treatments, agents as blocks, χ² with 4 df, no ties) | p = 0.019896 (A), 0.062107 (B), 0.259755 (C). On per-seed annual-return ranks: 0.021302 / 0.085890 / 0.275205 | Sharpe ranks: `prereg-observations/spec_checks.out`, block "Friedman test", and the private notes; both rankings: `registration_checks.out`, block C1 |
 | K11 | DSR of DDPG's 1.38, normal returns, 504 sessions | V = 1/T: 0.97 (N = 1), 0.92 (2), 0.78 (5), 0.65 (10); V = seed dispersion (sd 0.19 a year): above 0.90 up to N = 50 | private notes |
 | K12 | Approximate DSR values worked out by hand while the specification was drafted, not by A0 code | with V from DDPG's four once-trained session Sharpes (sd ≈ 0.09 a year): about 0.97 at N = 4; with V from all 20 valid once-trained results (sd ≈ 0.33): about 0.85 at N = 21 | hand arithmetic (private notes); replaced by A0.6 |
 | K13 | Alpha conversions | R0 SAC B linear 7.54% = 7.83% compounded; v1 0.22 → 0.199 linear, 0.18 → 0.166, 0.15 → 0.140, 0.20 → 0.182, −0.03 → −0.030 | private notes |
@@ -252,15 +258,15 @@ investigated and reported (§13.2).
 | K16 | Session Sharpe ratios of the once-trained DDPG test-window results | 1.380355 (S1), 1.487889 (S2), 1.27 (S4, two decimals), 1.384265 (S6). The reported DDPG Sharpe is not the highest of the four; its annual return is | blobs `4ceeeb0ce1…`, `a2225420a5…`, `f52470959a…`, `4c6c974f39…` (§5.2) |
 | K17 | Reference points, all before costs | SPY 24.4922% a year, cumulative 55.118%, Sharpe 0.997196, MDD −33.7173%; 1/N 65.33% cumulative (28.52% a year); 100 shares of each 91.26% (38.21% a year) | `848a611:rl_portfolio_trading.ipynb` cell 52 (`registration_checks.out`, block C7); private notes |
 | K18 | Minimum track record length, normal returns, one-sided 95% | against SR* = 0: DDPG 1.43 years, TD3 1.45, SAC 1.54, PPO 2.29, A2C 4.03. Against a fixed SR* = 1.1049: DDPG 35.89 years, TD3 38.65, SAC 53.59; undefined for PPO and A2C | `a0_planning.out`, block "P4 MinTRL" |
-| K19 | One-sided predictive p of each printed level value, p = P(T₄ ≥ (x − mean)/(sd·√1.2)); "above" iff p < 0.025 | B: no cell above; smallest p 0.0263 (DDPG annual return), then 0.0869 (DDPG Sharpe). A: two cells above (DDPG annual return 0.0043, SAC annual return 0.0035); Holm over A's 15 cells leaves none below 0.05 (0.0597, 0.0518). C: seven cells above; Holm over C's 15 leaves two below 0.05 (DDPG annual return 0.0196, PPO −MDD 0.0411). Under exchangeable seeds, 0.375 "above" readings per setup are expected by chance (15 × 0.025) | `spec_checks.out`, block "R1 one-sided predictive p" |
-| K20 | Drawdown readings of v1's five trained-once drawdowns | A: A2C, PPO, DDPG, TD3 below (deeper); SAC inside. B: all five inside; half-widths 5.53 (A2C), 8.48 (PPO), 6.06 (DDPG), 10.22 (TD3), 13.50 (SAC) pp. C: A2C below, **PPO above** (v1 −25.33% against −28.06 ± 0.47%), DDPG, TD3 and SAC inside | `spec_checks.out`, block "R1" and the half-width lines |
-| K21 | A0.9 readings by §8.2, Welch with Welch–Satterthwaite df, Holm within each claim × metric × setup | "DDPG highest annual return": ? in A, B and C (in C, A2C and PPO exceed DDPG, two-sided p 0.0202 and 0.0310, Holm 0.0808 and 0.0931). "DDPG highest Sharpe": ? in A and B; **✗ in C** (A2C against DDPG, t −4.30, df 4.0, Holm-adjusted two-sided p 0.0492). "TD3 and SAC better balance": ? in A, B and C; per agent A TD3 ?, SAC ◐; B TD3 ?, SAC ◐; C TD3 ◐ (t +0.00, equal means at four decimals), SAC ? | `spec_checks.out`, block "R5 A0.9 comparative readings" |
+| K19 | One-sided predictive p of each printed level value, p = P(T₄ ≥ (x − mean)/(sd·√1.2)); "above" iff p < 0.025 | B: no cell above; smallest p 0.0263 (DDPG annual return), then 0.0869 (DDPG Sharpe). A: two cells above (DDPG annual return 0.0043, SAC annual return 0.0035); Holm over A's 15 cells leaves none below 0.05 (0.0597, 0.0518). C: seven cells above; Holm over C's 15 leaves two below 0.05 (DDPG annual return 0.0196, PPO −MDD 0.0411). Under exchangeable seeds, 0.375 "above" readings per setup are expected by chance (15 × 0.025) | `spec_checks.out`, block "one-sided predictive p" |
+| K20 | Drawdown readings of v1's five trained-once drawdowns | A: A2C, PPO, DDPG, TD3 below (deeper); SAC inside. B: all five inside; half-widths 5.53 (A2C), 8.48 (PPO), 6.06 (DDPG), 10.22 (TD3), 13.50 (SAC) pp. C: A2C below, **PPO above** (v1 −25.33% against −28.06 ± 0.47%), DDPG, TD3 and SAC inside | `spec_checks.out`, blocks "one-sided predictive p" and "drawdown PI half-widths in setup B" |
+| K21 | A0.9 readings by §8.2, Welch with Welch–Satterthwaite df, Holm within each claim × metric × setup | "DDPG highest annual return": ? in A, B and C (in C, A2C and PPO exceed DDPG, two-sided p 0.0202 and 0.0310, Holm 0.0808 and 0.0931). "DDPG highest Sharpe": ? in A and B; **✗ in C** (A2C against DDPG, t −4.30, df 4.0, Holm-adjusted two-sided p 0.0492). "TD3 and SAC better balance": ? in A, B and C; per agent A TD3 ?, SAC ◐; B TD3 ?, SAC ◐; C TD3 ◐ (t +0.00, equal means at four decimals), SAC ? | `spec_checks.out`, block "A0.9 comparative readings" |
 | K22 | DSR break-even N (first N with DSR < 0.95) for 1.384265, normal moments, T = 504 | Var-1 = 1/T: 2. Unfloored: Var-2 (R0 B DDPG seeds, sd 0.1752 a year; 0.061 × 1/T) 6; Var-3 (DDPG's four sessions, sd 0.0890; 0.016 × 1/T) 85; Var-4 (all 20 once-trained results, sd 0.3340; 0.223 × 1/T) 3. With the board's floor max(V, 1/T), all four give 2 | `prereg-observations/dsr_floor.out` |
-| K23 | C-94 against the 95% interval of a difference of two independent single runs, ±t₀.₉₇₅,₄ · sd · √2 = ±3.926 sd | B: all five inside (half-widths 25.40, 31.11, 32.74, 48.17, 27.50 pp for A2C, PPO, DDPG, TD3, SAC). A: four inside; DDPG's −25.69 outside ±23.00. C: three inside; A2C (±1.61) and DDPG (±21.12) outside | `spec_checks.out`, block "R4 C-94" |
-| K24 | C-93 at the planning SEs of §9 | MDE₈₀ exceeds v1's implied edge for DDPG, TD3 and SAC in all three setups. The registered SE would have to fall 24% (DDPG C) to 74% (SAC A) below planning to change one comparison | `spec_checks.out`, block "R9 C-93" |
-| K25 | Estimands: Sharpe of the seed-averaged series minus the mean of per-seed Sharpe | A +0.047 to +0.097; B +0.028 to +0.095; C +0.0002 to +0.019. The seed-averaged series is the more favourable estimand for the agents | `spec_checks.out`, block "R3 estimands" |
-| K26 | v1's annual returns at R0's A/B exponent 252/504 instead of pyfolio's 252/505 | A2C 20.51%, PPO 27.95%, DDPG 55.65% (stored cumulative 1.422632 gives 55.648%), TD3 42.10%, SAC 39.04%. No B reading changes; DDPG stays inside B's upper bound of 55.974% | `spec_checks.out`, block "R8 annualisation exponent" |
-| K27 | C-61 arithmetic | The 12 rows' rounding intervals for the benchmark mean μ_b intersect only under the compounded reading ([0.2480, 0.2524]). At point values, the 12 rows' μ_b have sd 0.0035 compounded against 0.0093 linear. Cell 52's stored SPY statistics (annual 0.244922, Sharpe 0.997196) give μ_b = 0.2508 by the same relation, inside the compounded interval | private notes; `spec_checks.out`, C-61 lines |
+| K23 | C-94 against the 95% interval of a difference of two independent single runs, ±t₀.₉₇₅,₄ · sd · √2 = ±3.926 sd | B: all five inside (half-widths 25.40, 31.11, 32.74, 48.17, 27.50 pp for A2C, PPO, DDPG, TD3, SAC). A: four inside; DDPG's −25.69 outside ±23.00. C: three inside; A2C (±1.61) and DDPG (±21.12) outside | `spec_checks.out`, block "C-94" |
+| K24 | C-93 at the planning SEs of §9 | MDE₈₀ exceeds v1's implied edge for DDPG, TD3 and SAC in all three setups. The registered SE would have to fall 24% (DDPG C) to 74% (SAC A) below planning to change one comparison | `spec_checks.out`, block "C-93 rule at the planning SEs" |
+| K25 | Estimands: Sharpe of the seed-averaged series minus the mean of per-seed Sharpe | A +0.047 to +0.097; B +0.028 to +0.095; C +0.0002 to +0.019. The seed-averaged series is the more favourable estimand for the agents | `spec_checks.out`, block "estimands" |
+| K26 | v1's annual returns at R0's A/B exponent 252/504 instead of pyfolio's 252/505 | A2C 20.51%, PPO 27.95%, DDPG 55.65% (stored cumulative 1.422632 gives 55.648%), TD3 42.10%, SAC 39.04%. No B reading changes; DDPG stays inside B's upper bound of 55.974% | `spec_checks.out`, block "annualisation exponent" |
+| K27 | C-61 arithmetic | The 12 rows' rounding intervals for the benchmark mean μ_b intersect only under the compounded reading ([0.2480, 0.2524]). At point values, the 12 rows' μ_b have sd 0.0035 compounded against 0.0093 linear. Cell 52's stored SPY statistics (annual 0.244922, Sharpe 0.997196) give μ_b = 0.2508 by the same relation, inside the compounded interval | private notes; `spec_checks.out`, block "C-61 arithmetic" |
 
 Var-1 to Var-4 name the four variance inputs of §7.4.
 
@@ -331,7 +337,8 @@ Nothing is downloaded. Every input is a committed file or a git object.
 | `leaderboard/historical/paper-2021/lstm-forecast.json` | `[B]` LSTM | `d56aaf04bb2225df6f9e981cbfc5a8312248adab2c3ea1dc9e39b6deeafaed50` |
 | `leaderboard/historical/paper-2021/equal-weight-buy-hold.json` | C's 1/N | `48cfb794ed4202d96b14285d036c719924713aaf526e46c0b798dde2d4ff8a33` |
 
-Every hash was recomputed on 2026-11-23 and matches.
+Every hash was recomputed on 2026-11-23, and again on 2026-11-29 at `38b434e`,
+and matches. No file of this table changed between `e965b20` and `38b434e`.
 
 ### 5.2 Git objects (2021 history, read with `git cat-file blob <id>`)
 
@@ -362,11 +369,12 @@ Cell numbers are 0-based positions in the notebook's `cells` list.
 | `2c4428f:README.md` | `a68965002faa01dc6de7503995ef5539e7f830fa` | the 2021 README line |
 
 Rolling RS7 to RS9 are the `0384ee7`, `dbc9354` and `2808b3b` rows above.
-RS1 to RS9 are the run inventory's rows P1 to P9 (§5.4), renamed here so that
-they do not clash with other labels. Every commit in this table is an ancestor
-of `main` (`git merge-base --is-ancestor`), so a full clone holds them. The
-repository is not shallow. Git blob ids are SHA-1 content hashes, and every id
-above was re-checked with `git rev-parse` on 2026-11-23. The A0 manifest also
+RS1 to RS9 are the run inventory's rows of the same names (§5.4). Every
+commit in this table is an ancestor of `main` (`git merge-base --is-ancestor`),
+so a full clone holds them. The repository is not shallow. Git blob ids are
+SHA-1 content hashes, and every id above, with the scan rule's seven blobs
+below, was re-checked with `git rev-parse` on 2026-11-23 and again on
+2026-11-29. The A0 manifest also
 records the sha256 of each blob's bytes. `2c4428f` is dated 2021-06-08
 12:09:19 −0700. The notebooks left `main` in `0feaad7` (2026-10-13).
 
@@ -401,7 +409,7 @@ file is committed by A0 (§16, D10). The check is run once by
 `check_v1_cells.py` and its output is committed with the code
 ([CHECK:v1-cells]).
 
-### 5.4 Observations committed with this file (`reports/NEW-ID/prereg-observations/`)
+### 5.4 Observations committed with this file (`reports/r7-wang-zhang-retest/prereg-observations/`)
 
 These are the planning computations and checks made before this file. They
 are observations, not A0 code. Without them, the K items and planning values
@@ -412,23 +420,31 @@ same.
 
 | File | What | sha256 |
 | --- | --- | --- |
-| `a0_planning.py` | precision and power planning values from R0's committed per-seed records; timing prototypes on synthetic returns. Arguments: the repository root and the run inventory | `1fc5e1b8a23e1ea44e9df8ab58d0d60cc129993905ad0e920c39b519da594f0d` |
-| `a0_planning.out` | its output | `c5bba99954721cf15b22c78b2100e9f162c0e6bae10ec62c5cb73a451e640488` |
-| `session_sharpes.py` | reads stored 2021 tear-sheet text from git objects | `9b1cbf6547bbb40e4185ad19b5b00f13bb62ce3ebfbc45dd46e3f57d3cc1b64b` |
+| `a0_planning.py` | precision and power planning values from R0's committed per-seed records; timing prototypes on synthetic returns. Arguments: the repository root and the run inventory | `56be2817e132545760ecfede576047b0492b2ce697b4f4b38c228505489539cf` |
+| `a0_planning.out` | its output | `f272489b3b24c38d0a0c84660a9bd5fcdacea84c1736b4b1578cf1857af4bcc8` |
+| `session_sharpes.py` | reads stored 2021 tear-sheet text from git objects | `560c4d310624dbb50618be021c2f53b977c26442262758b450759ec20ad70660` |
 | `session_sharpes.out` | its output | `e00f253f9efddde40762b1080397dfa3db58b1be7dd8f063e5c69ac879ef51c2` |
-| `spec_checks.py` | checks on `summary.json` made before this file; uses SciPy | `3a25197636f86eec312d2f1c1d411ef915966f6f673d7d0aaa30c8c8a1c2132b` |
-| `spec_checks.out` | its output | `5ccc110a09db61f3b3909af545d687939505cfe5041b01d9d6f46b2aa6962194` |
-| `dsr_floor.py` | deflated-Sharpe grids under Var-1 to Var-4 from stored 2021 scalars | `477027fdb2ca1b679d57485652cf704bc5da5789b012ad9a704fc2df283196dd` |
-| `dsr_floor.out` | its output | `5c7dece4b82d6afb7b3901e5039f0d57be1a9edd6516f282d4cf0369dcbdc058` |
-| `run_inventory.tsv` | the 2021 run inventory: a derivative of the blobs of §5.2, made by hand from their stored outputs; `a0_planning.py` block P5 reads it | `f488f775a38a63babfcc0cc7fc54717761fed32158762c74fa9b62c33ac37757` |
-| `registration_checks.py` | the checks made on this file (2026-11-23): Friedman on both rankings, the best seed per agent in A, Jobson–Korkie and R0's test for SAC B, the scan rule of §5.2, the six-decimal stored values, SPY's 2021 statistics, the README line, the one-pass cells, the 80-step SAC trial. Argument: the repository root; uses numpy and `rl.bench.scoring`; no output line depends on timing | `66c99c3a72b83d23a5716e1d790a170c8ce54a0cd1eb0d5ff9997ae185639a23` |
+| `spec_checks.py` | checks on `summary.json` and on v1's printed Table 4 made before this file; uses SciPy | `444a3f8ae5d2acdf8ce30852f7bbeeb53dbca4b77e1b8489a03bbb4f8b6b2bc9` |
+| `spec_checks.out` | its output | `0cdfbb9af9e06123591fed644791e2419040c6245c954bd72e5b50e34e5ada2f` |
+| `dsr_floor.py` | deflated-Sharpe grids under Var-1 to Var-4 from stored 2021 scalars | `24fd1958b1fd9b2d7c7bab9c593040942bc89a3ab03e4786a8fdaab126dc8cca` |
+| `dsr_floor.out` | its output | `c9ecb6b428b1569954c1b893c30029834d47d0eb50a8eb2c97e150bfc0f2e7f3` |
+| `run_inventory.tsv` | the 2021 run inventory: a derivative of the blobs of §5.2, made by hand from their stored outputs; `a0_planning.py` block P5 reads it | `6cc0d7029840c84125e92c1ecb8a8009373c655f4bcacd78d08e778a5829db3b` |
+| `registration_checks.py` | the checks made on this file (2026-11-23): Friedman on both rankings, the best seed per agent in A, Jobson–Korkie and R0's test for SAC B, the scan rule of §5.2, the six-decimal stored values, SPY's 2021 statistics, the README line, the one-pass cells, the 80-step SAC trial. Argument: the repository root; uses numpy and `rl.bench.scoring`; no output line depends on timing | `2f1a5e6512884c4ba6ef1615b911aab945cf8c9fd0ba2fa5f02cfe60cd5d906f` |
 | `registration_checks.out` | its output | `6ceb250d3c4a7c2556ec0095b2cedc7e6ec4ae810b15526d3a80691d181bea3e` |
-| `README.md` | states the above; that `spec_checks.py` uses SciPy, which the lock does not pin; that `run_inventory.tsv` is a labelled derivative, not a record; and that the files' comments and printed lines use the research round's working labels, which the README resolves | – |
+| `README.md` | states the above; that `spec_checks.py` uses SciPy, which the lock does not pin; that `run_inventory.tsv` is a labelled derivative, not a record; the changes of 2026-11-29 described below; and the commands that regenerate each output | – |
 
-The files are committed byte for byte as they were computed, so that the
-hashes above hold; their labels are explained, not edited. The A0 code does
-not read any of these files. It rebuilds the session history from the blobs
-(§10.2).
+The scripts were first run on 2026-11-22 and 2026-11-23. On 2026-11-29,
+before this file merged, their comments, their printed labels and the
+inventory's provenance column were edited to remove working labels and
+references to the private notes; the rolling sessions are named RS1 to RS9,
+as in §5.2. The last five blocks of `spec_checks.py`, whose values had first
+been computed by separate commands, were added to the script. Every output
+was then regenerated from the repository root. Apart from labels, block
+headings and the wall times of `a0_planning.out` (§12), every printed value
+equals the first computation, so no K item and no planning value of §9
+changed. The
+hashes above are those of the committed files. The A0 code does not read any
+of these files. It rebuilds the session history from the blobs (§10.2).
 
 ### 5.5 Known defects of the inputs
 
@@ -507,8 +523,8 @@ Per agent, setup and metric (annual return, Sharpe, −MDD), from
   with exact quantiles (t₀.₉₇₅,₄ = 2.7764451052; t₀.₉₇₅,₃ = 3.1824463053).
   R0's three-decimal table (`analyze.py:59`) is used only to reproduce K items.
 - **Prediction interval (PI).** mean ± t₀.₉₇₅,ₙ₋₁ · sd · √(1 + 1/n), the
-  stage-2 level-cell rule. At n = 5 the half-width is 3.0414 sd; at n = 4 it is
-  3.5581 sd.
+  interval of the level-cell rule (§8.1). At n = 5 the half-width is 3.0414
+  sd; at n = 4 it is 3.5581 sd.
 - **Log-scale PI** (descriptive). For annual return, the same interval computed
   on ln(1 + g) per seed and transformed back; for drawdown, on ln(1 − depth).
   It decides nothing [INFERENCE: choice settled here].
@@ -651,8 +667,11 @@ definitions are fixed now [INFERENCE: choices settled here]:
 - **Delta-method z-test.** se_HAC = √(∇f′ Ψ̂_HAC ∇f / T), with Ψ̂_HAC = Γ₀ +
   Σ_{k=1}^{L} (1 − k/(L + 1))(Γ_k + Γ_k′) and Γ_k = (1/T) Σ_t (y_t − ȳ)(y_{t−k}
   − ȳ)′. L = 5 (the rule ⌊4(T/100)^{2/9}⌋ of `scoring.py:98`) and L = ⌊1.3√T⌋ =
-  29. z = Δ_m/se_HAC, p = 1 − Φ(z). This is the closed-form check of Opdyke
-  (2007) under serial dependence.
+  29. z = Δ_m/se_HAC, p = 1 − Φ(z). This is a test of the form of Ledoit and
+  Wolf's asymptotic test (2008, §3.1), with Bartlett weights, without
+  prewhitening or their factor T/(T − 4), and one-sided (§15, deviation 8).
+  It is not described as Opdyke's (2007) closed-form test: Ledoit and Wolf's
+  Remark 3.1 says that Opdyke's formulae for time series are incorrect.
 - **Jobson–Korkie with Memmel's correction.** The test of Jobson and Korkie
   (1981) as corrected by Memmel (2003): z = (SR_a − SR_b)/√(θ/T), θ =
   2 − 2ρ + ½(SR_a² + SR_b² − 2SR_a SR_b ρ²), with per-period Sharpe ratios at
@@ -828,10 +847,15 @@ the order written, and every rule's inputs are named.
 
 ### 8.1 Level cells (C-65, C-67, C-69, C-71, C-73; the level parts of C-05, C-07, C-81, C-83, C-89)
 
-The level-cell rule of the stage-2 registration (SD-5 in
-`reports/NEW-ID/preregistration.md` §6, which merges after this file),
-restated here in full and applied to R0's five seeds per setup, for annual
-return, Sharpe and −MDD:
+The level-cell rule is taken from the design of the dropped stage 2 (§15,
+deviation 9) and is defined here in full, for annual return, Sharpe and −MDD,
+at R0's five seeds per setup. For n per-seed values with mean m̄ and sd s, the
+95% prediction interval for one run is PI = m̄ ± t₀.₉₇₅,ₙ₋₁ · s · √(1 + 1/n)
+(3.0414 s at n = 5; §7.1). v1's printed value is used as written (55.51, not
+55.512). "Inside" means L ≤ v1's value ≤ U, with the interval at full
+precision. Where a reading would differ between v1's printed value and the
+stored 2021 value, both are reported and the printed value decides. The
+favourable side is higher for return and Sharpe, shallower for MDD (§6).
 
 | Symbol | Condition |
 | --- | --- |
@@ -900,15 +924,14 @@ test them. The tables print them under "reproduced", not "tested".
 A0 changes no ledger status by itself. C-05, C-69, C-81 and C-89 read
 "withdrawn (obtained after earlier configurations were scored on the test
 window; not reached under R0's settings)" on the run-history evidence (K15),
-which is stage 1's stated basis.
+which is v2's stated basis.
 "Not reached" holds for the annual return of 55.51%, which no seed of R0's
 runs reached. It does not hold for the Sharpe ratio of 1.38: DDPG's seed 0 in
 setup A reached 1.4252 (`summary.json`; `registration_checks.out`, block C2),
 so the Sharpe parts of C-05, C-69 and C-81 are not withdrawn on R0's
 evidence, and the text says so. A0's readings are printed in v2's Appendix C beside R0's
-lab-rule symbols. In
-stage 2 they are superseded, as the test of these claims, by the readings the
-stage-2 registration defines.
+lab-rule symbols. No test of these claims with new runs is planned
+(`.plan/decisions.md`, 2026-11-29).
 
 ## 9. Smallest detectable effect
 
@@ -973,7 +996,7 @@ The lock (`requirements.txt`) pins numpy 2.5.3, pandas 3.0.5 and matplotlib
 uses numpy and the standard library only; `figures_a0.py` adds matplotlib
 [INFERENCE: an unpinned package would make the result depend on its version].
 
-### 10.2 What must be written (in `reports/NEW-ID/evidence/a0/`)
+### 10.2 What must be written (in `reports/r7-wang-zhang-retest/evidence/a0/`)
 
 | File | Content |
 | --- | --- |
@@ -1033,9 +1056,9 @@ weak safeguard, because every step runs in one invocation [INFERENCE].
 ```text
 git clone <repository> && cd RL-pricing && git checkout [A0-CODE]   # full history; never --depth
 python -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e . --no-deps
-PYTHONPATH=$PWD .venv/bin/python reports/NEW-ID/evidence/a0/run_a0.py --check-inputs
-PYTHONPATH=$PWD .venv/bin/python reports/NEW-ID/evidence/a0/run_a0.py --out reports/NEW-ID/evidence/a0 --boot 20000 --seeds 0 1
-PYTHONPATH=$PWD .venv/bin/python reports/NEW-ID/evidence/a0/figures_a0.py --out reports/NEW-ID/evidence/a0/figures
+PYTHONPATH=$PWD .venv/bin/python reports/r7-wang-zhang-retest/evidence/a0/run_a0.py --check-inputs
+PYTHONPATH=$PWD .venv/bin/python reports/r7-wang-zhang-retest/evidence/a0/run_a0.py --out reports/r7-wang-zhang-retest/evidence/a0 --boot 20000 --seeds 0 1
+PYTHONPATH=$PWD .venv/bin/python reports/r7-wang-zhang-retest/evidence/a0/figures_a0.py --out reports/r7-wang-zhang-retest/evidence/a0/figures
 A0_FULL=1 .venv/bin/python -m pytest -q tests/test_a0_stats.py tests/test_a0_records.py tests/test_a0_reproduce.py
 git status --short reports/r0-wang-zhang-2026   # must print nothing
 ```
@@ -1066,15 +1089,15 @@ commit and compare the sha256 of every output except `run_times.json` and
 - `figures/*.svg` and `run.log` (stdout and stderr).
 
 `run_a0.py` writes `summary.json` first. Every other file is derived from it,
-`history.json` and the inputs. No number is typed by hand. The stage-1 text
-cites each A0 number by file and key path. The outputs are committed in a third
+`history.json` and the inputs. No number is typed by hand. v2's text cites
+each A0 number by file and key path. The outputs are committed in a third
 PR, after this file and the code; its message records the code commit, this
 file's commit and both run hashes.
 
 **Amendments before the run.** A choice the code PR finds unsettled, or a
 correction to this file, is made in a dated addendum,
-`reports/NEW-ID/a0-addendum-<date>.md`, merged in its own PR before Step 0
-runs. The addendum states that no output exists yet. It changes no claim,
+`reports/r7-wang-zhang-retest/addendum-<date>.md`, merged in its own PR before
+Step 0 runs. The addendum states that no output exists yet. It changes no claim,
 reading rule, family, input or B. This file is not edited after it merges. That
 is how R1, R3 and R5 amended
 (`reports/r1-finrl-ensemble/addendum-2026-11-07.md:3–8`;
@@ -1085,10 +1108,12 @@ output was read falls under X4.
 ## 12. Compute
 
 **Basis**, measured on synthetic returns of length 504 with numpy 2.5.3: one
-call of `scoring.sharpe_difference` at B = 20,000 took 0.15–0.18 s (0.18 s in
-the committed `a0_planning.out`; 0.154 s on R0's committed SAC B series, timed
-in the checks of 2026-11-23); the studentised prototype at B = 20,000 took 0.31–0.36 s at
-blocks 4, 8 and 16. The times below use 0.15 s.
+call of `scoring.sharpe_difference` at B = 20,000 took 0.15–0.18 s (0.18 s when
+`a0_planning.py` was first run on 2026-11-22, 0.16 s in the committed
+`a0_planning.out`, regenerated on 2026-11-29; 0.154 s on R0's committed SAC B
+series, timed in the checks of 2026-11-23); the studentised prototype at
+B = 20,000 took 0.30–0.36 s at blocks 4, 8 and 16 (0.30–0.32 s in the
+committed output). The times below use 0.15 s.
 
 | Part | Calls | Time |
 | --- | --- | --- |
@@ -1199,16 +1224,16 @@ laptop outputs stay canonical.
 ## 14. What is post hoc, and how the documents say so
 
 A0 adds no data and cannot discover anything about the agents. Its role is to
-fix the definitions of stage 1's descriptive analyses before the remaining
-statistics are computed, and to make every stage-1 number reproducible from
+fix the definitions of v2's descriptive analyses before the remaining
+statistics are computed, and to make every A0 number in v2 reproducible from
 committed records.
 
-Wording rules, for this file, `readings.json`, the new report and v2:
+Wording rules, for this file, `readings.json`, R7's other files and v2:
 
 1. Every A0 table, figure and reading carries "post hoc". `readings.json` sets
    `status: "post hoc"` per record.
 2. Neither "pre-registered" nor "confirmatory" is used for A0. Its status in
-   v2's registration-status table reads: "analysis specified on [A0-REG-DATE]
+   v2's registration-status table reads: "analysis specified on 2026-11-29
    (commit [A0-REG]), after R0's results and the values listed in its §3.1 were
    known; analysis code committed afterwards".
 3. The PI rule is stated as a deviation from the lab's rule, with the lab symbol
@@ -1287,43 +1312,59 @@ From Ledoit and Wolf (2008):
    after Ledoit and Wolf (2008), as specified in this file", never as their
    test.
 
-From the stage-2 level-cell rule:
+From the design of the dropped stage 2:
 
-9. The best-of-k bounds and the replay symbol printed beside the stage-2 level
-   cells are not computed at five seeds; A0 has no replays.
-10. Holm for the predictive p runs over each setup's 15 cells, not over
-    stage 2's 36.
+9. **The level-cell rule of §8.1 is taken from the design of stage 2**, which
+   the owner dropped on 2026-11-29 (`.plan/decisions.md`; the design is on
+   record in #159). With stage 2 dropped, the rule's definition is brought
+   into §8.1 instead of being cited from that design. The interval, the use
+   of the printed value, the meaning of "inside" and the rule for printed
+   against stored values are the design's words, with "reading" for its
+   "verdict", five seeds for its twenty, and its alpha and beta cells left
+   out. Two of its clauses are not taken: the annualisation of annual return
+   at 252/505, because A0 reads R0's committed per-seed values at R0's
+   exponent and prints the common-exponent reading beside them in A and B
+   (§6); and the exception for C-70's drawdown, because C-70 is read for
+   fidelity here (§8.3). The symbols use F-1N where the design used its own
+   family of tests against 1/N, add "◐ below", and drop its "?" for a cell
+   with fewer than 10 finished seeds or a failed gate: every A0 cell has five
+   seeds and no gate.
+10. The best-of-k bounds and the replay symbol that the stage-2 design printed
+    beside its level cells are not computed at five seeds; A0 has no replays.
+11. Holm for the predictive p runs over each setup's 15 cells, not over the
+    stage-2 design's 36.
 
 Other:
 
-11. The minimum track record and the PSR against a benchmark's Sharpe ignore the
+12. The minimum track record and the PSR against a benchmark's Sharpe ignore the
     correlation with that benchmark, because v1's daily returns are not stored.
-12. C's annual-return cells compare a window that starts one session earlier
+13. C's annual-return cells compare a window that starts one session earlier
     than v1's.
 
 ## 16. Decisions settled in this file, with their defaults
 
 Each settles a choice that the A0 specification, in the private notes, left
-open or set by default. The default stands unless the `decisions.md` entry
-says otherwise before this file merges.
+open or set by default. The owner's decisions of 2026-11-29
+(`.plan/decisions.md`) settle D1 and D2. Every other default stands unless
+`.plan/decisions.md` says otherwise before this file merges.
 
 | # | Decision | Default used here |
 | --- | --- | --- |
-| D1 | Report id and file | `reports/NEW-ID/a0-registration.md`, id named by the owner |
-| D2 | Timing against the co-author notice | notice 2026-12-07; merge 2026-12-21; code, run and outputs 2026-12-22 → 12-23; outputs to X. Zhang as a supplement on 2026-12-23 (§17) |
+| D1 | Report id and file | `reports/r7-wang-zhang-retest/preregistration.md`: report R7, decided 2026-11-29 |
+| D2 | Timing | registered 2026-11-29, with no further wait (decided 2026-11-29); code, run and outputs as `.plan/paper-v2.md` proposes (§17) |
 | D3 | Headline setup | B, with A and C beside, disclosed as chosen in view of K3 |
-| D4 | Rule for level cells | the stage-2 level-cell rule (§8.1), with the lab symbol beside |
+| D4 | Rule for level cells | the level-cell rule of §8.1, taken from the design of the dropped stage 2 (§15, deviation 9), with the lab symbol beside |
 | D5 | Meaning of "better risk–return balance" | a shallower drawdown than DDPG, the one dimension on which v1's own table supports the claim (its Sharpe ratios 1.37 and 1.33 are below DDPG's 1.38). Accepted as post hoc: it was chosen with B's drawdown means known, and under it the claim reads ? in every setup (K21) |
 | D6 | Primary test for F-1N | the studentised circular block bootstrap at the automatic block, B = 20,000, over the 15 DRL cells; the LSTM outside; R0's test and the seed-mean estimand as columns; StepM and SPA_c only if an unadjusted primary p is below 0.05 at generator seed 0 or 1 |
 | D7 | Where readings are stored | `evidence/a0/readings.json`; R0's `claims.json` untouched |
 | D8 | DSR inputs | normal moments primary; variance max(V, 1/T), which equals Var-1 here; unfloored Var-2 to Var-4 as a labelled sensitivity; markers N = 4, 21, 46 and the per-row counts |
 | D9 | CS230 comparison in A0.1 | not run: A0 uses committed records only, and the CS230 copy is not in the repository. A0.1 compares v1 with the stored notebook outputs; v2 cites the CS230 match from the private notes, which are not in the repository; the copy is held there with sha256 `1169ac41624b1e0cf35dbdf2302c5f8aea202cadc5a88b630667243e2786f18b`. The comparison is not added to A0 later: an addendum adds no input (§11.3) |
-| D10 | v1's source | only `v1_cells.json` and the two hashes; the check runs once from arXiv's source and its output is committed with the code; the paper source goes under `docs/paper/` with stage 1 |
-| D11 | Per-ticker cap values | published: AMZN ($153,913 per session at 2019-01-02), NVDA ($13,541.98) and the basket total ($335,358.52; AMZN 45.9%); no other per-ticker value or price is written to any output, `history.json` included (§7.6). Other per-ticker values only if the owner confirms, before the code PR, that `.plan/lab-protocol.md:98` allows prices already in the public 2021 history ([OWNER:D11]) |
+| D10 | v1's source | only `v1_cells.json` and the two hashes; the check runs once from arXiv's source and its output is committed with the code; v1's source is not committed. v2's source is under `docs/paper/`, public as a draft from 2026-11-29 |
+| D11 | Per-ticker cap values | published: AMZN ($153,913 per session at 2019-01-02), NVDA ($13,541.98) and the basket total ($335,358.52; AMZN 45.9%); no other per-ticker value or price is written to any output, `history.json` included (§7.6). Other per-ticker values only if the owner confirms, before the code PR, that `.plan/lab-protocol.md:98` allows prices already in the public 2021 history ([OWNER:D11]; whiteboard row 24) |
 | D12 | The 2021 README line | in `history.json` and in v2's Appendix B, in one neutral sentence |
 | D13 | Alpha convention in A0 tables | both, labelled, with conversions |
 | D14 | Canonical platform | laptop outputs canonical; CI checks them with the tolerances of §10.3 |
-| D15 | Report cap | an explicit exception in the `decisions.md` entry |
+| D15 | Report cap | R7's December work (code, run and outputs) is an explicit exception to the one-report-a-month cap, recorded in `.plan/decisions.md` (whiteboard row 18, open). Nothing in the analysis depends on it |
 | D16 | Primary estimand | seed-averaged series for F-1N; the per-seed mean must also show an edge for ✅; both printed. The choice is final when this file merges: swapping them would change the family, which no addendum may do (§11.3) |
 | D17 | Ledoit and Wolf's studentisation and calibration | the declared deviations 7 and 8 of §15 stand; no calibrated block column is run. Both are stated from their paper as printed in its working-paper version; the journal version has the same cited passages, numbered as Sources gives. A correction to either deviation's text is made by addendum before Step 0; the test itself does not change |
 | D18 | Bibliography of the Jobson–Korkie column | both references are in the bibliography, checked against their records on 2026-11-29; §7.2 and v2 cite them, and §7.2 names Ledoit and Wolf (2008) §2 as the source of the formula |
@@ -1333,48 +1374,56 @@ says otherwise before this file merges.
 Stated as limits, not closed by any decision: the fragile known readings (the
 C Sharpe ✗ of "DDPG highest" rests on a Holm-adjusted p of 0.0492; C's TD3
 drawdown ◐ rests on equal means at four decimals; B's DDPG "inside" rests on p
-0.0263), which only stage 2's 20-seed readings supersede; the PI's
+0.0263), which no planned run supersedes; the PI's
 assumptions (threat 13); and two CI facts that the code PR's first CI run
 settles: whether numpy 2.5.3 installs on Python 3.10, and whether
 `pip install -e . --no-deps` after the lock leaves the lock's versions in
 place.
 
-## 17. Schedule and the co-author
+## 17. Schedule
 
 | Date | Step |
 | --- | --- |
-| 2026-12-07 | this file, as a draft, goes to X. Zhang with the co-author notice, with every other v2 draft |
-| 2026-12-08 → 12-20 | revisions only. A change to a reading rule, family or input restarts the 14 days for this file; any other change goes to her as a dated supplement |
-| 2026-12-21 | this file merges in its own docs-only PR, after the `decisions.md` entry and before the stage-2 registration |
-| 2026-12-22 → 12-23 | code PR; the A0 run; outputs PR. The outputs go to X. Zhang as a supplement on 12-23 |
-| 2027-01-04 | stage 1 (arXiv v2) posts with A0's values, if arXiv's written answer allows |
+| 2026-11-29 | this file is registered: it merges in its own docs-only pull request, with the observation files of §5.4 |
+| 2026-12-07 → 12-18 | the A0 code pull request; the A0 run and its repeat in a second fresh checkout (Step 11); the outputs pull request (§1, "Order") |
+| 2026-12-21 → 2027-01-02 | v2's A0 placeholders filled from the outputs |
+| by 2027-01-04 | v2 posts, once A0's outputs are in and arXiv's written answer has arrived |
 
-Fallback, if the first week of December cannot carry the drafting: notice on
-2026-12-14, merge on 2026-12-28, A0 run 2026-12-29 → 12-30, stage 1 on
-2027-01-11. Her reply, or "no reply by <date>", is printed verbatim in
-`reports/NEW-ID/reply.md`. If she finds an error, it is fixed,
-recorded with the date and credited before stage 1 posts
-(`.plan/lab-protocol.md`, Authors).
+The dates after 2026-11-29 are the proposals of `.plan/paper-v2.md`
+(Timeline). On 2026-11-29 the owner decided that nothing further waits
+before this file's merge or v2's posting (`.plan/decisions.md`). If anyone
+points to an error in this file, in A0's code or outputs, or in v2, it is
+fixed, recorded with the date and credited before v2 posts
+(`.plan/lab-protocol.md`, Authors); an error in this file is fixed by a
+dated addendum (§11.3).
 
 ## 18. Placeholders
 
+Open when this file merges:
+
 | Placeholder | Filled by | When |
 | --- | --- | --- |
-| NEW-ID | the owner's choice of report id (whiteboard row 14) | before 2026-12-07 |
-| [A0-REG-DATE], [A0-REG] | the merge date and commit of this file | 2026-12-21 |
-| [A0-CODE] | the `main` commit of the A0 code PR | 2026-12-22 |
-| [A0-OUT] | the commit of the outputs PR (§1, "Order") | 2026-12-23 |
+| [A0-REG] | the `main` commit that merges this file, which the file cannot state; v2 and the outputs pull request's message (§1, "Order") cite it | when this file merges |
+| [A0-CODE] | the `main` commit of the A0 code PR | when the code PR merges (proposed 2026-12-07 → 12-18) |
+| [A0-OUT] | the commit of the outputs PR (§1, "Order") | when the outputs PR merges (proposed by 2026-12-18) |
 | [CHECK:v1-cells] | the date and output of `check_v1_cells.py` | with the code PR |
 | [A0:T7], [A0:T7-MDE] | A0.5: the primary bootstrap's SE per cell and the 80%-power detectable edges in setup B, from `summary.json`; they replace the planning values of §9 | the A0 run |
 | [A0:F1N-min-p], [A0:F1N-holm-count] | A0.4: the smallest primary p of F-1N, and the number of Holm rejections out of 15 | the A0 run |
 | [A0:T9] | A0.7: Sharpe and maximum drawdown of 1/N and of the 100-share basket at 2021 levels; cumulative return and maximum drawdown of the one-pass DDPG (`history.json`) | the A0 run |
 | [A0:T10] | A0.6: the DSR grid at N = 4, 21 and 46, the break-even N and the PSR against 1.1049 | the A0 run |
-| [OWNER:D11] | the owner's ruling on per-ticker cap values | before the code PR |
+| [OWNER:D11] | the owner's ruling on per-ticker cap values (whiteboard row 24) | before the code PR |
 
-The v2 draft and the stage-2 registration use the same names for the values
-this file produces. The v2 draft's unnamed [A0] table cells (its reference
-points, deflated-Sharpe and against-1/N tables) are filled from A0.7, A0.6
-and A0.4, as its change list says.
+Also open: whiteboard rows 6, 17 and 18, on which defaults 5 to 7 of the
+decisions table rest. Rows 17 and 18 decide where the cited parts of the
+private notes are published and whether R7's December work counts against the
+report cap; neither changes an analysis of §7. Row 6 cannot change A0's
+estimand once this file merges (D16). `.gitignore` excludes `*.log`, so the
+outputs pull request adds `run.log` (§11.3) explicitly.
+
+The v2 draft (`docs/paper/main.tex`) uses the same names for the values this
+file produces. Its unnamed [A0] table cells (its reference points,
+deflated-Sharpe and against-1/N tables) are filled from A0.7, A0.6 and A0.4,
+as its change list (`docs/paper/CHANGES.md`) says.
 
 ---
 
@@ -1385,25 +1434,26 @@ objects; `.plan/lab-protocol.md`; `rl/bench/scoring.py`;
 `rl/bench/leaderboard.py`; `rl/trade/metrics.py`;
 `reports/r0-wang-zhang-2026/evidence/analyze.py`;
 `reports/r1-finrl-ensemble/evidence/l2.py`; `.github/workflows/tests.yml`;
-`requirements.txt`; `pytest.ini`. Hashes and blob ids re-checked on
-2026-11-23.
+`requirements.txt`; `pytest.ini`. None of them changed between `e965b20` and
+`38b434e`. Hashes and blob ids re-checked on 2026-11-23 and on 2026-11-29.
 
 Observations committed with this file (§5.4): `a0_planning.out`,
 `session_sharpes.out`, `spec_checks.out`, `dsr_floor.out`,
-`run_inventory.tsv`, `registration_checks.out` (blocks C1–C9, 2026-11-23).
+`run_inventory.tsv`, `registration_checks.out` (blocks C1–C9, 2026-11-23),
+each output as regenerated on 2026-11-29.
 
 Other sources are the private notes, which are not in the repository; "private
 notes" below means them.
 
 | Where | Numbers | Source |
 | --- | --- | --- |
-| Summary | [5.258, 55.974], 0.46 pp, 0.0263, 0.33 pp, 4.120 sd, 2.99 sd | K3, K19, K26; `spec_checks.out` block "R2 power of the PI rule" |
+| Summary | [5.258, 55.974], 0.46 pp, 0.0263, 0.33 pp, 4.120 sd, 2.99 sd | K3, K19, K26; `spec_checks.out` block "power of the PI rule" |
 | §1 | six sessions plus an 80-step trial, nine rolling sessions | `run_inventory.tsv`; private notes |
 | §3.1 | K1 | private notes |
 | §3.1 | K6 | private notes |
 | §3.1 | K7 | private notes; `registration_checks.out` C4 (0.132934 = 266/2001; 0.118144 = 2363/20001) |
 | §3.1 | K8 | private notes; `registration_checks.out` C3 (z 1.0331 at ddof 1, 1.0341 at ddof 0) |
-| §3.1 | K10 | `spec_checks.out`, Friedman lines (Sharpe ranks); `registration_checks.out` C1 (both rankings: χ² 11.68 / 8.96 / 5.28 and 11.52 / 8.16 / 5.12) |
+| §3.1 | K10 | `spec_checks.out`, block "Friedman test" (Sharpe ranks); `registration_checks.out` C1 (both rankings: χ² 11.68 / 8.96 / 5.28 and 11.52 / 8.16 / 5.12) |
 | §3.1 | K11 | private notes |
 | §3.1 | K13 | private notes |
 | §3.1 | K14 | private notes; `registration_checks.out` C5 (23 distinct blobs over the two paths; seven with 29.823%, all −27.696%) |
@@ -1412,18 +1462,19 @@ notes" below means them.
 | §5.2, §5.6 | the 80-step SAC trial at `aff8a54`, cells 55, 65, 74; 13.606%, 0.65, −32.546% | private notes; `registration_checks.out` C9 |
 | §5.5 | seed 0 best for every agent in A; 06:55:27–07:53:51 UTC | `registration_checks.out` C2; the `created` fields of `leaderboard/historical/paper-2021/*.json` |
 | §8.5 | DDPG seed 0 in A, Sharpe 1.4252 | `summary.json`, `per_setup.share-rule.ddpg.sharpe.values`; `registration_checks.out` C2 |
-| §3.1 | K27 | private notes; `spec_checks.out` C-61 lines |
+| §3.1 | K27 | private notes; `spec_checks.out`, block "C-61 arithmetic" |
 | §3.2 | U1–U8 reasoning: 0.1139; seed means 15.99–25.10%, 29.66%, 38.52%, 30.62% | private notes; `summary.json` |
 | §4, §5.5 | 505/504 and 506/505 values; A/B identity through 2019-01-16; 4.99e-5; `68c03c7`; `1d6537…544f`, 105,680 rows; NaN moments; 1.27, 1.01, 31.534%; 50000 and 0.001 | private notes; NaN moments also `registration_checks.out` C7 |
 | §6 | 252/505 with the leading NaN; 0.04–0.14 pp | private notes; K26 |
 | §7.1 | 2.7764451052, 3.1824463053, 3.0414, 3.5581, 0.1667 | `a0_planning.out` block "P2 seed-level multipliers" |
-| §7.2 | 0.003333, 0.00041, 12.2%, 39%; 36.76, 37.6 | `spec_checks.out` block "R6 Holm bars"; `a0_planning.out` blocks "P1 Monte Carlo SE" and "P6b prototype timing" |
-| §7.3 | 2.4865, 3.5547 | `spec_checks.out` block "R6 Holm bars" |
+| §7.2 | 0.003333, 0.00041, 12.2%, 39%; 36.76, 37.6 | `spec_checks.out` block "Holm bars"; `a0_planning.out` blocks "P1 Monte Carlo SE" and "P6b prototype timing" |
+| §7.2, delta-method column | its form, after their §3.1; Remark 3.1 on Opdyke (2007) | Ledoit and Wolf (2008): §3.1 as in the last row; Remark 3.1 as numbered and printed in the journal version, p. 853, read on 2026-11-29 |
+| §7.3 | 2.4865, 3.5547 | `spec_checks.out` block "Holm bars" |
 | §7.4 | 0.821682, 1.094789, 1.384265, 1.368851, 1.326743; 1.37, 1.33; 0.061, 0.016, 0.223; 21, 23, 26, 2, 46, 49 | `2c4428f:rl_portfolio_trading.ipynb` cell 51 and `848a611` cells 51, 61–62 (`registration_checks.out` C6); `dsr_floor.out`; `run_inventory.tsv`; `a0_planning.out` block "P5 trial counts" |
-| §9 | the planning table; 0.345–0.524, 0.86–1.30, 0.095–0.168, 0.24–0.42; 2.7131 | `a0_planning.out` block "P3 paired SE"; `spec_checks.out` blocks "R6 Holm bars" and "R7 power against v1's implied edge", and the "MDE80 Holm15" lines |
-| §9 | 0.557, 4.120, 4.758, 3.303, 3.027, 0.542; 24.1, 34.4, 22.2 pp; 17.8, 25.4, 16.4 pp; 0.77, 0.72, 0.69; 0.57, 0.53, 0.51 | `spec_checks.out` block "R2 power of the PI rule"; `a0_planning.out` block "P2 seed-level multipliers" (4.120 sd × the seed sds) |
+| §9 | the planning table; 0.345–0.524, 0.86–1.30, 0.095–0.168, 0.24–0.42; 2.7131 | `a0_planning.out` block "P3 paired SE"; `spec_checks.out` blocks "Holm bars", "power against v1's implied edge" and "MDE80 at Holm's first bar" |
+| §9 | 0.557, 4.120, 4.758, 3.303, 3.027, 0.542; 24.1, 34.4, 22.2 pp; 17.8, 25.4, 16.4 pp; 0.77, 0.72, 0.69; 0.57, 0.53, 0.51 | `spec_checks.out` blocks "power of the PI rule" and "power of the PI rule at DDPG's excess in setup B"; `a0_planning.out` block "P2 seed-level multipliers" (4.120 sd × the seed sds) |
 | §10.3 | 0.132934 = 266/2001; z 1.033, p 0.1508; 0.019896 | K7, K8, K10 |
-| §12 | 0.15 s, 0.18 s, 0.154 s, 0.31–0.36 s; call counts and times | `a0_planning.out` blocks "P6 timing" and "P6b prototype timing"; private notes |
+| §12 | 0.15–0.18 s, 0.16 s, 0.18 s, 0.154 s, 0.30–0.36 s, 0.30–0.32 s; call counts and times | `a0_planning.out` blocks "P6 timing" and "P6b prototype timing" (0.16 s; 0.30–0.32 s); private notes (0.18 s and 0.31–0.36 s from the first run of 2026-11-22; 0.154 s) |
 | §16, D11 | $153,913, $13,541.98, $335,358.52, 45.9% | private notes |
 | §16 | 0.0492, t +0.00, 0.0263 | K19, K21 |
 | §3.2 (U1); §15, deviations 7 and 8; §16, D17 | Ledoit and Wolf's block choice, estimators of Ψ, interval and p-value: their §3.1, §3.2.1, §3.2.2, Algorithm 3.1, Remarks 3.2 and 3.3, equations (5) to (9), §4.1, §4.3 and §5 | Ledoit and Wolf (2008), read in full in its working-paper version: University of Zurich, Institute for Empirical Research in Economics, Working Paper No. 320, January 2008. Section, algorithm, remark, equation and footnote numbers are that version's. The journal version, *Journal of Empirical Finance* 15(5), 850–859, compared on 2026-11-29, has the same cited passages; it numbers §4.3 as §5, §5 as §6 and footnote 6 as footnote 8 |

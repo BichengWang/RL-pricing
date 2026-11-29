@@ -1,0 +1,123 @@
+== P1 Monte Carlo SE of a bootstrap p-value: sqrt(p(1-p)/B)
+  p=0.00313  B=2000: 0.00125  B=20000: 0.00039  B=100000: 0.00018
+  p=0.01000  B=2000: 0.00222  B=20000: 0.00070  B=100000: 0.00031
+  p=0.05000  B=2000: 0.00487  B=20000: 0.00154  B=100000: 0.00069
+  p=0.13300  B=2000: 0.00759  B=20000: 0.00240  B=100000: 0.00107
+  resolution 1/(B+1): B=2000: 0.000500, B=20000: 0.000050, B=100000: 0.000010
+
+== P2 seed-level multipliers
+  n=5: t=2.7764  CI half-width = 1.2417 sd  PI half-width = 3.0414 sd  smallest rank p (v1 above every seed) = 1/(n+1) = 0.1667
+  n=4: t=3.1824  CI half-width = 1.5912 sd  PI half-width = 3.5581 sd  smallest rank p (v1 above every seed) = 1/(n+1) = 0.2000
+  PI (95%, one future run) for v1's level claims; reading: above / inside / below
+  A a2c  annual_return mean   21.526 sd   5.068  PI [   6.111,   36.941]  v1  20.47  inside  v1 above every seed: False
+  A a2c  sharpe        mean    1.093 sd   0.146  PI [   0.649,    1.537]  v1   0.82  inside  v1 above every seed: False
+  A ppo  annual_return mean   15.990 sd   4.666  PI [   1.800,   30.180]  v1  27.89  inside  v1 above every seed: True
+  A ppo  sharpe        mean    1.169 sd   0.215  PI [   0.516,    1.822]  v1   1.09  inside  v1 above every seed: False
+  A ddpg annual_return mean   24.582 sd   5.857  PI [   6.767,   42.397]  v1  55.51  above   v1 above every seed: True
+  A ddpg sharpe        mean    1.161 sd   0.186  PI [   0.595,    1.727]  v1   1.38  inside  v1 above every seed: False
+  A td3  annual_return mean   23.302 sd   9.433  PI [  -5.388,   51.992]  v1  42.00  inside  v1 above every seed: True
+  A td3  sharpe        mean    1.103 sd   0.335  PI [   0.083,    2.122]  v1   1.37  inside  v1 above every seed: False
+  A sac  annual_return mean   25.104 sd   2.470  PI [  17.591,   32.617]  v1  38.95  above   v1 above every seed: True
+  A sac  sharpe        mean    1.233 sd   0.129  PI [   0.840,    1.626]  v1   1.33  inside  v1 above every seed: False
+  B a2c  annual_return mean   25.972 sd   6.468  PI [   6.301,   45.643]  v1  20.47  inside  v1 above every seed: False
+  B a2c  sharpe        mean    0.966 sd   0.145  PI [   0.524,    1.408]  v1   0.82  inside  v1 above every seed: False
+  B ppo  annual_return mean   25.274 sd   7.924  PI [   1.173,   49.375]  v1  27.89  inside  v1 above every seed: False
+  B ppo  sharpe        mean    0.947 sd   0.206  PI [   0.321,    1.572]  v1   1.09  inside  v1 above every seed: False
+  B ddpg annual_return mean   30.616 sd   8.338  PI [   5.258,   55.974]  v1  55.51  inside  v1 above every seed: True
+  B ddpg sharpe        mean    1.063 sd   0.175  PI [   0.530,    1.596]  v1   1.38  inside  v1 above every seed: True
+  B td3  annual_return mean   28.746 sd  12.267  PI [  -8.563,   66.055]  v1  42.00  inside  v1 above every seed: False
+  B td3  sharpe        mean    0.996 sd   0.304  PI [   0.070,    1.921]  v1   1.37  inside  v1 above every seed: False
+  B sac  annual_return mean   38.516 sd   7.003  PI [  17.218,   59.814]  v1  38.95  inside  v1 above every seed: False
+  B sac  sharpe        mean    1.230 sd   0.184  PI [   0.669,    1.790]  v1   1.33  inside  v1 above every seed: False
+  C a2c  annual_return mean   25.130 sd   0.409  PI [  23.885,   26.375]  v1  20.47  below   v1 above every seed: False
+  C a2c  sharpe        mean    1.026 sd   0.013  PI [   0.987,    1.065]  v1   0.82  below   v1 above every seed: False
+  C ppo  annual_return mean   23.888 sd   1.160  PI [  20.360,   27.416]  v1  27.89  above   v1 above every seed: True
+  C ppo  sharpe        mean    0.982 sd   0.036  PI [   0.874,    1.091]  v1   1.09  inside  v1 above every seed: True
+  C ddpg annual_return mean   16.175 sd   5.379  PI [  -0.185,   32.534]  v1  55.51  above   v1 above every seed: True
+  C ddpg sharpe        mean    0.701 sd   0.168  PI [   0.188,    1.213]  v1   1.38  above   v1 above every seed: True
+  C td3  annual_return mean   15.700 sd   5.774  PI [  -1.861,   33.262]  v1  42.00  above   v1 above every seed: True
+  C td3  sharpe        mean    0.698 sd   0.210  PI [   0.061,    1.336]  v1   1.37  above   v1 above every seed: True
+  C sac  annual_return mean   15.089 sd   7.615  PI [  -8.071,   38.249]  v1  38.95  above   v1 above every seed: True
+  C sac  sharpe        mean    0.658 sd   0.263  PI [  -0.143,    1.459]  v1   1.33  inside  v1 above every seed: True
+
+== P3 paired SE of dSharpe (seed-averaged series minus 1/N), planning: B=2000, block 8, seed 0
+  A a2c  n=504 corr 0.773  SE 0.370  MDE80 0.919  1/N Sharpe 1.1049  v1 edge -0.285  power vs v1 edge nan
+  A ppo  n=504 corr 0.651  SE 0.524  MDE80 1.303  1/N Sharpe 1.1049  v1 edge -0.015  power vs v1 edge nan
+  A ddpg n=504 corr 0.767  SE 0.370  MDE80 0.921  1/N Sharpe 1.1049  v1 edge +0.275  power vs v1 edge 0.18
+  A td3  n=504 corr 0.780  SE 0.345  MDE80 0.858  1/N Sharpe 1.1049  v1 edge +0.265  power vs v1 edge 0.19
+  A sac  n=504 corr 0.764  SE 0.349  MDE80 0.868  1/N Sharpe 1.1049  v1 edge +0.225  power vs v1 edge 0.16
+  B a2c  n=504 corr 0.976  SE 0.145  MDE80 0.360  1/N Sharpe 1.1049  v1 edge -0.285  power vs v1 edge nan
+  B ppo  n=504 corr 0.969  SE 0.189  MDE80 0.469  1/N Sharpe 1.1049  v1 edge -0.015  power vs v1 edge nan
+  B ddpg n=504 corr 0.962  SE 0.173  MDE80 0.431  1/N Sharpe 1.1049  v1 edge +0.275  power vs v1 edge 0.48
+  B td3  n=504 corr 0.968  SE 0.147  MDE80 0.365  1/N Sharpe 1.1049  v1 edge +0.265  power vs v1 edge 0.56
+  B sac  n=504 corr 0.955  SE 0.189  MDE80 0.469  1/N Sharpe 1.1049  v1 edge +0.225  power vs v1 edge 0.33
+  C a2c  n=505 corr 0.990  SE 0.095  MDE80 0.237  1/N Sharpe 1.1108  v1 edge -0.291  power vs v1 edge nan
+  C ppo  n=505 corr 0.989  SE 0.099  MDE80 0.245  1/N Sharpe 1.1108  v1 edge -0.021  power vs v1 edge nan
+  C ddpg n=505 corr 0.989  SE 0.143  MDE80 0.356  1/N Sharpe 1.1108  v1 edge +0.269  power vs v1 edge 0.59
+  C td3  n=505 corr 0.974  SE 0.168  MDE80 0.417  1/N Sharpe 1.1108  v1 edge +0.259  power vs v1 edge 0.46
+  C sac  n=505 corr 0.989  SE 0.119  MDE80 0.297  1/N Sharpe 1.1108  v1 edge +0.219  power vs v1 edge 0.58
+  MDE multiplier z(0.95)+z(0.80) = 2.4865
+
+== P4 MinTRL planning values (normal returns: skew 0, kurtosis 3), one-sided 95%
+  a2c  SR*=0           MinTRL    1016.3 sessions =   4.03 years
+  a2c  SR*=1/N 1.1049  v1 Sharpe at or below the threshold: MinTRL undefined
+  ppo  SR*=0           MinTRL     576.2 sessions =   2.29 years
+  ppo  SR*=1/N 1.1049  v1 Sharpe at or below the threshold: MinTRL undefined
+  ddpg SR*=0           MinTRL     360.4 sessions =   1.43 years
+  ddpg SR*=1/N 1.1049  MinTRL    9044.0 sessions =  35.89 years
+  td3  SR*=0           MinTRL     365.6 sessions =   1.45 years
+  td3  SR*=1/N 1.1049  MinTRL    9738.6 sessions =  38.65 years
+  sac  SR*=0           MinTRL     387.8 sessions =   1.54 years
+  sac  SR*=1/N 1.1049  MinTRL   13503.9 sessions =  53.59 years
+
+== P5 trial counts on the 2019-2020 window (2021 run inventory)
+  once-trained valid agent-session results: 20 (+1 SAC 80-step trial, aff8a54 cell 74) = 21
+  DDPG once-trained valid sessions: 4 ['S1', 'S2', 'S4', 'S6 (REPORTED)']
+  rolling agent results scored on the window (RS1-RS9 rows): 26; LSTM backtests: 2 (row 1)
+  all results scored on the window: 49
+
+== P6 timing: one 20,000-resample paired bootstrap, synthetic returns, n = 504
+  rl.bench.scoring.sharpe_difference, B=20,000: 0.16 s
+
+== P2b leave-one-out PI readings (n = 4) for v1's annual-return and Sharpe claims
+  A a2c  annual_return -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  A a2c  sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  A ppo  annual_return -s0:above -s1:inside -s2:inside -s3:inside -s4:inside
+  A ppo  sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  A ddpg annual_return -s0:above -s1:above -s2:above -s3:above -s4:above
+  A ddpg sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  A td3  annual_return -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  A td3  sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  A sac  annual_return -s0:above -s1:above -s2:above -s3:above -s4:above
+  A sac  sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B a2c  annual_return -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B a2c  sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B ppo  annual_return -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B ppo  sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B ddpg annual_return -s0:inside -s1:inside -s2:inside -s3:above -s4:above
+  B ddpg sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B td3  annual_return -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B td3  sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B sac  annual_return -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  B sac  sharpe        -s0:inside -s1:inside -s2:inside -s3:inside -s4:inside
+  C a2c  annual_return -s0:below -s1:below -s2:below -s3:below -s4:below
+  C a2c  sharpe        -s0:below -s1:below -s2:below -s3:below -s4:below
+  C ppo  annual_return -s0:above -s1:above -s2:inside -s3:inside -s4:inside
+  C ppo  sharpe        -s0:above -s1:above -s2:inside -s3:inside -s4:inside
+  C ddpg annual_return -s0:above -s1:above -s2:above -s3:above -s4:above
+  C ddpg sharpe        -s0:above -s1:inside -s2:above -s3:above -s4:above
+  C td3  annual_return -s0:above -s1:above -s2:above -s3:above -s4:above
+  C td3  sharpe        -s0:inside -s1:above -s2:inside -s3:inside -s4:inside
+  C sac  annual_return -s0:above -s1:inside -s2:inside -s3:inside -s4:inside
+  C sac  sharpe        -s0:above -s1:inside -s2:inside -s3:inside -s4:inside
+
+== P3b MDE for the primary comparison under Holm (16 tests), one-sided, 80% power
+  unadjusted 0.05: multiplier 2.4865 x SE
+  Holm first bar 0.05/16: multiplier 3.5760 x SE
+
+== P6b prototype timing on synthetic returns (n = 504); no committed record is used
+  PW-Patton CB block length on a synthetic difference series: 1.47
+  PW-Patton CB block length on AR(1) phi=0.5, n=20000: 36.76
+  studentised CBB, block 4, B=20,000: 0.31 s
+  studentised CBB, block 8, B=20,000: 0.32 s
+  studentised CBB, block 16, B=20,000: 0.30 s
