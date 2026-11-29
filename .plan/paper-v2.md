@@ -1,51 +1,66 @@
 # P2.6: arXiv v2 of the paper
 
-Status: proposal of 2026-11-22. Its drafts are public from 2026-11-29, under
-[`docs/paper/`](../docs/paper/README.md) ([`decisions.md`](decisions.md),
-2026-11-23); nothing else in it is decided. The open decisions are rows 13 to
-23 of [`WHITEBOARD.md`](../WHITEBOARD.md), each ending with its recommended
-option. The owner's choices go into one [`decisions.md`](decisions.md) entry,
-drafted in
-[`docs/paper/drafts/decisions-entry.md`](../docs/paper/drafts/decisions-entry.md)
-and proposed to merge on 2026-12-21, after the co-author notice period. That
-defers the rule of [`README.md`](README.md), "change `decisions.md` first when
-direction changes", by three weeks; the rows stay on the whiteboard until the
-entry merges. Owner: Bicheng Wang.
+Status: decided 2026-11-29 ([`decisions.md`](decisions.md)). P2.6 is arXiv v2
+only, on existing evidence, with no new runs. Its analysis-only re-reading of
+committed records (A0) is report R7, `r7-wang-zhang-retest`. The plan was
+proposed on 2026-11-22, and its drafts are public under
+[`docs/paper/`](../docs/paper/README.md) from 2026-11-29
+([`decisions.md`](decisions.md), 2026-11-23). Still open: rows 17, 18 and 23 of
+[`WHITEBOARD.md`](../WHITEBOARD.md), each ending with its recommended option.
+Owner: Bicheng Wang.
 
 ## What P2.6 is, and what it is not
 
 The plan's line, in [`phase-2-live-verdicts.md`](phase-2-live-verdicts.md):
 "arXiv v2 of Wang & Zhang 2609.31870 with the R0 findings", owned by the owner,
 depending on P0.3 (the R0 report), with acceptance "v2 posted". P2.6 replaces
-the lab's own paper on arXiv, under the same identifier, inside Phase 2
-(2027-01-01 → 2027-03-31). Its preparation (the notice, the registrations, A0
-and the code PRs) falls in December 2026, inside Phase 1, and
-[`phase-1-first-reports.md`](phase-1-first-reports.md) does not list it yet.
+the lab's own paper on arXiv under the same identifier. It is a Phase 2 item
+(2027-01-01 → 2027-03-31), but its work (R7's registration, A0's code, run and
+outputs, and the paper's placeholders) falls mostly in December 2026, inside
+Phase 1, and [`phase-1-first-reports.md`](phase-1-first-reports.md) does not
+list it yet. v2 can post before Phase 2 opens, once both gates pass.
 The lab paper P3.1 ([`phase-3-authority.md`](phase-3-authority.md)) is a new
 paper, "Do trading-AI results survive? Pre-registered reproductions of N
-published claims", across R0–R4 and the protocol. v2 and v3 are about one
-paper's claims; P3.1's abstract would not lead with v1.
+published claims", across R0–R4 and the protocol. v2 is about one paper's
+claims; P3.1's abstract would not lead with v1.
 
-| Topic | In v2 and v3 | In P3.1 |
+| Topic | In v2 | In P3.1 |
 | --- | --- | --- |
-| v1's claims and the new runs on them | owns them; the new runs are the lab's record under a new report id | cites v3 and the new report in one row and one paragraph; reprints none of their tables or figures |
+| v1's claims and A0's readings of them | owns them; A0's readings are the lab's record under R7 | cites v2 and R7 in one row and one paragraph; reprints none of their tables or figures |
 | R0 | restated as post hoc evidence about v1 | one of N re-tests |
 | Protocol, verdict machinery, live track, ledger | used as instruments, in one paragraph | owns them |
-| The turbulence rule: R0's setup A against B, and any ablation of it | one sentence; no new run uses the rule | owns it |
+| The turbulence rule: R0's setup A against B, and any ablation of it | one sentence | owns it |
 | Survivorship-free ETF and crypto tasks, offline RL on crypto, benchmark-wide multiple-comparison and overfitting statistics | at most one paragraph of supporting evidence | owns them |
 | Share environment against weights environment (R0's open question) | named as open | owns it |
-| A point-in-time universe on licensed data | named as open (row 19) | if data are bought |
-| A prospective continuation of the retraining test (E8-P) | registered only | scored by the live track |
+| A point-in-time universe on licensed data | named as open | if data are bought |
+| Forward retraining and the other claims R0 did not test | marked untested | not planned; a test needs its own registration and plan item |
 
 One home per result set: if either paper goes to an archival venue, the other
-does not reuse its results. Proposed: v2 and v3 stay on arXiv only, and the
-owner settles the venue question before P3.1's drafting opens with Phase 3 on
+does not reuse its results. Proposed: v2 stays on arXiv only, and the owner
+settles the venue question before P3.1's drafting opens with Phase 3 on
 2027-04-01.
 
 ## What exists today
 
-From the repository at `e965b20`:
+As of 2026-11-29:
 
+- **The research round** of 2026-11-21 and 2026-11-22 made a claim-by-claim
+  inventory of v1 (95 claims), recovered the 2021 setup from git history,
+  recomputed R0's and the README's numbers from committed records, and built a
+  bibliography of 223 entries, each checked against a primary record. Nothing
+  was trained or backtested. Its notes remain outside the repository (row 17).
+- **The drafts** (#159), public under [`docs/paper/`](../docs/paper/README.md)
+  from 2026-11-29: the v2 text, [`main.tex`](../docs/paper/main.tex), with its
+  bibliography and its claim-by-claim change list,
+  [`CHANGES.md`](../docs/paper/CHANGES.md); and A0's registration draft,
+  [`a0-registration.md`](../docs/paper/drafts/a0-registration.md), which
+  merges as R7's registration (gate 1). The stage-2 registration drafts and
+  the draft `decisions.md` entry, which #159 also published, are removed (Not
+  pursued).
+- **The corrections of #159.** Of the 26 corrections to the R0 report and the
+  README that the research round listed, 23 merged on 2026-11-29: the R0 ones
+  under R0's dated Corrections section, the README's in place. No verdict
+  changed. Three wait (Gates).
 - **R0's verdicts.** [R0](../reports/r0-wang-zhang-2026/report.md) re-tested
   eight claims at L2, five seeds per agent in three setups, under a post hoc
   pre-registration: ✗ for DDPG's 55.5% annual return; ◐ for the Sharpe ratios
@@ -56,193 +71,105 @@ From the repository at `e965b20`:
   rows ran the lab's forecaster, not the paper's pipeline (5); rolling
   retraining, leveraged LSTM, cumulative return, and the return and drawdown
   figures of TD3, SAC, PPO and A2C (8).
-- **The R0 notice.** [`reply.md`](../reports/r0-wang-zhang-2026/reply.md)
-  records it as sent on 2026-11-01 23:19 UTC, the announcement about seven
-  hours later as a deviation from the seven-day rule, and no reply yet.
 - **The 2021 notebooks** left `main` in `0feaad7` (#84, 2026-10-13) and remain
   in git history ([`docs/toolkit.md`](../docs/toolkit.md), "Changes from the
-  2021 version").
-- **What the toolkit cannot run yet** ([`docs/toolkit.md`](../docs/toolkit.md)
-  and the code). No single-agent walk-forward mode: the only retraining loop is
-  the rolling ensemble, whose standalone accounts retrain A2C, PPO and DDPG but
-  not TD3 or SAC (`DRLEnsembleAgent`). No same-close execution: every run fills
-  at the next open, and a saved run not recorded as `next_open` is refused
-  (`rl/autotrain/training.py`). No S&P 500 series is committed in the
-  repository, and R0 used none (its Deviation 3); SPY is one of the ten assets
-  of the `us-multi-asset` task. `--benchmark SPY` adds an unhashed Yahoo
-  buy-and-hold column, and the toolkit's metrics (`rl/trade/metrics.py`)
-  include no alpha or beta; `rl/bench/scoring.py` computes them against a
-  series it is given. Per-agent hyperparameters can be set only from Python
-  (`TrainConfig.model_kwargs`), and evaluation is always deterministic.
+  2021 version"), where A0 reads them.
 - **Data.** No licensed equity data is recorded as bought: P0.6 (Sharadar
   Prices) has no written confirmation or purchase recorded, and it covers
   prices only. No source in the repository or its data plan supplies historical
-  index membership or market capitalisation.
+  index membership or market capitalisation, so the point-in-time universe
+  stays open, and v2 names it as open. A0 needs no data beyond committed
+  records.
 
-## The research round of 2026-11-21 and 2026-11-22
+## Shape: one replacement
 
-A research round prepared this proposal. It made a claim-by-claim inventory of
-v1 (95 claims), recovered the 2021 setup from git history, recomputed R0's and
-the README's numbers from committed records, and built a bibliography of 223
-entries, each checked against a primary record. Each of its eleven reports on
-the repository and on v1 was checked a second time. A design round followed:
-three rival designs, three referee-style judgements, seven experiment
-specifications and three critical reviews. Nothing was trained or backtested,
-and nothing in the repository was changed. On 2026-11-29 the drafts became
-public ([`decisions.md`](decisions.md), 2026-11-23): the stage-1 paper draft,
-the two registration drafts and the draft `decisions.md` entry are under
-[`docs/paper/`](../docs/paper/README.md), and 23 of the 26 corrections to the
-R0 report and the README merged (gate 4). The research notes remain outside
-the repository (row 17).
+Title, decided 2026-11-29: *Deep Reinforcement Learning for Equity Trading:
+Corrections and a Multi-Seed Re-Examination*. It keeps v1's opening words for
+readers who reach the paper by its bare identifier, and names no method that
+v2 does not test.
 
-## Proposed shape: two replacements under one title
+| Version | Contents, by category | Needs | Gates | Posts |
+| --- | --- | --- | --- | --- |
+| arXiv v2 | Corrections to v1, each traced to committed records; R0 restated as post hoc evidence, read by the rules of A0's registration; reference points from committed records; a claim table giving every v1 claim its v2 status, with untested claims marked untested | no runs and no new data; A0 (under 0.2 CPU-h) | A0's registration merged as R7 before its code, and A0's outputs in the text; arXiv's written answer | by 2027-01-04, and earlier once both gates pass |
 
-Title proposed for both (row 15): *Deep Reinforcement Learning for Equity
-Trading: Corrections and a Multi-Seed Re-Examination*. It keeps v1's opening
-words for readers who reach the paper by its bare identifier, names no method
-that stage 1 does not test, and stays true if P2.6 closes on stage 1.
+**Untested, and said so.** Forward retraining, the method in v1's title, and
+the other claims R0 did not test (above) stay untested, and v2 says so. A0's
+readings of some of their values are post hoc and do not test them. There is
+no v3: v2 is the version P2.6 posts (Not pursued).
 
-| Stage | Version | Contents, by category | Needs | Gates | Posts |
-| --- | --- | --- | --- | --- | --- |
-| 1 | arXiv v2 | Corrections to v1, each traced to committed records; R0 restated as post hoc evidence, read by the rules of an analysis-only registration (A0); reference points from committed records; a claim table giving every v1 claim its v2 status, with untested claims marked untested; the stage-2 registration cited by commit, with no promise that it will run | no runs and no new data; A0 (under 0.2 CPU-h) | notice of 2026-12-07 and its 14 days; arXiv's written answer; A0 run from its merged registration; corrections merged (gates 1 to 4) | 2027-01-04 (fallback 2027-01-11) |
-| 2 | arXiv v3 | The registered runs on v1's window and on a later window; alpha and beta against SPY (E4); the L1 re-run of the 2021 code (E2) if its container works; the new report under its own id; the updated claim table | the core runs (97.27 CPU-h) from 2027-01-16 | stage-2 registration merged before its code; E3-0 passes; run cut-off 2027-02-07; second notice from 2027-02-22; new report published by 2027-03-22 | 2027-03-08 (latest 2027-03-29) |
+**Why soon.** The bare identifier resolves to the latest version, so v1, with
+the 55.5% headline that R0 marks ✗, stays the version of record until v2
+replaces it.
 
-The owner holds both stages: the decisions, both notices, every merge and both
-postings.
-
-**Why two rather than one.** The bare identifier resolves to the latest
-version, so v1, with the 55.5% headline that R0 marks ✗, stays the version of
-record until it is replaced. Stage 1 needs no laptop time, which R1's runs and
-then R5's L2 hold until 2027-01-15. The stage-2 registration, merged and cited
-by stage 1, commits the design in public before any result exists. The risks
-(the 2021 container, the calendar, the notice) do not fall on one date. One
-replacement in March would be cleaner for citations, but would leave v1's
-abstract up about nine more weeks (2027-01-04 against 2027-03-08). Two
-replacements cost two notices, two arXiv Comments fields and citations to an
-interim version; that cost is bounded because stage 1 is complete on its own
-and the title does not change.
-
-**Cut-off.** Stage 1 is P2.6 as worded and is written to stand alone as the
-final version. If the new report is not published by 2027-03-22, a
-`decisions.md` line closes P2.6 on stage 1 and makes stage 2 its own plan
-item. The latest stage-2 posting inside P2.6's window is 2027-03-29.
+The owner holds the decisions, every merge and the posting.
 
 Bicheng Wang will prepare v2 as its sole author. The revision will credit
 Bicheng Wang and Xinyi Zhang for the original study and describe their
 contributions. The inquiry to arXiv support below will ask what confirmation
 is required to replace a jointly authored v1 with a sole-author v2.
 
-## Gates before the registrations merge and v2 posts
+## Gates before v2 posts
 
-1. **Co-author notice.** The drafts are public from 2026-11-29, ahead of the
-   notice ([`decisions.md`](decisions.md), 2026-11-23). The notice goes out
-   with them as soon as the owner sends it, proposed for 2026-12-07. It
-   carries every draft with the evidence and the reproduction commands, as
-   the protocol asks ([`lab-protocol.md`](lab-protocol.md), Authors): the
-   stage-1 text with a claim-by-claim change list, the A0 and stage-2
-   registrations, the corrections, and the draft `decisions.md` entry. The 14
-   days, twice the protocol's seven (row 16), now run before the
-   registrations merge under the report's id and before v2 posts: a pull
-   request with the `auto-merge` label merges within a minute. A change to a
-   verdict rule, family or arm in those days restarts the 14 days for the
-   registration; any other change goes to the co-author as a dated
-   supplement. The new report and v3 get their own 14-day notice from
-   2027-02-22.
-2. **arXiv's written answer.** Questions on the replacement procedure and on
-   the cross-lists (row 23) go to arXiv support in writing by 2026-12-04.
-   Stage 1 posts only after the written answer arrives, and follows it; the
-   answer is archived with the new report.
-3. **Registration before code.** On 2026-12-21, each in its own docs-only PR,
-   in this order: the `decisions.md` entry; A0's registration; the stage-2
-   registration with a `claims.json` of null verdicts. The corrections merged
-   on 2026-11-29 (gate 4). A0's code and run follow its registration, and
-   stage 1 does not post without them. The stage-2 code follows the stage-2
-   registration ([`lab-protocol.md`](lab-protocol.md), Pre-registration).
-   After that, only a dated addendum merged before the first fit may settle
-   an implementation detail; it names the code commit and data hashes and
-   changes no claim, threshold, verdict rule, family, arm, seed, window or
-   cut-off.
-4. **Corrections to the R0 report and the README.** The research round lists
-   26; 23 of them merged on 2026-11-29, with the drafts: the R0 ones under
-   R0's dated Corrections section, the README's in place. They go to the
-   co-author with the notice. Two wait, as planned: "v1" added to the
-   repository's citations of 2609.31870 merges when stage 1 posts (the
-   citation PR), and the pointer from R0's rows in the verdict table to the
-   new report merges with that report. The remaining item is [to be completed
-   by the authors]. R0's `preregistration.md` and `claims.json` are not
-   edited.
+1. **A0's registration before its code, as R7.** The A0 draft merges as
+   `reports/r7-wang-zhang-retest/preregistration.md`, in its own docs-only
+   pull request, with the planning observations it cites by hash in
+   `reports/r7-wang-zhang-retest/prereg-observations/`. A0's code follows in a
+   code pull request, and its outputs in a third, after the run
+   ([`lab-protocol.md`](lab-protocol.md), Pre-registration). After the
+   registration merges, only a dated addendum merged before the run may settle
+   a choice the code finds open; it changes no claim, reading rule, family,
+   input or number of resamples. v2 does not post without A0's outputs.
+2. **arXiv's written answer.** The inquiry asks what confirmation is required
+   to replace a jointly authored v1 with a sole-author v2 (#158); it also asks
+   about the replacement procedure and the cross-lists (row 23). It goes to
+   arXiv support in writing by 2026-12-04. v2 posts only after the written
+   answer arrives, and follows it.
 
-**Wording.** Both windows have been seen: v1 and R0 scored 2019–2020, and the
-people running the tests lived through 2021–2025. v2, v3 and the new report
-therefore say "registered before the runs", never "pre-registered", and mark
-each result registered (commit, date) or not. The one exception is E8-P, whose
-sessions lie after its freeze. The new report's registration keeps the
+**Corrections that still wait.** Three of the 26. "v1" added to the
+repository's citations of 2609.31870 merges when v2 posts, because the bare
+identifier then resolves to v2 (the citation PR). The pointer from R0's rows
+in the verdict table to R7 merges with A0's outputs. The third is [to be
+completed by the authors]. R0's `preregistration.md` and `claims.json` are not
+edited.
+
+**Wording.** v1 and R0 scored 2019–2020, and A0 re-reads records that have
+been examined before, so every A0 reading is post hoc. v2 and R7 call A0
+"registered before its code", never "pre-registered" or "confirmatory", and
+mark each result registered (commit, date) or not. R7's registration keeps the
 protocol's file name, `preregistration.md`.
 
-## Experiment programme
+## A0, report R7
 
-Ids are working ids; the registration fixes them. Compute is at R1's probe
-rates on the M5 laptop (A2C 74 s, PPO 65 s, DDPG 650 s per 100,000-step fit,
-TD3 and SAC assumed at DDPG's rate), 2–4× wall time under contention.
-Predictions and verdict rules belong to the registration.
+| What it computes | From which committed records | Fits | Compute |
+| --- | --- | --- | --- |
+| What can be said about v1 from committed records alone, every reading post hoc: the trace of v1's Tables 3 and 4 to the stored 2021 outputs, with the DDPG (retrained) drawdown erratum; the 2021 run history and trial counts; R0's seed distributions against v1's printed values; each seed-averaged series against 1/N; paired standard errors, smallest detectable effects, power and minimum track record; deflated Sharpe ratios over a grid of trial counts; reference points, the dollar value of the 100-share cap and the benchmark the 2021 code used; conversions between alpha conventions; the comparative readings ("highest", "better balance") | R0's evidence (`summary.json`, the per-run file and the daily account values of its 50 runs in setups A and B), the setup C records under `leaderboard/historical/paper-2021/` and the 2021 notebooks in git history, each checked by sha256 or blob id; v1's printed values, transcribed once into a committed file and checked against v1's arXiv source | 0 | under 0.2 CPU-h |
 
-| Id | Question | Fits | CPU-h | Depends on | Core or optional |
-| --- | --- | --- | --- | --- | --- |
-| A0 | What can be said about v1 from committed records alone? Every reading post hoc | 0 | under 0.2 | its own registration | stage 1, required |
-| E3-0 | Does R0 setup B reproduce at HEAD on a fresh hashed download? | 27 (+25) | 2.48 (+2.32) | hashed downloads; bridge scorer | core; gate for stage 2 |
-| E1 | On 2019–2020, does one refit before 2020 change each agent's result against training once? | 205 | 23.79 | E3-0; driver and switches; throughput probe | core |
-| E1-10k | At v1's trained-once buffer of 10000, where do v1's trained-once DDPG, TD3 and SAC values fall in the seed distribution? | 60 | 10.83 | E1's code | core |
-| R-S1 | Holding each trained-once policy fixed, how much do same-close fills move its result? | 0 | minutes | E1, E1-10k; same-close transform | outside the core, zero fits |
-| E8 | From 2021-07-01 to 2025-12-31, after v1's window, does yearly forward retraining change each agent's result against training once? | 502 (fallback 252) | 58.23 (29.21) | E3-0; E1's code; data gates; hashed SPY and T-bill series | core |
-| E8-B | Does E8's retraining contrast depend on the price-adjustment basis? | 100 | 1.93 | E8 | core |
-| E4 | What are alpha and beta against the S&P 500 for R0's runs and the new arms, and how do 1/N and random portfolios of the 20 stocks compare with SPY? | 0 | seconds | hashed SPY, `^GSPC` and T-bill series | outside the core, zero fits |
-| E2 | Where do v1's Table 4 values fall among replicates of the 2021 code, re-run in a pinned container? | 150 + 10 | 19.22 at R1's rates | the container | outside the core, on GitHub Actions |
-| E1-S (training arm) | How much does training under same-close fills add to R-S1's effect? | 50 | 5.80 | R-S1; date rule | optional |
-| E1-L | Does the download's price-adjustment basis move the trained-once result on 2019–2020? | 52 | 6.00 | E1; date rule | optional |
-| E11 | Does a 400,000-step budget change trained-once DDPG and SAC? | 10 | 7.22 | E1's code; date rule | optional |
-| E8-10k | On E8's window, how do trained-once DDPG, TD3 and SAC do at buffer 10000? | 30 | 5.42 | E8; date rule | optional |
-| E8-D | Does E8's retraining contrast change at the library's default hyperparameters? | 250 | 29.01 (a lower bound) | E8; date rule | optional |
-| E3-0P | Follow-up of E3-0, run only if E3-0 calls for it | 25 | 2.32 | E3-0 | conditional |
-| E8-P | Does the retrained arm hold on sessions after a 2027 freeze? | 100 | 11.6 | E8; a frozen-policy replay for the share environment | registration only; scored later by the live track |
+A0 trains nothing, runs no backtest and downloads nothing. Its readings are not
+verdicts: they go to `readings.json`, not `claims.json`, and R0's verdicts,
+`preregistration.md` and `claims.json` stay as they are. A0 runs
+single-threaded on the M5 laptop, beside other runs; CI checks its outputs,
+and they fill the paper's A0 placeholders, which
+[`CHANGES.md`](../docs/paper/CHANGES.md) lists.
 
-**Totals**, from the unrounded per-item figures. The proposed core (E3-0, E1,
-E1-10k, E8, E8-B) is 894 fits and 97.27 CPU-h: 12.2 h on 8 workers, 24.3–48.6 h
-at 2–4× contention, or 68.25 CPU-h with E8 at its 10-seed fallback. The
-optional items add 392 fits and 53.46 CPU-h, for 1,286 fits and 150.73 CPU-h
-on the laptop. E3-0P (25 fits, 2.32 CPU-h, only if triggered), E2 (160 fits,
-on GitHub Actions) and E8-P (registered only) are not in these totals. Replays
-and controls cost no fits.
+## Code and data A0 needs
 
-**Order.** E3-0 → E1 → E1-10k (with R-S1) → E8 block 1 → E8 block 2 → E8-B →
-the optional items (E1-S, E1-L, E11, E8-10k, E8-D), each started only if every
-item ahead of it has finished and the date is no later than 2027-02-01. E4 and
-E2 run in parallel. At the cut-off proposed for the registration, 2027-02-07,
-an unfinished block is dropped by date. The scorer runs once, after every
-planned run or the cut-off. Not proposed for v2 or v3: E3-B (a one-switch
-ladder, 22.7 CPU-h), E6 (a re-run of v1's Table 3 forecasters), E7 (a
-comparison of DDPG's and TD3's sensitivity to hyperparameters), E10 (the share
-environment against the weights environment, to P3.1) and E1-Q (a quarterly
-retraining arm, 700 fits, 81.2 CPU-h). E5 (the forecast strategy) and E9 (a
-point-in-time universe) wait on rows 20 and 19.
+A0's three pull requests come in this order, each on its own; code merges
+after the registration it serves ([`lab-protocol.md`](lab-protocol.md),
+Pre-registration). The paper's source is public as a draft from 2026-11-29.
 
-## Code and data to prepare
-
-Each item is its own PR. Code merges after the registration it serves; the
-paper's source is public as a draft from 2026-11-29.
-
-| Item | Needed by |
+| Item | When |
 | --- | --- |
-| A0's scripts in the new report's `evidence/a0/`, with a CI job | A0 |
-| Bridge scorer, and a runner that refuses to start without a passing bridge check on `main` | E3-0 |
-| Single-agent walk-forward driver for all five agents, split into a fit-only and a trade-only step, with slice settings and boundary rules | E1, E8 and their variants |
-| Switches: hyperparameters from the command line, sampled or deterministic evaluation, and `--no-run-stats` (a run writes its account, action and execution files but no performance table or plot) | every stage-2 run |
-| Collector and paired scorer, built on R1's [`l2_runs.py`](../reports/r1-finrl-ensemble/evidence/l2_runs.py) and [`l2.py`](../reports/r1-finrl-ensemble/evidence/l2.py), with SciPy pinned in `requirements.txt` in the same PR | E1, E1-10k, E8, E8-B |
-| Price-file builders with their checks, the same-close transform, and E8's data gates | E1, R-S1, E1-S, E1-L, E8, E8-B |
-| Zero-fit replays and learning controls: an untrained-network policy, an equal-dollar policy through the environment, divergence and support diagnostics | E1, E1-10k, E8 |
-| Hashed downloads of the 20 stocks' prices, SPY and `^GSPC`, on the pattern of R1's [`fetch_inputs.py`](../reports/r1-finrl-ensemble/evidence/fetch_inputs.py), and of FRED's DTB3 through R1's [`l1.py`](../reports/r1-finrl-ensemble/evidence/l1.py); each file's hash and download date are recorded, and the file itself is never committed | E3-0, E1, E4, E8 |
-| Tests for prefix identity and same-seed determinism of `run_training` (untested today), and for the gradient-update count | every stage-2 run |
-| A container for the 2021 code: notebook export, the pinned 2021 software stack, a replacement downloader declared as a deviation, a rescaler and a collector, run on GitHub Actions like R1's L1 | E2 |
-| The paper's source under [`docs/paper/`](../docs/paper/README.md), which the site's publication globs leave out (`docs/site_hooks.py`, `SOURCES`); `.gitignore` keeps the built PDF and tectonic's by-products (`.aux`, `.bbl`, `.out`, `.xdv`, `.tar.gz`) out of git, a rule added with the drafts on 2026-11-29 | stage 1; the draft is public from 2026-11-29 |
+| R7's registration: the A0 draft as `reports/r7-wang-zhang-retest/preregistration.md`, with the planning observations it cites by hash in `reports/r7-wang-zhang-retest/prereg-observations/` | first, in a docs-only pull request |
+| A0's scripts in `reports/r7-wang-zhang-retest/evidence/a0/` (the input manifest, v1's cells, the extraction of the 2021 records from git, the statistics, the runner, the figures and the reproduction commands), their tests in `tests/`, and a CI job, `a0`, that runs them on the lock with full history | second, in a code pull request |
+| A0's outputs: manifest, extracted history, summary, readings, tables and figures, from one run and a repeat in a second fresh checkout at the same commit that matches it byte for byte, run times and log aside | third, after the run; the pull request's message records the code commit, the registration's commit and the hashes of both runs |
+| The paper's source under [`docs/paper/`](../docs/paper/README.md), which the site's publication globs leave out (`docs/site_hooks.py`, `SOURCES`); `.gitignore` keeps the built PDF and tectonic's by-products (`.aux`, `.bbl`, `.out`, `.xdv`, `.tar.gz`) out of git, a rule added with the drafts on 2026-11-29 | public as a draft from 2026-11-29 (#159); final when v2 posts |
+
+Nothing is downloaded, and no licensed data, API spend or large-memory host is
+needed. Every input is a committed file, checked by sha256, or a git object of
+the 2021 history, so A0 needs a full clone, never a shallow one. v1's arXiv
+source is checked once by hash and is not committed. The statistics use numpy
+and the standard library on the `requirements.txt` lock; the figures add
+matplotlib.
 
 ## Timeline
 
@@ -250,47 +177,33 @@ The first row is a record; the other dates are proposals.
 
 | Dates | Work | Beside it |
 | --- | --- | --- |
-| 2026-11-29 | The drafts published under `docs/paper/`; 23 of the 26 corrections merged ([`decisions.md`](decisions.md), 2026-11-23) | – |
-| 2026-11-23 → 11-30 | Owner reads the design in the private notes, decides rows 13 to 16 and, under row 14, names the new report's id | R1 draft to its authors (P1.1), the R2 decisions (Phase 1 owner decision 2) and R5's L1 go/no-go (R5 pre-registration §14) were set for 11-24; R1 published and the R2 pre-registration due 12-01 |
-| 12-02 → 12-06 | Rows 17 to 23 decided, row 23 before the arXiv support questions go out in writing by 12-04; the drafts under `docs/paper/` brought into line with the decisions, and the evidence and reproduction commands for the notice. By 12-04 the owner confirms the 12-07 notice or moves to the fallback | the drafts stay drafts until they merge under the report's id |
-| **12-07 (Mon)** | **Co-author notice**, every draft attached | 14 days before the registrations merge and before v2 posts |
-| 12-08 → 12-20 | Revisions only; no v2 work on 12-15 | R4 gate and R5 L1 on 12-15 |
-| **12-21 (Mon)** | Merges, each its own docs-only PR: `decisions.md` entry; A0 registration; stage-2 registration | before any code |
-| 12-22 → 12-23 | A0 code PR, run and outputs PR; outputs sent to the co-author as a supplement | – |
-| 12-22 → 2027-01-15 | Code PRs; the E2 container; hashed downloads; E8's data gates; the addendum naming code and hashes | laptop held by R5 L2 |
-| 12-28 → 01-02 | Stage-1 text final, with A0's registered values; a PR prepared that adds "v1" to the repository's citations of 2609.31870, because the bare identifier will then resolve to v2 (the citation PR) | – |
-| **2027-01-04 (Mon)** | **Post stage 1 (arXiv v2)** after arXiv's written answer; the citation PR merged | R2 published 01-05 |
-| 01-16 → 01-18 | E3-0 and the throughput probe | laptop free after 01-15 |
-| 01-18 → 02-07 | The queue; optional items only if started by 02-01; E4; E2 on Actions. **Cut-off 02-07** | core 24.3–48.6 h wall |
-| 02-08 → 02-21 | Score once; write the new report and the stage-2 text | R3 draft to its authors 02-08, published 02-15 |
-| **02-22 (Mon)** | **Co-author notice** for the new report and stage 2 | 14 days; R6 due 03-01 |
-| **03-08 (Mon)** | **Publish the new report; post stage 2 (arXiv v3)** | R4 draft to its authors the same day, published 03-15 (P2.3); needs the March waiver (row 18) |
-| 03-22 | Cut-off: if the report is not published, P2.6 closes on stage 1 and stage 2 becomes its own item | – |
-| 03-29 (Mon) | Latest stage-2 posting inside P2.6 | Phase 2 ends 03-31 |
-
-**Fallback**, if the first week of December cannot carry the drafting: notice
-on 2026-12-14, merges on 2026-12-28, code PRs 12-29 → 2027-01-15, A0 run
-12-29 → 12-30, stage 1 on 2027-01-11. The stage-2 dates do not move.
-
-## Compute and calendar
-
-Every L2 run goes on the M5 laptop, so the bridge, E1 and E8 share one
-platform; GitHub Actions runs only E2's container. No API spend, licensed data
-or large-memory host is needed. R1's runs and then R5's L2 hold the laptop
-until 2027-01-15; the report cap, the March waiver and the December A0
-exception are in row 18. Stage 1 is a paper version, not a report. The first
-week of December carries 7–8 days of owner review in 5 calendar days; if the
-owner cannot confirm the 12-07 notice by 2026-12-04, the fallback applies.
+| 2026-11-29 | This record: whiteboard rows 13 to 16 decided ([`decisions.md`](decisions.md), 2026-11-29); this plan, the whiteboard and the paper's text, change list and README under `docs/paper/` brought into line; the stage-2 registration drafts and the draft `decisions.md` entry removed from `docs/paper/drafts/` | – |
+| 11-30 → 12-04 | Rows 17, 18 and 23 decided. R7's registration in its own docs-only pull request: the A0 draft brought into line with these decisions and merged as `reports/r7-wang-zhang-retest/preregistration.md`, with its observation files. The questions to arXiv support in writing by 12-04 | R1 published and the R2 pre-registration due 12-01 |
+| 12-07 → 12-18 | A0's code pull request; the A0 run and its repeat; the outputs pull request. No v2 work on 12-15 | R4 gate and R5 L1 on 12-15 |
+| 12-21 → 01-02 | The paper's placeholders filled: A0's values and commits in the text, the other placeholders closed; the citation PR prepared | R5's L2 holds the laptop from 12-22 to 2027-01-15 |
+| On arrival | arXiv's written answer; v2 follows it | – |
+| **By 2027-01-04 (Mon)** | **Post v2 (arXiv)**, and merge the citation PR. v2 can post earlier, as soon as both gates have passed | R2 published 01-05 |
 
 ## Risks
 
 | Risk | Mitigation |
 | --- | --- |
-| The drafts are public before the co-author notice, so the co-author has not had the protocol's notice period on text that is already public, and readers may take the drafts as settled | The notice goes out with every draft as soon as the owner sends it. Each draft under `docs/paper/drafts/` opens with a banner: published 2026-11-29, not a registration or a decision until it merges; `docs/paper/README.md` marks every file under `docs/paper/` as a draft, not yet posted to arXiv. Nothing merges under the report's id and v2 does not post until 14 days after the notice. The deviation is recorded in [`decisions.md`](decisions.md) and in R0's [`reply.md`](../reports/r0-wang-zhang-2026/reply.md) |
-| arXiv's answer is late, or asks for more than the plan covers | Stage 1 waits for the written answer and follows it |
-| The laptop is not free on 2027-01-16 (R1's data or R5's L2 slips) | Stage 1 needs no runs; E8's 10-seed fallback (core 68.25 CPU-h); optional items start only by 02-01; the 02-07 cut-off drops unfinished blocks; the 03-22 cut-off closes P2.6 on stage 1 |
-| Off-policy fits run slower than R1's probe | A throughput probe on synthetic prices before the runs; it changes the wall-time forecast only |
-| The 2021 container does not build | E2 is not a gate; v3 says that no L1 re-execution exists, and why |
-| The bridge or a data gate fails | The stage-2 runs stop, with no data substitution; stage 1 is unaffected |
-| A result is seen before the scorer runs | `--no-run-stats` on every job, exit codes only from the runner, one scoring pass |
-| The co-author points to an error | Fixed, recorded under Corrections with the date and credited before the stage posts ([`lab-protocol.md`](lab-protocol.md), Authors) |
+| arXiv's answer is late, or asks for more than the plan covers | v2 waits for the written answer and follows it |
+| An A0 script or output reaches `main` before R7's registration | The registration merges first, in its own pull request; if any A0 code or output precedes it, A0 is labelled "unregistered", as its registration states |
+| R0's `analyze.py` no longer rewrites its committed outputs at A0's code commit, after later changes to `rl/bench` | A0 re-runs it first. A change in a field A0 reads stops the run; any other change is reported as a finding about R0, and A0 continues on the hash-pinned files |
+| A0's values differ from the planning values the draft shows | The text that rests on them changes with them before v2 posts; every number comes from A0's outputs, none is typed by hand |
+| CI's re-run of A0 on another platform differs in the last digits | The laptop outputs stay canonical, within the tolerances A0's registration states; a CI failure is reported |
+| December also holds R1 (12-01) and the R4 gate (12-15) | A0 needs no fits and under 0.2 CPU-h; v2 is a paper version, not a report; row 18 asks whether R7's December work is an exception to the one-report-a-month cap; v2 can post as late as 2027-01-04 |
+| An error is found in v2, in A0's outputs or in the corrections | Fixed, recorded under Corrections with the date, and its finder credited, before v2 posts ([`lab-protocol.md`](lab-protocol.md), Authors) |
+
+## Not pursued
+
+Dropped on 2026-11-29 with stage 2 ([`decisions.md`](decisions.md)): the
+runs that the stage-2 registration draft set out, with the core
+E3-0, E1, E1-10k, E8 and E8-B (894 fits, 97.27 CPU-h on the laptop), the
+optional items E1-S, E1-L, E11, E8-10k and E8-D, and the items beside the core
+(R-S1, E4, E2, E3-0P and E8-P); v3, which would have reported them; and the
+second notice. The forecast strategy is not re-tested (E5), and the point-in-time
+universe (E9) stays open. The design, with its compute, code, timeline and
+risks, is on record in #159 and in the private notes. A retraining test would
+need its own registration and plan item.

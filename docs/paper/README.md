@@ -2,28 +2,28 @@
 
 Every file here is a draft, published on 2026-11-29 and not yet posted to
 arXiv. The plan is P2.6 in [`.plan/paper-v2.md`](../../.plan/paper-v2.md); the
-drafts are public ahead of the co-author notice by the owner's decision of
-2026-11-23 ([`.plan/decisions.md`](../../.plan/decisions.md)). Nothing in them
-is decided: rows 13 to 23 of [`WHITEBOARD.md`](../../WHITEBOARD.md) are open,
-and every draft follows the recommended option of each row. Dates are the
-plan's proposals.
+drafts are public by the owner's decision of 2026-11-23
+([`.plan/decisions.md`](../../.plan/decisions.md)). On 2026-11-29 the owner
+decided rows 13 to 16 of [`WHITEBOARD.md`](../../WHITEBOARD.md) (the entry of
+that date in `decisions.md`): v2 only, on existing evidence, with no new runs;
+the report id `r7-wang-zhang-retest` (R7), which holds only the analysis-only
+re-reading from committed records (A0); the title; and no further wait before
+A0's registration merges and v2 posts. Rows 19 to 22 are moot. Rows 17, 18
+and 23 are open, and the drafts follow the recommended option of each. Future
+dates are the plan's proposals.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| [`main.tex`](main.tex) | The stage-1 paper, the draft of arXiv v2: corrections to v1, R0 restated as post hoc evidence, the claim ledger. 28 pages as built |
-| [`references.bib`](references.bib) | Its bibliography, 69 entries |
-| [`CHANGES.md`](CHANGES.md) | What changes from v1, by part and claim by claim; the arXiv Comments line; the placeholders and what fills each |
-| [`drafts/a0-registration.md`](drafts/a0-registration.md) | The analysis-only registration (A0), to merge as `reports/NEW-ID/a0-registration.md` |
-| [`drafts/stage2-registration.md`](drafts/stage2-registration.md) | The registration of the stage-2 runs, to merge as `reports/NEW-ID/preregistration.md` |
-| [`drafts/stage2-claims.json`](drafts/stage2-claims.json) | Its `claims.json`: 48 claims, every verdict null. A JSON file carries no banner; the registration's banner covers it |
-| [`drafts/decisions-entry.md`](drafts/decisions-entry.md) | The P2.6 entry for `.plan/decisions.md`, with the edits to `.plan/` and `WHITEBOARD.md` that follow from it |
+| [`main.tex`](main.tex) | The paper, the draft of arXiv v2: corrections to v1, R0 restated as post hoc evidence, the claim ledger. 28 pages as built |
+| [`references.bib`](references.bib) | Its bibliography, 71 entries |
+| [`CHANGES.md`](CHANGES.md) | What changes from v1, by part and claim by claim; the decisions it records and the choices it assumes; the arXiv Comments line; the placeholders and what fills each |
+| [`drafts/a0-registration.md`](drafts/a0-registration.md) | The analysis-only registration (A0). The next pull request moves it to `reports/r7-wang-zhang-retest/preregistration.md`, as R7's registration |
 
-Each file under `drafts/` opens with a banner: it is not a registration, or a
-decision, until it merges in its own pull request. `NEW-ID` is the new
-report's id, which is not named yet. Nothing under `docs/paper/` is on the
-site: `docs/site_hooks.py` publishes only the top level of `docs/`.
+The registration draft opens with a banner: it is not a registration until it
+merges in its own pull request. Nothing under `docs/paper/` is on the site:
+`docs/site_hooks.py` publishes only the top level of `docs/`.
 
 ## Build
 
@@ -49,38 +49,33 @@ before posting.
   `A0:T9`, `A0:T10` and the `[A0]` cells of Tables 9, 14 and 15 from the A0
   run. Until then the abstract, Section 6.2 and Table 8 show planning values,
   marked.
-- **The registered runs.** `S2-REG` is the commit of the merged stage-2
-  registration; v2 cites it and reports none of its results. The runs fill
-  `ours`, `ci95` and `verdict` in `stage2-claims.json`, and their results go
-  to the new report and v3. The registration's data hashes, code commit and
-  throughput rates (`[HASH:…]`, `[C:CODE]`, `[P5:RATES]`) come in the addendum
-  before the first fit; `[K21]`, `[MDE-BOOT:E8]`, `[REF:equivalence]` and
-  `[LINES]` are due before it merges.
-- **Others.** `NEW-ID`, `DATE-V2`, `AFFILIATION-BW`, `CS230-ARCHIVE`,
-  `DECISION-D11`, `DATE-KAGGLE` and `CHECK-GRADZKI`.
+- **Others.** `DATE-V2`, `AFFILIATION-BW`, `CS230-ARCHIVE` and
+  `DECISION-D11`.
 
 ## Venue
 
-arXiv only for now. v2 replaces v1 under the same identifier; v3 follows the
-registered runs. The venue question is settled before P3.1's drafting opens
-on 2027-04-01. If either paper goes to an archival venue, the other does not
-reuse its results.
+arXiv only for now. v2 replaces v1 under the same identifier. The venue
+question is settled before P3.1's drafting opens on 2027-04-01. If v2 or P3.1
+goes to an archival venue, the other does not reuse its results.
 
 ## Steps left to the owner, in order
 
-1. Decide rows 13 to 16 (proposed by 2026-11-30). Under row 14, name the new
-   report's id and replace `NEW-ID` in every file here.
-2. Decide row 23, then send the questions to arXiv support in writing
-   (proposed by 2026-12-04). Stage 1 posts only after the written answer.
-3. Decide rows 17 to 22 (proposed by 2026-12-06), and bring the drafts into
-   line with every choice.
-4. Send the co-author notice with every file here, the evidence and the
-   reproduction commands (proposed for 2026-12-07; fallback 2026-12-14).
-5. Promote the registration drafts 14 days after the notice, each in its own
-   docs-only pull request, in the order of gate 3: the `decisions.md` entry;
-   `a0-registration.md`, with its observation files in
-   `reports/NEW-ID/prereg-observations/`; `stage2-registration.md` with
-   `stage2-claims.json`. Each draft leaves `drafts/` when it merges.
-
-A0's code, run and outputs then fill the A0 placeholders, and stage 1 posts as
-arXiv v2 (proposed 2027-01-04).
+1. Decide rows 17, 18 and 23: whether to publish the research notes (row 17);
+   whether R7's analysis-only work in December, beside R1, is an exception to
+   the one-report-a-month cap (row 18; recommended: an explicit exception);
+   the arXiv categories and licence (row 23).
+2. Send the questions to arXiv support in writing: what confirmation it
+   requires to replace the jointly authored v1 with a sole-author v2, and
+   row 23's questions on the cross-lists. v2 posts only after the written
+   answer, and follows it.
+3. Give the rulings and the text the drafts leave open: B. Wang's affiliation
+   for this version (`AFFILIATION-BW`); where the 2021 course report is
+   archived with its sha256 (`CS230-ARCHIVE`); whether per-ticker cap values
+   may be printed (`DECISION-D11`), before A0's code pull request; and the
+   text marked "[to be completed by the authors]", which
+   [`CHANGES.md`](CHANGES.md) lists.
+4. Merge A0's registration first, in its own pull request, as
+   `reports/r7-wang-zhang-retest/preregistration.md`; A0's code and run
+   follow, and its outputs fill the `A0` placeholders.
+5. Post v2 once A0's outputs are in and arXiv has answered: fill `DATE-V2`,
+   set `\draftfalse`, remove every mark and rebuild.

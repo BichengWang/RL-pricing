@@ -50,8 +50,8 @@ private notes changed them; each is restated in §16:
 | 20 | Only `v1_cells.json` and the two source hashes are committed; v1's source goes under `docs/paper/` with stage 1 | D10 |
 | 21 | Cap values published for AMZN, NVDA and the basket totals only | D11 |
 | 22 | Laptop outputs are canonical; CI checks them | D14 |
-| 23 | The declared deviation from Ledoit and Wolf stands; no calibrated block column | D17 |
-| 24 | The JKM column carries a provisional label until its references are verified | D18 |
+| 23 | The declared deviations from Ledoit and Wolf (§15, 7 and 8) stand; no calibrated block column | D17 |
+| 24 | The JKM column cites both its references, checked against their records on 2026-11-29 | D18 |
 | 25 | The 2021 run inventory is committed as a labelled derivative | D19 |
 | 26 | The size-test band [0.03, 0.08] and the 3-Monte-Carlo-SE reproduction tolerance stand; they change only by an addendum before Step 0 | D20 |
 | 27 | The two CI facts (numpy 2.5.3 on Python 3.10; the lock surviving `pip install -e . --no-deps`) are settled by the code PR's first CI run, not here | limits, after the table |
@@ -268,7 +268,7 @@ Var-1 to Var-4 name the four variance inputs of §7.4.
 
 | # | Prediction | Reasoning | Confidence |
 | --- | --- | --- | --- |
-| U1 | No cell of F-1N (15 one-sided tests of the seed-averaged DRL series against 1/N, §7.2) is rejected by Holm at 0.05 under the primary test | The smallest known p is 0.133 at block 8 and 0.065 at block 63 (K7), against Holm's first bar of 0.05/15 = 0.003333. A non-studentised bootstrap gains no accuracy over asymptotics (Ledoit and Wolf 2008, Remark 3.3, as read in the private notes), which gives no reason to expect smaller p from studentising [INFERENCE] | high |
+| U1 | No cell of F-1N (15 one-sided tests of the seed-averaged DRL series against 1/N, §7.2) is rejected by Holm at 0.05 under the primary test | The smallest known p is 0.133 at block 8 and 0.065 at block 63 (K7), against Holm's first bar of 0.05/15 = 0.003333. A non-studentised bootstrap gains no accuracy over asymptotics (Ledoit and Wolf 2008, Remark 3.3), which gives no reason to expect smaller p from studentising [INFERENCE] | high |
 | U2 | No cell of F-1N has an unadjusted primary p < 0.05 | SAC B is the extreme cell and stays at or above 0.065 over every block tried (K7); the Jobson–Korkie test gives 0.1508 (K8) | moderate (the block-63 value shows sensitivity) |
 | U3 | The automatic block lengths of the 16 linearised difference series (F-1N's 15 and the LSTM's) have a median between 2 and 20, and at least one exceeds 20 in setup A | The linearised Sharpe difference includes squared returns, which carry the 2020 volatility clustering [INFERENCE]. In A the turbulence rule's cash spells make the difference series persistent in March 2020 [INFERENCE] | low |
 | U4 | The delta-method HAC z-test (5 and 29 lags) and the Jobson–Korkie test agree with the primary test on the sign of Δ in all 16 series, and none gives a one-sided p < 0.05 | Same reasons as U1. Correlation with 1/N is at least 0.95 in B and C (K9's source), so the difference statistic is close to normal [INFERENCE] | moderate |
@@ -653,12 +653,13 @@ definitions are fixed now [INFERENCE: choices settled here]:
   − ȳ)′. L = 5 (the rule ⌊4(T/100)^{2/9}⌋ of `scoring.py:98`) and L = ⌊1.3√T⌋ =
   29. z = Δ_m/se_HAC, p = 1 − Φ(z). This is the closed-form check of Opdyke
   (2007) under serial dependence.
-- **Jobson–Korkie with Memmel's correction.** z = (SR_a − SR_b)/√(θ/T), θ =
+- **Jobson–Korkie with Memmel's correction.** The test of Jobson and Korkie
+  (1981) as corrected by Memmel (2003): z = (SR_a − SR_b)/√(θ/T), θ =
   2 − 2ρ + ½(SR_a² + SR_b² − 2SR_a SR_b ρ²), with per-period Sharpe ratios at
-  ddof 1 and ρ the Pearson correlation. One-sided p = 1 − Φ(z). Labelled
-  "Jobson–Korkie with Memmel's correction, as given in Ledoit and Wolf (2008)"
-  until both original references are verified ([BIB:jobson1981],
-  [BIB:memmel2003]).
+  ddof 1 and ρ the Pearson correlation. One-sided p = 1 − Φ(z). θ is the
+  delta-method variance from the covariance matrix for i.i.d. bivariate
+  normal returns that Ledoit and Wolf (2008) §2 give for Memmel's test;
+  neither original was read in full for this file.
 - **Per-run tests.** Each of the 80 runs (75 DRL, 5 LSTM) against its setup's
   1/N: the primary test at the run's automatic block (generator seed 0) and
   R0's test at block 8, B = 20,000, seed 0. Counts of p < 0.05 and the smallest
@@ -1248,18 +1249,43 @@ From `.plan/lab-protocol.md`:
 
 From Ledoit and Wolf (2008):
 
-7. They choose the block by calibration (their Algorithm 3.1). A0 uses the
+7. They choose the block by calibration (their §3.2.2 and Algorithm 3.1): a
+   semi-parametric model is fitted to the observed return pairs, K
+   pseudo-series are drawn from it, the nominal 1 − α interval is computed at
+   each b of a grid on every pseudo-series, and the b whose share of intervals
+   containing the observed Δ_m is closest to 1 − α is used. Their
+   applications use a VAR(1) with stationary-bootstrap residuals,
+   1 − α = 0.95, the grid {1, 2, 4, 6, 8, 10} at T = 120 and K = 5,000 (their
+   §5); for daily data they suggest a bivariate GARCH model. A0 uses the
    Politis–White–Patton rule on the linearised series, which targets the
    variance of a mean and is a heuristic for a Sharpe difference. The block
    grid bounds the choice.
-8. A0 uses the block-mean estimator of Ψ for both the original and the
-   resampled series. How Ledoit and Wolf studentise the original statistic
-   inside their bootstrap test was not re-read for this file [INFERENCE]; the
-   private notes confirm a prewhitened QS-kernel HAC only for their separate
-   asymptotic test, which A0's delta-method column approximates with a Bartlett
-   kernel. The test is therefore described as "a studentised circular block
-   bootstrap after Ledoit and Wolf (2008), as specified in this file", never
-   as their test ([OWNER:LW]).
+8. A0 resamples and studentises each resample as Ledoit and Wolf do (their
+   §3.2.2 and equation (8)): circular blocks of return pairs at a fixed b,
+   and the block-mean estimator of Ψ at the same b, centred at the
+   resample's means. A0's t* is their centred statistic, signed. The original
+   statistic is studentised differently. Their standard error s (equation
+   (5)) uses a kernel estimate of Ψ with the prewhitened quadratic-spectral
+   (QS) kernel of Andrews and Monahan (1992), which they propose in §3.2.2
+   (footnote 6 finds the prewhitened Parzen kernel similar). A0 uses the
+   block-mean estimator at b for the original series too. A0's se therefore
+   changes with b, and at b = 1 A0's test is a one-sided form of their i.i.d.
+   bootstrap (§3.2.1), which their simulations find liberal for time series
+   (§4.3); their s does not depend on b. Their test is two-sided: H0: Δ = 0
+   is rejected when the symmetric interval of their (7), Δ_m ± z* · s with z*
+   the 1 − α quantile of |t*|, excludes 0, and Remark 3.2 gives the matching
+   p-value over M resamples, their (9): (1 + #{|t*| ≥ |Δ_m|/s})/(M + 1).
+   A0's p is the one-sided form, (1 + #{t* ≥ t_obs})/(B + 1) with
+   t_obs = Δ_m/se, and A0's interval, before the rescaling of §7.2, is (7)
+   with A0's se in place of s. Counting a resample whose se* is not finite
+   and positive as t* = +∞ is A0's rule; they state none. Their asymptotic
+   test (§3.1) scales a kernel estimate of Ψ by T/(T − 4) and gives a
+   two-sided normal p, with the QS kernel and its prewhitened form in their
+   simulations (§4.1); A0's delta-method column uses Bartlett weights at
+   L = 5 and 29, without prewhitening or that factor, and a one-sided p. The
+   test is therefore described as "a studentised circular block bootstrap
+   after Ledoit and Wolf (2008), as specified in this file", never as their
+   test.
 
 From the stage-2 level-cell rule:
 
@@ -1299,8 +1325,8 @@ says otherwise before this file merges.
 | D14 | Canonical platform | laptop outputs canonical; CI checks them with the tolerances of §10.3 |
 | D15 | Report cap | an explicit exception in the `decisions.md` entry |
 | D16 | Primary estimand | seed-averaged series for F-1N; the per-seed mean must also show an edge for ✅; both printed. The choice is final when this file merges: swapping them would change the family, which no addendum may do (§11.3) |
-| D17 | Ledoit and Wolf's studentisation and calibration | the declared deviations 7 and 8 of §15 stand; no calibrated block column is run. If reading their §3.2 and Algorithm 3.1 before the merge shows that deviation 8 is misdescribed, the text of the deviation is corrected in this file before the merge or by addendum before Step 0; the test itself does not change |
-| D18 | Bibliography of the Jobson–Korkie column | the provisional label of §7.2 until both references are verified and added to the bibliography; v2 cites the column only under that label |
+| D17 | Ledoit and Wolf's studentisation and calibration | the declared deviations 7 and 8 of §15 stand; no calibrated block column is run. Both are stated from their paper as printed in its working-paper version; the journal version has the same cited passages, numbered as Sources gives. A correction to either deviation's text is made by addendum before Step 0; the test itself does not change |
+| D18 | Bibliography of the Jobson–Korkie column | both references are in the bibliography, checked against their records on 2026-11-29; §7.2 and v2 cite them, and §7.2 names Ledoit and Wolf (2008) §2 as the source of the formula |
 | D19 | The planning script's input | `run_inventory.tsv` committed in `prereg-observations/` as a labelled derivative of the §5.2 blobs |
 | D20 | Tolerances | the size-test band [0.03, 0.08] and the 3-Monte-Carlo-SE reproduction tolerance stand; they may be changed only by an addendum before Step 0 |
 
@@ -1343,8 +1369,6 @@ recorded with the date and credited before stage 1 posts
 | [A0:F1N-min-p], [A0:F1N-holm-count] | A0.4: the smallest primary p of F-1N, and the number of Holm rejections out of 15 | the A0 run |
 | [A0:T9] | A0.7: Sharpe and maximum drawdown of 1/N and of the 100-share basket at 2021 levels; cumulative return and maximum drawdown of the one-pass DDPG (`history.json`) | the A0 run |
 | [A0:T10] | A0.6: the DSR grid at N = 4, 21 and 46, the break-even N and the PSR against 1.1049 | the A0 run |
-| [BIB:jobson1981], [BIB:memmel2003] | verified bibliography entries for the Jobson–Korkie column | before v2 cites the column |
-| [OWNER:LW] | the owner's reading of Ledoit and Wolf (2008) §3.2 and Algorithm 3.1 (D17) | before the merge |
 | [OWNER:D11] | the owner's ruling on per-ticker cap values | before the code PR |
 
 The v2 draft and the stage-2 registration use the same names for the values
@@ -1402,4 +1426,4 @@ notes" below means them.
 | §12 | 0.15 s, 0.18 s, 0.154 s, 0.31–0.36 s; call counts and times | `a0_planning.out` blocks "P6 timing" and "P6b prototype timing"; private notes |
 | §16, D11 | $153,913, $13,541.98, $335,358.52, 45.9% | private notes |
 | §16 | 0.0492, t +0.00, 0.0263 | K19, K21 |
-| §15, deviation 8 | the prewhitened QS-kernel HAC as LW's asymptotic test | private notes |
+| §3.2 (U1); §15, deviations 7 and 8; §16, D17 | Ledoit and Wolf's block choice, estimators of Ψ, interval and p-value: their §3.1, §3.2.1, §3.2.2, Algorithm 3.1, Remarks 3.2 and 3.3, equations (5) to (9), §4.1, §4.3 and §5 | Ledoit and Wolf (2008), read in full in its working-paper version: University of Zurich, Institute for Empirical Research in Economics, Working Paper No. 320, January 2008. Section, algorithm, remark, equation and footnote numbers are that version's. The journal version, *Journal of Empirical Finance* 15(5), 850–859, compared on 2026-11-29, has the same cited passages; it numbers §4.3 as §5, §5 as §6 and footnote 6 as footnote 8 |
