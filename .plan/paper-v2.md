@@ -121,6 +121,11 @@ final version. If the new report is not published by 2027-03-22, a
 `decisions.md` line closes P2.6 on stage 1 and makes stage 2 its own plan
 item. The latest stage-2 posting inside P2.6's window is 2027-03-29.
 
+Bicheng Wang will prepare v2 as its sole author. The revision will credit
+Bicheng Wang and Xinyi Zhang for the original study and describe their
+contributions. The inquiry to arXiv support below will ask what confirmation
+is required to replace a jointly authored v1 with a sole-author v2.
+
 ## Gates before any v2 draft is public
 
 1. **Co-author notice.** One notice on 2026-12-07 carries every draft with the
