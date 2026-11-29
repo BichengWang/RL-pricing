@@ -3,3 +3,8 @@
 # pyflakes and the pycodestyle errors that indicate real problems
 # (syntax, imports, comparisons, statements); formatting is not enforced.
 select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# R7's registered observation scripts stay byte for byte: the registration
+# prints their sha256, so their one-line statements are not reformatted.
+"reports/r7-wang-zhang-retest/prereg-observations/*.py" = ["E401", "E702"]
