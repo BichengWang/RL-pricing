@@ -365,8 +365,10 @@ reports the test window. Definitions live in [`rl/bench/tasks.py`](rl/bench/task
   deflated Sharpe ratio (Bailey & López de Prado) accounts for declared
   `trials`. Full definitions are in [`leaderboard/LEADERBOARD.md`](leaderboard/LEADERBOARD.md).
 - **Records**: every run stores its daily equity curve per seed, data
-  SHA-256, software versions and commit under `leaderboard/`, so all
-  metrics can be recomputed.
+  SHA-256 and software versions under `leaderboard/`, so all metrics can be
+  recomputed. Each record also names the commit checked out when it ran
+  (`git rev-parse HEAD`), which misses uncommitted changes: the oldest
+  historical records name `68c03c7`, which predates `rl/bench`.
 
 ## Data
 

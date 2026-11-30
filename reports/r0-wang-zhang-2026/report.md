@@ -78,9 +78,10 @@ reads "(9.6%)" for "(−9.6%)").
 - **Setup A** — share env + turbulence rule: `python main.py --mode train`,
   the paper's share-trading environment (the paper's formulation: action = shares to trade per stock, reward =
   portfolio value change), now with next-open fills and 0.1% fees. The
-  environment's default rule liquidates everything when a turbulence index
-  exceeds the 0.99 quantile of its in-sample values (`--turbulence-quantile`,
-  `rl/cli.py`). 20 stocks, train 2000–2018, trade 2019–2020, A2C / PPO / DDPG /
+  training command's default rule (the environment's own default is no rule;
+  corrected 2026-11-29, see Corrections) liquidates everything when a
+  turbulence index exceeds the 0.99 quantile of its in-sample values
+  (`--turbulence-quantile`, `rl/cli.py`). 20 stocks, train 2000–2018, trade 2019–2020, A2C / PPO / DDPG /
   TD3 / SAC, 80,000 timesteps, default hyperparameters, seeds 0–4. 25 runs. [S]
   `runs` with `turbulence_rule: true`.
 - **Setup B** — the same with `--no-turbulence`. 25 runs. [S] `turbulence_rule: false`.
@@ -463,6 +464,14 @@ above are the uncorrected ones.
   Learning*. That is the title of the PDF in `docs/`. arXiv v1 is titled *Deep
   Reinforcement Learning for Equity Trading: Benchmarking Actor-Critic Methods
   with Forward Retraining*. `preregistration.md` is not edited.
+- **2026-11-29, whose rule (Method).** "The environment's default rule" named
+  the wrong default; the audit above left this sentence as it was. The share
+  environment applies no rule unless it is given a threshold
+  (`turbulence_threshold=None` in `rl/env/env_stocktrading.py`). The training
+  command sets one by default: `rl/autotrain/training.py` has
+  `use_turbulence=True` and `turbulence_quantile=0.99`, and `rl/cli.py` turns
+  the rule off only with `--no-turbulence`. Corrected in place. No verdict
+  changes.
 
 ## Reproduce
 
