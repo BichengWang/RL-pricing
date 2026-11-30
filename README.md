@@ -368,7 +368,10 @@ reports the test window. Definitions live in [`rl/bench/tasks.py`](rl/bench/task
   SHA-256 and software versions under `leaderboard/`, so all metrics can be
   recomputed. Each record also names the commit checked out when it ran
   (`git rev-parse HEAD`), which misses uncommitted changes: the oldest
-  historical records name `68c03c7`, which predates `rl/bench`.
+  historical records name `68c03c7`, which predates `rl/bench`. Schema 2
+  records (from 2.0.0) also store `code.code_sha256`, a hash of the policy's
+  source and of every `rl.bench` module it imports, uncommitted edits
+  included.
 
 ## Data
 

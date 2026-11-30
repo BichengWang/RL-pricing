@@ -59,6 +59,7 @@ cell ends with its recommendation.
 
 ## Smaller notes
 
+- The `rl/bench/tasks.py` docstring still says the `paper-2021` universe "was chosen in 2021 by market capitalisation", which R0's correction of 2026-11-29 ("the universe") answers: the list was fixed in May 2021, after the test window, by a rule the 2021 records do not settle. #163 corrected the docstring and the next PR restored its bytes, because every submission's `code_sha256` covers `tasks.py`: even a docstring edit changes the code identity of all 37 submissions, `tradingagents` (R3) and `llm-portfolio` (R6) included. Fix it with the next intended change to `tasks.py`.
 - The portfolio task (`rl/env/env_portfolio.py`) maps `Box[0, 1]` actions through a softmax, so with 30 stocks a weight stays between about 1.25% and 8.6% and the agent cannot hold cash. Inherited from FinRL, undocumented; widening it breaks old portfolio checkpoints.
 - On `--data-source synthetic`, `--seed` also picks the market, so a seed sweep mixes agent and data randomness.
 - `requirements.txt` pins the versions the suite was last run with; a fresh `pip install -e .` resolves newer ones (pandas 3.1.1, SB3 2.9.2, torch 2.15.0). R1 §5.4 records SB3 2.9.0, so make the L2 runs from the lock.

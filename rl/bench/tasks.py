@@ -15,11 +15,10 @@ selects assets by later survival:
 Two tasks deliberately break that rule:
 
 * ``paper-2021``: the 20 large-cap stocks, dates and test window of Wang &
-  Zhang (2021). The list was fixed in May 2021, after the test window, by a
-  rule the 2021 records do not settle (market capitalisation or
-  performance), so it is survivorship-biased; the task exists to re-evaluate
-  that paper's setup with multiple seeds and the benchmark's execution model,
-  not to rank strategies.
+  Zhang (2021). The universe was chosen in 2021 by market capitalisation, so
+  it is survivorship-biased; the task exists to re-evaluate that paper's
+  setup with multiple seeds and the benchmark's execution model, not to rank
+  strategies.
 * ``us-ndx80``: the 80 names of Benhenda's FinRL-DeepSeek universe that
   Yahoo still serves, 2019-2023. Membership is that of 2023-07-17, so the
   universe is survivorship- and look-ahead-biased in favour of strategies
