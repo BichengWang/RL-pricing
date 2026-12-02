@@ -33,16 +33,21 @@ def save(path, payload):
     return hashlib.sha256(data).hexdigest()
 
 
-def run(arm, ticker, output):
-    for name in ("OPENAI_BASE_URL", "OPENAI_API_KEY", "FRED_API_KEY", "SEC_EDGAR_USER_AGENT"):
-        if not os.environ.get(name):
-            raise ValueError(f"Set {name} before running the calibration.")
+def local_endpoint():
     base = os.environ["OPENAI_BASE_URL"].rstrip("/")
     endpoint = urlsplit(base)
     if (endpoint.hostname not in {"localhost", "127.0.0.1", "::1"}
             or endpoint.scheme not in {"http", "https"} or endpoint.path != "/v1"
             or endpoint.username or endpoint.password or endpoint.query or endpoint.fragment):
         raise ValueError("R2 requires a loopback gateway with a /v1 endpoint.")
+    return base
+
+
+def run(arm, ticker, output):
+    for name in ("OPENAI_BASE_URL", "OPENAI_API_KEY", "FRED_API_KEY", "SEC_EDGAR_USER_AGENT"):
+        if not os.environ.get(name):
+            raise ValueError(f"Set {name} before running the calibration.")
+    base = local_endpoint()
 
     output.mkdir(parents=True, exist_ok=True)
     directory = output / f"{arm}-{ticker}"
