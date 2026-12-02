@@ -1,10 +1,9 @@
 # R2 pre-registration: TradingAgents replication and contamination test (Xiao, Sun, Luo, Wang, arXiv 2412.20138)
 
-> **DRAFT, pending the owner's model decision (§10). Not yet committed as a
-> pre-registration.** It becomes one when the owner has made the choices in
-> §10, they are written into §5 and §10, and the file is merged to `main` in
-> its own pull request before any R2 model call (`.plan/lab-protocol.md`,
-> "Pre-registration"). Due **2026-12-01** (`.plan/phase-1-first-reports.md`, P1.2).
+> Registered 2026-12-01 (Pacific). Section 10 fixes the model pairs,
+> execution order, data sources, repetitions and budget. Before registration
+> the local gateway was checked for model availability using a single-word
+> connectivity prompt. No study inputs, market dates or recall items were used.
 
 Drafted 2026-11-07, before any R2 model call. The report follows
 `.plan/lab-protocol.md` (levels, pre-registration, verdict table, LLM
@@ -245,33 +244,29 @@ R3 §4). Only buy and hold is implemented. Ids get an arm suffix in
 
 ### 5.1 Arms
 
-The owner chooses which arms run (§10). The design is the same for every arm.
+Run N first. P is conditional on both dated snapshots becoming available through the same local gateway before retirement (§10).
 
 | Arm | Provider | Quick tier (analysts, researchers, debaters, trader) | Deep tier (Research and Portfolio Managers) | Documented cutoffs | Label under the protocol |
 | --- | --- | --- | --- | --- | --- |
 | **P**, paper models where served | OpenAI | `gpt-4o-mini-2024-07-18` | `gpt-4o-2024-08-06` (o1-preview is not served) | Oct 2023, Oct 2023 | cutoff before the window |
-| **P4**, optional variant | OpenAI | `gpt-4o-2024-08-06` | `gpt-4o-2024-08-06` | Oct 2023 | cutoff before the window |
 | **N**, newer OpenAI | OpenAI | `gpt-6-luna` | `gpt-6-sol` | 2026-05-18, 2026-04-20 | possibly contaminated |
-| **A**, R3's models | Anthropic | `claude-sonnet-5` | `claude-opus-5-5` | Jan 2026, Jun 2026 | possibly contaminated |
-| **L**, open weights | OpenAI-compatible host or self-hosted | `Llama-3.3-70B-Instruct` | `Llama-3.3-70B-Instruct` | Dec 2023 | cutoff before the window |
 
 - P keeps the paper's quick model and replaces o1-preview with the strongest
-  served model of the same cutoff. P4 follows §4.3's statement that analysts
-  use the deeper model, as far as that is possible with the release's tiers.
+  served model of the same cutoff.
 - Dated snapshot ids are pinned where the provider has them (the `gpt-4o`
   alias points to `gpt-4o-2024-08-06` today †); the provider-reported model
   name of every call is stored (`inputs.token_usage`, as in R3).
 - Fixed for every arm: TradingAgents v0.6.0 at `1394a3f`, the four analysts,
   one debate round per team, `max_tool_rounds` default, the data vendors of
-  §2.3 (or D3's choice, the same for all arms), memory off (a fresh working
+  §2.3 (release defaults for both arms), memory off (a fresh working
   directory per decision, as in R3 §10 item 9), the provider's default
   temperature, and `medium` effort for reasoning models (R3's setting).
   **[INFERENCE]** Memory must be off in a replay: the release settles a
   decision against prices after it, and in 2026 every 2024 holding window has
   already traded, so a lesson from day t could reach day t+1 with returns from
   after t+1.
-- Headline verdicts come from arm P when it runs, otherwise from arm A. Every
-  arm that runs gets its own verdict column.
+- Headline verdicts require P. If only N runs, report its possibly contaminated
+  results separately and leave the headline replication and paired contrast unresolved.
 
 ### 5.2 Decisions and execution
 
@@ -305,8 +300,8 @@ The owner chooses which arms run (§10). The design is the same for every arm.
 
 ### 5.3 Runs
 
-The agent cannot be seeded (R3 §4). Each arm is run **R** times, R chosen by
-the owner from 1, 3 or 5 (§10, D2). A run is all 183 decisions; runs are
+The agent cannot be seeded (R3 §4). Run each available arm three times in
+2024-Q1 and once in the 2026-Q3 control (§10). A run is all 183 decisions; runs are
 independent, none is selected or discarded, and all are published. With memory
 off, decisions are independent, so they can run in any order and in parallel.
 A decision that raises an error is retried at most twice and otherwise
@@ -375,7 +370,7 @@ contamination premium detected at this window's resolution" (§8 gives that
 resolution). Neither reading is a finding about the paper's authors, whose
 models had pre-window cutoffs.
 
-**Capability control (optional, §10 D4).** The same pair run on the first 61
+**Capability control (§10 D4).** The same pair run on the first 61
 sessions on or after 2026-07-01, after every arm's documented cutoff, with the
 same release and vendors. The difference in differences
 $\text{DiD}_k = \Delta_k(\text{2024-Q1}) - \Delta_k(\text{2026-Q3})$ separates a
@@ -539,13 +534,26 @@ the date of every decision, so a model can recall what followed; and the
 release's inputs could carry later information (adjusted prices, §2.3; anything
 the future-mention audit of §12 finds).
 
-## 10. Open decision for the owner: models and budget
+## 10. Registered models, data and budget
 
-**This draft does not choose.** Whatever is chosen, §5.1 is cut to the arms
-that run, this section records the choice and its date, and the file then
-becomes the pre-registration. The plan's budget note: "about $0.65 per
-ticker-session on Claude, so about $120 for 61 sessions × 3 tickers per model"
-(`.plan/phase-1-first-reports.md`, P1.2 status).
+Use the local OpenAI-compatible subscription gateway for the experiment. Model
+retrieval and plain-text connectivity checks succeeded for both N models.
+Both dated P snapshots returned HTTP 404 on retrieval. Run N now and retain
+P as specified if the same route serves both snapshots before retirement.
+Record the date and model identity of every response. Leave affected
+comparisons unavailable if P cannot run. No alternative model is assigned to P.
+
+Use the release's default data vendors for both periods and both arms. Run
+three repetitions per available arm on the paper's 2024 window and one on
+the first 61 sessions of 2026-Q3. Run the recall checks on every available
+model. Each arm starts with the three-decision dry run in §13. Keep pilot
+decisions out of the scored sample and use them to measure feasibility.
+
+The R2 ceiling is $225 at the stated API-equivalent token prices, including
+dry runs and recall calls. Record proxy usage and equivalently priced tokens
+separately from cash charges. The local subscription route is the only route
+selected. A change of route, model or cap requires a prospective addendum.
+The following estimates and alternative designs are retained for comparison.
 
 **Cost per arm and run** (183 decisions). Tokens per decision are R3's
 measurement over its 18 ledger entries from 2026-10-28 to 2026-11-05
@@ -688,8 +696,7 @@ R3 addendum pattern): a dry run of three decisions (one per ticker, dated
 **Risks recorded now:**
 
 - **`gpt-4o` and `gpt-4o-mini` shut down on 2027-01-14.** Arm P (and P4, and
-  D4 with P) must finish before then. The fallback is Azure's `gpt-4o`
-  2024-11-20 until 2027-04-14, a different snapshot and a reported deviation.
+  D4 with P) must finish before then. This registration fixes both P snapshots and the local route.
 - **Compatibility [UNVERIFIED].** v0.6.0's model catalog lists neither
   `gpt-4o` nor Llama. Its validator accepts any model for OpenAI-compatible
   hosts and, **[INFERENCE]**, warns but proceeds for an unlisted OpenAI model;
@@ -737,7 +744,7 @@ The report re-checks for new re-tests before publication.
 | Date | Step |
 | --- | --- |
 | 2026-11-07 | this draft, branch `r2-prereg-draft`, pending §10 |
-| by 2026-11-24 | owner's choices for D1-D4 (a suggestion, leaving a week to merge) |
+| 2026-12-01 | select the local gateway and fix D1–D4 before collecting study responses (§10) |
 | **2026-12-01** | pre-registration merged to `main` in its own pull request (deadline, P1.2) |
 | after the merge | §13's code, one commit each; per arm the dry run and recall probe, committed as an addendum |
 | 2026-12-02 to 2026-12-20 | full runs; arm P (option a) before 2027-01-14 in any case |
