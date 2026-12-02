@@ -5,9 +5,9 @@ only, on existing evidence, with no new runs. Its analysis-only re-reading of
 committed records (A0) is report R7, `r7-wang-zhang-retest`. The plan was
 proposed on 2026-11-22, and its drafts are public under
 [`docs/paper/`](../docs/paper/README.md) from 2026-11-29
-([`decisions.md`](decisions.md), 2026-11-23). Still open: rows 17, 18, 23 and
-24 of [`WHITEBOARD.md`](../WHITEBOARD.md), each ending with its recommended
-option.
+([`decisions.md`](decisions.md), 2026-11-23). Of the v2 decisions on the
+whiteboard, only row 23 (arXiv metadata) is open; the owner settled
+rows 17, 18 and 24 on 2026-12-01.
 Owner: Bicheng Wang.
 
 ## What P2.6 is, and what it is not
@@ -49,7 +49,8 @@ As of 2026-11-29:
   inventory of v1 (95 claims), recovered the 2021 setup from git history,
   recomputed R0's and the README's numbers from committed records, and built a
   bibliography of 223 entries, each checked against a primary record. Nothing
-  was trained or backtested. Its notes remain outside the repository (row 17).
+  was trained or backtested. Private notes remain outside the repository;
+  the paper cites independently checkable public evidence.
 - **The drafts** (#159), public under [`docs/paper/`](../docs/paper/README.md)
   from 2026-11-29: the v2 text, [`main.tex`](../docs/paper/main.tex), with its
   bibliography and its claim-by-claim change list,
@@ -182,7 +183,7 @@ The first two rows are a record; the other dates are proposals.
 | --- | --- | --- |
 | 2026-11-29 | This record: whiteboard rows 13 to 16 decided ([`decisions.md`](decisions.md), 2026-11-29); this plan, the whiteboard and the paper's text, change list and README under `docs/paper/` brought into line; the stage-2 registration drafts and the draft `decisions.md` entry removed from `docs/paper/drafts/` | – |
 | 2026-11-29 | R7's registration in its own docs-only pull request: the A0 draft brought into line with these decisions and registered as `reports/r7-wang-zhang-retest/preregistration.md`, with its observation files; whiteboard row 24 opened for its D11 | – |
-| 11-30 → 12-04 | Rows 17, 18 and 23 decided, and row 24 before A0's code pull request. The questions to arXiv support in writing by 12-04 | R1 published and the R2 pre-registration due 12-01 |
+| 2026-12-01 | Rows 17, 18 and 24 decided; row 23 and the written inquiry to arXiv remain open | R1 published and the R2 pre-registration due 12-01 |
 | 12-07 → 12-18 | A0's code pull request; the A0 run and its repeat; the outputs pull request. No v2 work on 12-15 | R4 gate and R5 L1 on 12-15 |
 | 12-21 → 01-02 | The paper's placeholders filled: A0's values and commits in the text, the other placeholders closed; the citation PR prepared | R5's L2 holds the laptop from 12-22 to 2027-01-15 |
 | On arrival | arXiv's written answer; v2 follows it | – |
@@ -197,7 +198,7 @@ The first two rows are a record; the other dates are proposals.
 | R0's `analyze.py` no longer rewrites its committed outputs at A0's code commit, after later changes to `rl/bench` | A0 re-runs it first. A change in a field A0 reads stops the run; any other change is reported as a finding about R0, and A0 continues on the hash-pinned files |
 | A0's values differ from the planning values the draft shows | The text that rests on them changes with them before v2 posts; every number comes from A0's outputs, none is typed by hand |
 | CI's re-run of A0 on another platform differs in the last digits | The laptop outputs stay canonical, within the tolerances A0's registration states; a CI failure is reported |
-| December also holds R1 (12-01) and the R4 gate (12-15) | A0 needs no fits and under 0.2 CPU-h; v2 is a paper version, not a report; row 18 asks whether R7's December work is an exception to the one-report-a-month cap; v2 can post as late as 2027-01-04 |
+| December also holds R1 (12-01) and the R4 gate (12-15) | R7 is an explicit analysis-only exception to the monthly report cap; A0 needs no fits and v2 can post as late as 2027-01-04 |
 | An error is found in v2, in A0's outputs or in the corrections | Fixed, recorded under Corrections with the date, and its finder credited, before v2 posts ([`lab-protocol.md`](lab-protocol.md), Authors) |
 
 ## Not pursued

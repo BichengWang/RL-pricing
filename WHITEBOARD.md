@@ -42,20 +42,13 @@ design choice. Remove a row once it is decided (and recorded in
 
 Planning choices, not code findings, from the P2.6 plan
 ([`.plan/paper-v2.md`](.plan/paper-v2.md)). Rows 13 to 16 were decided on
-2026-11-29, and rows 19 to 22 are moot without stage 2; both are recorded in
-[`.plan/decisions.md`](.plan/decisions.md). Four rows are open: 17, 18, 23 and
-24. Rows 17, 18 and 23 are each needed by 2026-12-04: row 23 before the
-questions go to arXiv support, row 17 before A0's code follows the
-registration, and row 18 before R7's December work, which starts with A0's
-code pull request. Row 24 is needed before that pull request. Each Options
-cell ends with its recommendation.
+2026-11-29, and rows 19 to 22 are moot without stage 2. Rows 17, 18 and 24
+were decided on 2026-12-01. See [`.plan/decisions.md`](.plan/decisions.md).
+Row 23 is open and is needed before the arXiv inquiry.
 
 | # | Question | What was found | Options |
 | --- | --- | --- | --- |
-| 17 | **The research round's notes.** Publish them in the repository? | The drafts are published under `docs/paper/` (2026-11-29), and 23 of the 26 corrections merged that day. The research notes remain outside the repository; the drafts cite them as "the private notes, which are not in the repository". R7's registration is registered on 2026-11-29, in its own pull request; nothing is planned for the notes themselves. `decisions.md` (2026-10-12): "Publish every result, including negative ones" | (a) in full; (b) in part: what v2 and R7 cite, with its sources, in R7's `evidence/`; (c) not at all. Recommended: (b), so that every cited number can be checked from the repository |
-| 18 | **Report cap in December.** Is R7's analysis-only work in December, beside R1, an exception to the one-report-a-month cap? | `.plan/README.md` caps reports at one a month (Risks, "Maintainer time"), and R1 is due on 2026-12-01. R7 holds only A0: its registration, its code and its outputs, from committed records, with no fits and under 0.2 CPU-h. The registration is registered on 2026-11-29; the code and outputs are planned for December (`.plan/paper-v2.md`). v2 is a paper version, not a report. The cap's stated purpose is maintainer time, and A0 needs owner review in the month of R1 and of the R4 gate (due 2026-12-15) | (a) an explicit exception, recorded in `.plan/decisions.md`; (b) no exception: A0's December work read as evidence for v2, not as a report. Recommended: (a) |
 | 23 | **arXiv metadata at v2.** Change the cross-lists and the licence? | v1's primary category is cs.LG, cross-listed to cs.AI, cs.CE and cs.MA. arXiv's help pages do not say whether a replacement can drop a cross-list or whether a q-fin cross-list needs an endorsement; that question goes to arXiv support by 2026-12-04. Each version carries its own licence | (a) keep v1's categories and licence; (b) keep cs.LG, add q-fin.TR, ask to drop cs.MA, and give v2 CC BY 4.0. Recommended: (b) |
-| 24 | **Per-ticker price levels and cap values.** May the 20 per-ticker price-level ratios and the per-ticker value of the 100-share cap be printed and committed? R7's registration needs the ruling before A0's code pull request (its D11, `[OWNER:D11]`) | `.plan/lab-protocol.md` (Data and licences): "No redistribution of vendor prices. Reports publish derived metrics, equity curves and hashes of the inputs." `docs/paper/main.tex` (its appendix on settings) prints the 20 ratios, and `reports/r0-wang-zhang-2026/report.md` (its Corrections) prints AMZN's cap in dollars ($7,695.65 a session at R0's levels against $153,913 in 2021); both are public since #159. The paper draft plans to commit the ratios as a constants file in R7's `evidence/` (sha256 `4220b619…13d1`). Until the ruling, R7's registration writes cap values for AMZN, NVDA and the basket total only (its D11) | (a) allowed, as derived quantities; (b) not allowed: cite the file by hash only and remove the values. Recommended: (a), because each is a single derived value at fixed dates, already public in the repository, not a price series |
 
 ## Smaller notes
 
