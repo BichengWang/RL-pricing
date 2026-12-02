@@ -1,0 +1,73 @@
+{
+  "addendum": "a8df588d14b2c7361ec5c59b2db7150c26c6dfa0",
+  "blobs": {
+    "379fe443bcf93bd217435ab4de0f74abe73322c4": "e308f9d91514548588ade181c0afa1196c529b61eaa519a67abb9352e9f589a0",
+    "40bd6c5a62d3044f1a880051c77d3a1d195e2fd9": "5a36348500d70ef3af182293a46359db5857204c882861f18f49467aa4fc6cc8",
+    "4c6c974f39afec9f0bc87e99d4b265f41bd7a425": "f42de80a61bfb1a438b9fe74b1d88b20e17a90b16afbd76144f003355d7186f5",
+    "4ceee79d6ae46ac47a7effcd898f107ecc0091cc": "89c594e2be686a8fbca2cedf73284e3fb007b86ba4cb36254dd03e8c70a71930",
+    "4ceeeb0ce1af2dd1f356324952e4a3f0b560a377": "1e7f904ee08bbbc46fe6e0e4e66de8b6508ff98cfef366b1668908458d0dc7a8",
+    "553e10b21b175e3187d5d9009f0fe6126fe6a54b": "4ba1e5aa8a8c2dfd308db8731641c7c37d62aa34ea98a8e36b5482ce55d0565f",
+    "6a9a0e122cbc436bdee380a663b5e90cfbb94429": "221ee412ee5a8a7af2e06635b4b96243b433686327c4cfe5e9856d6199e1c7a4",
+    "81d8c547fb63102d45b52f962d0c8926413185ce": "640681405ae9824799d0e1398bd628cffd93d823f1cde6d0ac1d4b3841bd0ac1",
+    "8d4ed6317ec493a57b2edef9f07c83dc45dccba6": "351c635acbdfb482ec5d10a2f75b87f4b8ae24c56a0a7ed6026ba6d79034f2aa",
+    "92749c7fadec62d9a4d31302f9d031b486eeec68": "c0028cbfc825808a749a68d2116023a6a2b610a83bcef5b907b5848d6c624a39",
+    "9279041ff12b7177c7c640ae4d53d80df46196c8": "e1d5d03f230bf453c48c7d8b5ecf10cc0609f229b73969022fcb3072fd29cb6a",
+    "96626cf171380721095b9c9cc1427cfc161c8732": "8e0ac00c9aa7a03a0ee2b03df34dcc776d05c34339c7d440d7415f9d798a3687",
+    "9bec32e15e02bd5f927baaa6c60422e104fe078e": "df5b9d8a9483d41a1e2865a38a73872556ec24b29d354516f5015bd5a0b87795",
+    "9e0d2bd40d241671be75fe8d3260c2d2957194d6": "f5131425dbfdb6a4d2cdf48422cffdee811fd5ae5d36aeea9610ce0fa4c11f24",
+    "a2225420a5d84a0e4ab718f8b48cf844bfe9fbd0": "401a0c5a71dd94d7939dc7ee987dc1696bc19947d931e221a1e5a38275cba468",
+    "a6330db2dd4636d1af4010c3bc38639ee5fa211a": "ad344cc9a8020b27cf9b5155cbe8dd66500d845e82588cd933e8607fda615a17",
+    "a68965002faa01dc6de7503995ef5539e7f830fa": "4a13e94957d4a2caabeb40f7701bed671de7ee5376f50cad2d51c8dce7faec02",
+    "aa147e37b4ef680706cac11d292fc7772730ac83": "6663158456d02dab3f8230bdb3bfe173b2b4d9a26bed07e20103b6226109946f",
+    "c67eb161ba23019b7dbd46f27d0e39f593f5a2cb": "5a9edefab28c415cdc9bcce479fbd5442f4c3ad58c376d799f8b90c9d80c99ee",
+    "c9b7a96be31e1a031927a1a7189e99089b1a429e": "569b18e052cf71ce82ea9468f86780ee8e7ce82e3df894bfe8de4624add5b052",
+    "d2f4ed3ff05e5feeeb4531176f94c5c1ae8df6a1": "7b894c5e70a27d23fb0366cd36864b1bef99a9dc2ab109ea3e180531fe5f94f6",
+    "f52470959a0a03c5ba22eafaa37b1f8513a24f91": "f9524b9a5d1a5dc6a3b9beec982433cac3a67a7f75fd492be18833c01b5c9dae",
+    "fb871babec9025e44f9e32ca8d239870820d1594": "1f7bfdcd364a50138996214b288adc2890d55583471e611513a7f8bef9d6e847",
+    "fb88f3ca993a6b64e69a4d1e51273a7bafaafe52": "821bf05f1bd94480a1d2d9b2f0249633abb5169614f3cc101842a645aa7f22cd"
+  },
+  "blocks": {
+    "automatic": "Politis–White with Patton correction",
+    "grid": [
+      1,
+      4,
+      8,
+      16,
+      32,
+      63
+    ],
+    "stationary_reference": 8
+  },
+  "boot": 20000,
+  "code": "366ba734a122ec681f373fa9e9808ac7fffd4abf",
+  "files": {
+    "leaderboard/historical/paper-2021/a2c.json": "a68f3f6cde35a92ee84da72f96a9724cdba48d60c3d89117f93155cf190814d0",
+    "leaderboard/historical/paper-2021/ddpg.json": "1ad4ca7d22abd69f16e72514472106292242c1f695eae2358ecee34d65464d4c",
+    "leaderboard/historical/paper-2021/equal-weight-buy-hold.json": "48cfb794ed4202d96b14285d036c719924713aaf526e46c0b798dde2d4ff8a33",
+    "leaderboard/historical/paper-2021/lstm-forecast.json": "d56aaf04bb2225df6f9e981cbfc5a8312248adab2c3ea1dc9e39b6deeafaed50",
+    "leaderboard/historical/paper-2021/ppo.json": "7eb1965d03ba6bbe2b6c416ea85647a58c84eaef29b03ebed65efdfcbd0e7831",
+    "leaderboard/historical/paper-2021/sac.json": "6a731edf3ff9d1be749550d1fec2a500ca852723e2cc4d1b51b87fbd1eed1642",
+    "leaderboard/historical/paper-2021/td3.json": "84905041d829c91c236e2c64c12ea563c96a6f40259c49856a1e95ac5a5744e2",
+    "reports/r0-wang-zhang-2026/claims.json": "c9d5544a6175f16c66085ec14e1d138eb31eb32d054cc4e51c04b5a52a13e8fa",
+    "reports/r0-wang-zhang-2026/evidence/analyze.py": "b60113d5394932f2bb5afd2f6a6f45953b18e7f5c402b9ada07136d6cb923d1b",
+    "reports/r0-wang-zhang-2026/evidence/paper-2021-share-env-equity.json": "8cead338090fce0563770a7970c0fffdaf8d6d063f6398be3e58c0226cdcb4be",
+    "reports/r0-wang-zhang-2026/evidence/paper-2021-share-env.json": "1403112d6e70e7bd2428af42aaeec18763ffbffa42a180ceff46f68471e687cc",
+    "reports/r0-wang-zhang-2026/evidence/summary.json": "f568238a0e902a1a70289a02dcab26b8ab63aaf926b3899626ec6e23b7ab627a",
+    "reports/r0-wang-zhang-2026/evidence/tables.md": "18083aa29dad237312ad6ff0c9c9a61dfdcdac70f5b45d676245a9c1de7bd305"
+  },
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.16",
+  "registration": "b243018fb1cfd5553aec26f4c129187a0fa3b089",
+  "seeds": [
+    0,
+    1
+  ],
+  "v1_source": {
+    "arxiv": "2609.31870v1",
+    "eprint_sha256": "639f654537d0e16951229e6cbea55e6826e9e1866661015e85bf44b8f26ef5d2",
+    "main_tex_sha256": "30995e9c7d0c835037c335ba3558b82f505002da6d1b5e4e87373c19b5475bb3",
+    "note": "Neither file is committed. The check runs once outside Steps 0-11; its output is committed with the code."
+  }
+}

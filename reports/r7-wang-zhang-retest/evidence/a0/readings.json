@@ -1,0 +1,3359 @@
+[
+  {
+    "ci95": [
+      0.15232946003326386,
+      0.27819053996673615
+    ],
+    "claimed": 0.2047,
+    "half_width": 0.154147712156327,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.21526,
+    "pi": [
+      0.06111228784367301,
+      0.369407712156327
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 3,
+      "n": 5,
+      "p": 0.6666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.9121598434559629,
+      1.2746001565440372
+    ],
+    "claimed": 0.82,
+    "half_width": 0.4438969146401807,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 1.09338,
+    "pi": [
+      0.6494830853598192,
+      1.5372769146401808
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.19403635819584025,
+      -0.14944364180415975
+    ],
+    "claimed": -0.3111,
+    "half_width": 0.05461470070213031,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.17174,
+    "pi": [
+      -0.22635470070213032,
+      -0.11712529929786969
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "below",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.10196888905107537,
+      0.21783111094892466
+    ],
+    "claimed": 0.2789,
+    "half_width": 0.1419016620574252,
+    "id": "C-67",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.15990000000000001,
+    "pi": [
+      0.017998337942574827,
+      0.3018016620574252
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.9027293448813453,
+      1.4356706551186549
+    ],
+    "claimed": 1.09,
+    "half_width": 0.6527171364658586,
+    "id": "C-67",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 1.1692,
+    "pi": [
+      0.5164828635341414,
+      1.8219171364658586
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 4,
+      "n": 5,
+      "p": 0.8333333333333334
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.1180752171624847,
+      -0.0663247828375153
+    ],
+    "claimed": -0.25329999999999997,
+    "half_width": 0.0633810790317935,
+    "id": "C-67",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.0922,
+    "pi": [
+      -0.15558107903179352,
+      -0.0288189209682065
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "below",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.17309206051753603,
+      0.31854793948246396
+    ],
+    "claimed": 0.5550999999999999,
+    "half_width": 0.17814634177605124,
+    "id": "C-69",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.24582,
+    "pi": [
+      0.06767365822394877,
+      0.42396634177605125
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.9300475757719255,
+      1.3919524242280745
+    ],
+    "claimed": 1.38,
+    "half_width": 0.5657155942175776,
+    "id": "C-69",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 1.161,
+    "pi": [
+      0.5952844057824225,
+      1.7267155942175776
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 1,
+      "n": 5,
+      "p": 0.3333333333333333
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.18666493265669157,
+      -0.17429506734330838
+    ],
+    "claimed": -0.33520000000000005,
+    "half_width": 0.015149929102370749,
+    "id": "C-69",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.18047999999999997,
+    "pi": [
+      -0.19562992910237073,
+      -0.16533007089762922
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "below",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.11589174149602054,
+      0.35014825850397935
+    ],
+    "claimed": 0.42,
+    "half_width": 0.2869044677955541,
+    "id": "C-71",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.23301999999999995,
+    "pi": [
+      -0.05388446779555417,
+      0.5199244677955541
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.6866455419809867,
+      1.5188744580190137
+    ],
+    "claimed": 1.37,
+    "half_width": 1.0192680967413548,
+    "id": "C-71",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 1.1027600000000002,
+    "pi": [
+      0.08349190325864542,
+      2.1220280967413547
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 1,
+      "n": 5,
+      "p": 0.3333333333333333
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.20407408211057165,
+      -0.17548591788942836
+    ],
+    "claimed": -0.25239999999999996,
+    "half_width": 0.035013207512345774,
+    "id": "C-71",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.18978,
+    "pi": [
+      -0.22479320751234577,
+      -0.15476679248765424
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "below",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.22036881311872042,
+      0.28171118688127955
+    ],
+    "claimed": 0.3895,
+    "half_width": 0.07512875766468025,
+    "id": "C-73",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.25104,
+    "pi": [
+      0.17591124233531974,
+      0.32616875766468023
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      1.0721888011595226,
+      1.3932511988404774
+    ],
+    "claimed": 1.33,
+    "half_width": 0.3932195249564363,
+    "id": "C-73",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 1.23272,
+    "pi": [
+      0.8395004750435637,
+      1.6259395249564363
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 1,
+      "n": 5,
+      "p": 0.3333333333333333
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.2088692806873795,
+      -0.14429071931262047
+    ],
+    "claimed": -0.2419,
+    "half_width": 0.07909226184558307,
+    "id": "C-73",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.17658,
+    "pi": [
+      -0.25567226184558306,
+      -0.09748773815441691
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "A",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-05",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.83816098252306,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.21526,
+          "p_one_sided": 0.20194836039797293,
+          "p_one_sided_holm": 0.6058450811939188,
+          "p_two_sided": 0.40389672079594585,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.05068242298864567,
+          "symbol": "◐",
+          "t": 0.8822279715864192
+        },
+        "ppo": {
+          "df": 7.618981260954124,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.15990000000000001,
+          "p_one_sided": 0.01735209619956538,
+          "p_one_sided_holm": 0.06940838479826152,
+          "p_two_sided": 0.03470419239913076,
+          "p_two_sided_holm": 0.13881676959652303,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.046656028549373986,
+          "symbol": "✅",
+          "t": 2.565615954556545
+        },
+        "sac": {
+          "df": 5.379189904725847,
+          "holds": false,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.25104,
+          "p_one_sided": 0.5694816159416349,
+          "p_one_sided_holm": 0.8043407944614113,
+          "p_two_sided": 0.86103676811673,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.024701680104802597,
+          "symbol": "?",
+          "t": -0.18361703097470852
+        },
+        "td3": {
+          "df": 6.685235059899866,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.23301999999999995,
+          "p_one_sided": 0.40217039723070563,
+          "p_one_sided_holm": 0.8043407944614113,
+          "p_two_sided": 0.8043407944614113,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.09433168608691354,
+          "symbol": "◐",
+          "t": 0.2577665054757983
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG achieves the highest annual return (55.5\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "A",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-05",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.571635209038492,
+          "holds": true,
+          "mean_claimed": 1.161,
+          "mean_other": 1.09338,
+          "p_one_sided": 0.270669038741276,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.541338077482552,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.18600235213566524,
+          "sd_other": 0.14594943302390725,
+          "symbol": "◐",
+          "t": 0.6395309969787781
+        },
+        "ppo": {
+          "df": 7.841691870051849,
+          "holds": false,
+          "mean_claimed": 1.161,
+          "mean_other": 1.1692,
+          "p_one_sided": 0.5249315249158328,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.9501369501683344,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.18600235213566524,
+          "sd_other": 0.21460770023463746,
+          "symbol": "?",
+          "t": -0.06456359075933851
+        },
+        "sac": {
+          "df": 7.133653879019772,
+          "holds": false,
+          "mean_claimed": 1.161,
+          "mean_other": 1.23272,
+          "p_one_sided": 0.7492832039785886,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.5014335920428228,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.18600235213566524,
+          "sd_other": 0.12928714940008545,
+          "symbol": "?",
+          "t": -0.7079712699536324
+        },
+        "td3": {
+          "df": 6.2508022434515365,
+          "holds": true,
+          "mean_claimed": 1.161,
+          "mean_other": 1.1027600000000002,
+          "p_one_sided": 0.37257832330766105,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.7451566466153221,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.18600235213566524,
+          "sd_other": 0.3351264582213705,
+          "symbol": "◐",
+          "t": 0.3397705147091089
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG achieves the highest annual return (55.5\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "A",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-81",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.83816098252306,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.21526,
+          "p_one_sided": 0.20194836039797293,
+          "p_one_sided_holm": 0.6058450811939188,
+          "p_two_sided": 0.40389672079594585,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.05068242298864567,
+          "symbol": "◐",
+          "t": 0.8822279715864192
+        },
+        "ppo": {
+          "df": 7.618981260954124,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.15990000000000001,
+          "p_one_sided": 0.01735209619956538,
+          "p_one_sided_holm": 0.06940838479826152,
+          "p_two_sided": 0.03470419239913076,
+          "p_two_sided_holm": 0.13881676959652303,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.046656028549373986,
+          "symbol": "✅",
+          "t": 2.565615954556545
+        },
+        "sac": {
+          "df": 5.379189904725847,
+          "holds": false,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.25104,
+          "p_one_sided": 0.5694816159416349,
+          "p_one_sided_holm": 0.8043407944614113,
+          "p_two_sided": 0.86103676811673,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.024701680104802597,
+          "symbol": "?",
+          "t": -0.18361703097470852
+        },
+        "td3": {
+          "df": 6.685235059899866,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.23301999999999995,
+          "p_one_sided": 0.40217039723070563,
+          "p_one_sided_holm": 0.8043407944614113,
+          "p_two_sided": 0.8043407944614113,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.09433168608691354,
+          "symbol": "◐",
+          "t": 0.2577665054757983
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG attains the highest annual return (55.51\\%), cumulative return (142.26\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "A",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-81",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.571635209038492,
+          "holds": true,
+          "mean_claimed": 1.161,
+          "mean_other": 1.09338,
+          "p_one_sided": 0.270669038741276,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.541338077482552,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.18600235213566524,
+          "sd_other": 0.14594943302390725,
+          "symbol": "◐",
+          "t": 0.6395309969787781
+        },
+        "ppo": {
+          "df": 7.841691870051849,
+          "holds": false,
+          "mean_claimed": 1.161,
+          "mean_other": 1.1692,
+          "p_one_sided": 0.5249315249158328,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.9501369501683344,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.18600235213566524,
+          "sd_other": 0.21460770023463746,
+          "symbol": "?",
+          "t": -0.06456359075933851
+        },
+        "sac": {
+          "df": 7.133653879019772,
+          "holds": false,
+          "mean_claimed": 1.161,
+          "mean_other": 1.23272,
+          "p_one_sided": 0.7492832039785886,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.5014335920428228,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.18600235213566524,
+          "sd_other": 0.12928714940008545,
+          "symbol": "?",
+          "t": -0.7079712699536324
+        },
+        "td3": {
+          "df": 6.2508022434515365,
+          "holds": true,
+          "mean_claimed": 1.161,
+          "mean_other": 1.1027600000000002,
+          "p_one_sided": 0.37257832330766105,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.7451566466153221,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.18600235213566524,
+          "sd_other": 0.3351264582213705,
+          "symbol": "◐",
+          "t": 0.3397705147091089
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG attains the highest annual return (55.51\\%), cumulative return (142.26\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "A",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-89",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.83816098252306,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.21526,
+          "p_one_sided": 0.20194836039797293,
+          "p_one_sided_holm": 0.6058450811939188,
+          "p_two_sided": 0.40389672079594585,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.05068242298864567,
+          "symbol": "◐",
+          "t": 0.8822279715864192
+        },
+        "ppo": {
+          "df": 7.618981260954124,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.15990000000000001,
+          "p_one_sided": 0.01735209619956538,
+          "p_one_sided_holm": 0.06940838479826152,
+          "p_two_sided": 0.03470419239913076,
+          "p_two_sided_holm": 0.13881676959652303,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.046656028549373986,
+          "symbol": "✅",
+          "t": 2.565615954556545
+        },
+        "sac": {
+          "df": 5.379189904725847,
+          "holds": false,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.25104,
+          "p_one_sided": 0.5694816159416349,
+          "p_one_sided_holm": 0.8043407944614113,
+          "p_two_sided": 0.86103676811673,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.024701680104802597,
+          "symbol": "?",
+          "t": -0.18361703097470852
+        },
+        "td3": {
+          "df": 6.685235059899866,
+          "holds": true,
+          "mean_claimed": 0.24582,
+          "mean_other": 0.23301999999999995,
+          "p_one_sided": 0.40217039723070563,
+          "p_one_sided_holm": 0.8043407944614113,
+          "p_two_sided": 0.8043407944614113,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05857296304610173,
+          "sd_other": 0.09433168608691354,
+          "symbol": "◐",
+          "t": 0.2577665054757983
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "On the 2019--2020 test period, the DRL agents achieved the highest returns, led by DDPG with a 55.51\\% annual return",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "A",
+    "source": {
+      "line": 350,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-07",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": {
+      "comparisons": {
+        "sac": {
+          "df": 4.293129108482318,
+          "holds": true,
+          "mean_claimed": -0.17658,
+          "mean_other": -0.18047999999999997,
+          "p_one_sided": 0.3786660643796026,
+          "p_one_sided_holm": 0.7573321287592052,
+          "p_two_sided": 0.7573321287592052,
+          "p_two_sided_holm": 0.7573321287592052,
+          "sd_claimed": 0.026004845702291727,
+          "sd_other": 0.004981164522478652,
+          "symbol": "◐",
+          "t": 0.3293599408360139
+        },
+        "td3": {
+          "df": 5.447055391225804,
+          "holds": false,
+          "mean_claimed": -0.18978,
+          "mean_other": -0.18047999999999997,
+          "p_one_sided": 0.9232879930254928,
+          "p_one_sided_holm": 0.9232879930254928,
+          "p_two_sided": 0.15342401394901434,
+          "p_two_sided_holm": 0.3068480278980287,
+          "sd_claimed": 0.011512037178536213,
+          "sd_other": 0.004981164522478652,
+          "symbol": "?",
+          "t": -1.6578672708968094
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "TD3 and SAC offer a better risk--return balance, with Sharpe ratios of 1.37 and 1.33 and maximum drawdowns of about 25\\%.",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "A",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-83",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": {
+      "comparisons": {
+        "sac": {
+          "df": 4.293129108482318,
+          "holds": true,
+          "mean_claimed": -0.17658,
+          "mean_other": -0.18047999999999997,
+          "p_one_sided": 0.3786660643796026,
+          "p_one_sided_holm": 0.7573321287592052,
+          "p_two_sided": 0.7573321287592052,
+          "p_two_sided_holm": 0.7573321287592052,
+          "sd_claimed": 0.026004845702291727,
+          "sd_other": 0.004981164522478652,
+          "symbol": "◐",
+          "t": 0.3293599408360139
+        },
+        "td3": {
+          "df": 5.447055391225804,
+          "holds": false,
+          "mean_claimed": -0.18978,
+          "mean_other": -0.18047999999999997,
+          "p_one_sided": 0.9232879930254928,
+          "p_one_sided_holm": 0.9232879930254928,
+          "p_two_sided": 0.15342401394901434,
+          "p_two_sided_holm": 0.3068480278980287,
+          "sd_claimed": 0.011512037178536213,
+          "sd_other": 0.004981164522478652,
+          "symbol": "?",
+          "t": -1.6578672708968094
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "TD3 and SAC offer a better balance between return and risk, with Sharpe ratios of 1.37 and 1.33 and maximum drawdowns of $-25.24\\%$ and $-24.19\\%$, respectively.",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "A",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.1794126799704257,
+      0.3400273200295743
+    ],
+    "claimed": 0.2047,
+    "half_width": 0.19671195668284827,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.25972,
+    "pi": [
+      0.06300804331715174,
+      0.4564319566828483
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 4,
+      "n": 5,
+      "p": 0.8333333333333334
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.785274226604826,
+      1.1462457733951736
+    ],
+    "claimed": 0.82,
+    "half_width": 0.4420980506497673,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 0.9657599999999998,
+    "pi": [
+      0.5236619493502326,
+      1.407858050649767
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 4,
+      "n": 5,
+      "p": 0.8333333333333334
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.31278787831850563,
+      -0.2676121216814944
+    ],
+    "claimed": -0.3111,
+    "half_width": 0.05532877625241398,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.2902,
+    "pi": [
+      -0.345528776252414,
+      -0.23487122374758604
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 4,
+      "n": 5,
+      "p": 0.8333333333333334
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.1543490530418424,
+      0.3511309469581576
+    ],
+    "claimed": 0.2789,
+    "half_width": 0.24100761535673082,
+    "id": "C-67",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.25274,
+    "pi": [
+      0.0117323846432692,
+      0.49374761535673084
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 2,
+      "n": 5,
+      "p": 0.5
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.6910678722537412,
+      1.2020121277462588
+    ],
+    "claimed": 1.09,
+    "half_width": 0.6257763564814545,
+    "id": "C-67",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 0.9465399999999999,
+    "pi": [
+      0.32076364351854547,
+      1.5723163564814544
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 1,
+      "n": 5,
+      "p": 0.3333333333333333
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.3090878028715085,
+      -0.2398321971284915
+    ],
+    "claimed": -0.25329999999999997,
+    "half_width": 0.08482044794887794,
+    "id": "C-67",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.27446,
+    "pi": [
+      -0.3592804479488779,
+      -0.18963955205112204
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 1,
+      "n": 5,
+      "p": 0.3333333333333333
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.20263464553146082,
+      0.40968535446853926
+    ],
+    "claimed": 0.5550999999999999,
+    "half_width": 0.2535842938886795,
+    "id": "C-69",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.30616000000000004,
+    "pi": [
+      0.052575706111320564,
+      0.5597442938886795
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.8453960629121745,
+      1.2804839370878254
+    ],
+    "claimed": 1.38,
+    "half_width": 0.5328716425012975,
+    "id": "C-69",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 1.06294,
+    "pi": [
+      0.5300683574987025,
+      1.5958116425012974
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.30290412365274366,
+      -0.2534158763472564
+    ],
+    "claimed": -0.33520000000000005,
+    "half_width": 0.060610477081554134,
+    "id": "C-69",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.27816,
+    "pi": [
+      -0.33877047708155417,
+      -0.21754952291844587
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.13514475293104486,
+      0.4397752470689551
+    ],
+    "claimed": 0.42,
+    "half_width": 0.3730946353648912,
+    "id": "C-71",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.28746,
+    "pi": [
+      -0.08563463536489119,
+      0.6605546353648912
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 1,
+      "n": 5,
+      "p": 0.3333333333333333
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.6177017718388402,
+      1.3733782281611595
+    ],
+    "claimed": 1.37,
+    "half_width": 0.9255108643121306,
+    "id": "C-71",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 0.9955399999999999,
+    "pi": [
+      0.07002913568786928,
+      1.9210508643121305
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 1,
+      "n": 5,
+      "p": 0.3333333333333333
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.32419745280726897,
+      -0.24076254719273107
+    ],
+    "claimed": -0.25239999999999996,
+    "half_width": 0.10218647274644656,
+    "id": "C-71",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.28248,
+    "pi": [
+      -0.38466647274644655,
+      -0.18029352725355346
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 1,
+      "n": 5,
+      "p": 0.3333333333333333
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.2982106843154351,
+      0.47210931568456477
+    ],
+    "claimed": 0.3895,
+    "half_width": 0.21298145691135806,
+    "id": "C-73",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.38515999999999995,
+    "pi": [
+      0.1721785430886419,
+      0.598141456911358
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 3,
+      "n": 5,
+      "p": 0.6666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      1.0008536646260375,
+      1.4585063353739627
+    ],
+    "claimed": 1.33,
+    "half_width": 0.5605077613771847,
+    "id": "C-73",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 1.22968,
+    "pi": [
+      0.6691722386228154,
+      1.7901877613771848
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 2,
+      "n": 5,
+      "p": 0.5
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.32495025905192687,
+      -0.21468974094807314
+    ],
+    "claimed": -0.2419,
+    "half_width": 0.1350410040646743,
+    "id": "C-73",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.26982,
+    "pi": [
+      -0.4048610040646743,
+      -0.1347789959353257
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 2,
+      "n": 5,
+      "p": 0.5
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "B",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-05",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.534243365065119,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.25972,
+          "p_one_sided": 0.17780514445736323,
+          "p_one_sided_holm": 0.6589811362469205,
+          "p_two_sided": 0.35561028891472646,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.06467717526299367,
+          "symbol": "◐",
+          "t": 0.9840951137499515
+        },
+        "ppo": {
+          "df": 7.979388667706834,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.25274,
+          "p_one_sided": 0.1647452840617301,
+          "p_one_sided_holm": 0.6589811362469205,
+          "p_two_sided": 0.3294905681234602,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.07924120140431996,
+          "symbol": "◐",
+          "t": 1.0384754341409608
+        },
+        "sac": {
+          "df": 7.768199649208689,
+          "holds": false,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.38515999999999995,
+          "p_one_sided": 0.9277488402989951,
+          "p_one_sided_holm": 0.9277488402989951,
+          "p_two_sided": 0.14450231940200978,
+          "p_two_sided_holm": 0.5780092776080391,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.07002644500472661,
+          "symbol": "?",
+          "t": -1.622391333751758
+        },
+        "td3": {
+          "df": 7.045715640009694,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.28746,
+          "p_one_sided": 0.3930545935519887,
+          "p_one_sided_holm": 0.7861091871039774,
+          "p_two_sided": 0.7861091871039774,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.12267026126979595,
+          "symbol": "◐",
+          "t": 0.2819156636542965
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG achieves the highest annual return (55.5\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "B",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-05",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.7363451035149735,
+          "holds": true,
+          "mean_claimed": 1.06294,
+          "mean_other": 0.9657599999999998,
+          "p_one_sided": 0.18434136582055632,
+          "p_one_sided_holm": 0.7287494606625979,
+          "p_two_sided": 0.36868273164111265,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.17520354733851706,
+          "sd_other": 0.14535798223695873,
+          "symbol": "◐",
+          "t": 0.9545337631224982
+        },
+        "ppo": {
+          "df": 7.801908136587658,
+          "holds": true,
+          "mean_claimed": 1.06294,
+          "mean_other": 0.9465399999999999,
+          "p_one_sided": 0.18218736516564948,
+          "p_one_sided_holm": 0.7287494606625979,
+          "p_two_sided": 0.36437473033129897,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.17520354733851706,
+          "sd_other": 0.2057498068042836,
+          "symbol": "◐",
+          "t": 0.9631402102450611
+        },
+        "sac": {
+          "df": 7.979634242635825,
+          "holds": false,
+          "mean_claimed": 1.06294,
+          "mean_other": 1.22968,
+          "p_one_sided": 0.9095773961835754,
+          "p_one_sided_holm": 0.9095773961835754,
+          "p_two_sided": 0.18084520763284917,
+          "p_two_sided_holm": 0.7233808305313967,
+          "sd_claimed": 0.17520354733851706,
+          "sd_other": 0.18429006213032756,
+          "symbol": "?",
+          "t": -1.4662564585147202
+        },
+        "td3": {
+          "df": 6.389415149689158,
+          "holds": true,
+          "mean_claimed": 1.06294,
+          "mean_other": 0.9955399999999999,
+          "p_one_sided": 0.3409330806864751,
+          "p_one_sided_holm": 0.7287494606625979,
+          "p_two_sided": 0.6818661613729502,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.17520354733851706,
+          "sd_other": 0.3042998981268315,
+          "symbol": "◐",
+          "t": 0.42921281006572276
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG achieves the highest annual return (55.5\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "B",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-81",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.534243365065119,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.25972,
+          "p_one_sided": 0.17780514445736323,
+          "p_one_sided_holm": 0.6589811362469205,
+          "p_two_sided": 0.35561028891472646,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.06467717526299367,
+          "symbol": "◐",
+          "t": 0.9840951137499515
+        },
+        "ppo": {
+          "df": 7.979388667706834,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.25274,
+          "p_one_sided": 0.1647452840617301,
+          "p_one_sided_holm": 0.6589811362469205,
+          "p_two_sided": 0.3294905681234602,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.07924120140431996,
+          "symbol": "◐",
+          "t": 1.0384754341409608
+        },
+        "sac": {
+          "df": 7.768199649208689,
+          "holds": false,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.38515999999999995,
+          "p_one_sided": 0.9277488402989951,
+          "p_one_sided_holm": 0.9277488402989951,
+          "p_two_sided": 0.14450231940200978,
+          "p_two_sided_holm": 0.5780092776080391,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.07002644500472661,
+          "symbol": "?",
+          "t": -1.622391333751758
+        },
+        "td3": {
+          "df": 7.045715640009694,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.28746,
+          "p_one_sided": 0.3930545935519887,
+          "p_one_sided_holm": 0.7861091871039774,
+          "p_two_sided": 0.7861091871039774,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.12267026126979595,
+          "symbol": "◐",
+          "t": 0.2819156636542965
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG attains the highest annual return (55.51\\%), cumulative return (142.26\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "B",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-81",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.7363451035149735,
+          "holds": true,
+          "mean_claimed": 1.06294,
+          "mean_other": 0.9657599999999998,
+          "p_one_sided": 0.18434136582055632,
+          "p_one_sided_holm": 0.7287494606625979,
+          "p_two_sided": 0.36868273164111265,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.17520354733851706,
+          "sd_other": 0.14535798223695873,
+          "symbol": "◐",
+          "t": 0.9545337631224982
+        },
+        "ppo": {
+          "df": 7.801908136587658,
+          "holds": true,
+          "mean_claimed": 1.06294,
+          "mean_other": 0.9465399999999999,
+          "p_one_sided": 0.18218736516564948,
+          "p_one_sided_holm": 0.7287494606625979,
+          "p_two_sided": 0.36437473033129897,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.17520354733851706,
+          "sd_other": 0.2057498068042836,
+          "symbol": "◐",
+          "t": 0.9631402102450611
+        },
+        "sac": {
+          "df": 7.979634242635825,
+          "holds": false,
+          "mean_claimed": 1.06294,
+          "mean_other": 1.22968,
+          "p_one_sided": 0.9095773961835754,
+          "p_one_sided_holm": 0.9095773961835754,
+          "p_two_sided": 0.18084520763284917,
+          "p_two_sided_holm": 0.7233808305313967,
+          "sd_claimed": 0.17520354733851706,
+          "sd_other": 0.18429006213032756,
+          "symbol": "?",
+          "t": -1.4662564585147202
+        },
+        "td3": {
+          "df": 6.389415149689158,
+          "holds": true,
+          "mean_claimed": 1.06294,
+          "mean_other": 0.9955399999999999,
+          "p_one_sided": 0.3409330806864751,
+          "p_one_sided_holm": 0.7287494606625979,
+          "p_two_sided": 0.6818661613729502,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.17520354733851706,
+          "sd_other": 0.3042998981268315,
+          "symbol": "◐",
+          "t": 0.42921281006572276
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG attains the highest annual return (55.51\\%), cumulative return (142.26\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "B",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-89",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 7.534243365065119,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.25972,
+          "p_one_sided": 0.17780514445736323,
+          "p_one_sided_holm": 0.6589811362469205,
+          "p_two_sided": 0.35561028891472646,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.06467717526299367,
+          "symbol": "◐",
+          "t": 0.9840951137499515
+        },
+        "ppo": {
+          "df": 7.979388667706834,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.25274,
+          "p_one_sided": 0.1647452840617301,
+          "p_one_sided_holm": 0.6589811362469205,
+          "p_two_sided": 0.3294905681234602,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.07924120140431996,
+          "symbol": "◐",
+          "t": 1.0384754341409608
+        },
+        "sac": {
+          "df": 7.768199649208689,
+          "holds": false,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.38515999999999995,
+          "p_one_sided": 0.9277488402989951,
+          "p_one_sided_holm": 0.9277488402989951,
+          "p_two_sided": 0.14450231940200978,
+          "p_two_sided_holm": 0.5780092776080391,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.07002644500472661,
+          "symbol": "?",
+          "t": -1.622391333751758
+        },
+        "td3": {
+          "df": 7.045715640009694,
+          "holds": true,
+          "mean_claimed": 0.30616000000000004,
+          "mean_other": 0.28746,
+          "p_one_sided": 0.3930545935519887,
+          "p_one_sided_holm": 0.7861091871039774,
+          "p_two_sided": 0.7861091871039774,
+          "p_two_sided_holm": 0.9884717043703807,
+          "sd_claimed": 0.08337630358800993,
+          "sd_other": 0.12267026126979595,
+          "symbol": "◐",
+          "t": 0.2819156636542965
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "On the 2019--2020 test period, the DRL agents achieved the highest returns, led by DDPG with a 55.51\\% annual return",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "B",
+    "source": {
+      "line": 350,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-07",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": {
+      "comparisons": {
+        "sac": {
+          "df": 5.548738061086384,
+          "holds": true,
+          "mean_claimed": -0.26982,
+          "mean_other": -0.27816,
+          "p_one_sided": 0.3579133863473903,
+          "p_one_sided_holm": 0.7158267726947806,
+          "p_two_sided": 0.7158267726947806,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.04440030405301298,
+          "sd_other": 0.019928196105016633,
+          "symbol": "◐",
+          "t": 0.38318855100864285
+        },
+        "td3": {
+          "df": 6.504499470875845,
+          "holds": false,
+          "mean_claimed": -0.28248,
+          "mean_other": -0.27816,
+          "p_one_sided": 0.5938448925743164,
+          "p_one_sided_holm": 0.7158267726947806,
+          "p_two_sided": 0.8123102148513672,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.03359802077503972,
+          "sd_other": 0.019928196105016633,
+          "symbol": "?",
+          "t": -0.24728465880917774
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "TD3 and SAC offer a better risk--return balance, with Sharpe ratios of 1.37 and 1.33 and maximum drawdowns of about 25\\%.",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "B",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-83",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": {
+      "comparisons": {
+        "sac": {
+          "df": 5.548738061086384,
+          "holds": true,
+          "mean_claimed": -0.26982,
+          "mean_other": -0.27816,
+          "p_one_sided": 0.3579133863473903,
+          "p_one_sided_holm": 0.7158267726947806,
+          "p_two_sided": 0.7158267726947806,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.04440030405301298,
+          "sd_other": 0.019928196105016633,
+          "symbol": "◐",
+          "t": 0.38318855100864285
+        },
+        "td3": {
+          "df": 6.504499470875845,
+          "holds": false,
+          "mean_claimed": -0.28248,
+          "mean_other": -0.27816,
+          "p_one_sided": 0.5938448925743164,
+          "p_one_sided_holm": 0.7158267726947806,
+          "p_two_sided": 0.8123102148513672,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.03359802077503972,
+          "sd_other": 0.019928196105016633,
+          "symbol": "?",
+          "t": -0.24728465880917774
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "TD3 and SAC offer a better balance between return and risk, with Sharpe ratios of 1.37 and 1.33 and maximum drawdowns of $-25.24\\%$ and $-24.19\\%$, respectively.",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "B",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.2462208710688795,
+      0.2563844298224435
+    ],
+    "claimed": 0.2047,
+    "half_width": 0.012447766458514649,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.2513026504456615,
+    "pi": [
+      0.23885488398714688,
+      0.26375041690417617
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "below",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      1.0097027836801118,
+      1.041541114856039
+    ],
+    "claimed": 0.82,
+    "half_width": 0.038993832821383675,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 1.0256219492680754,
+    "pi": [
+      0.9866281164466917,
+      1.064615782089459
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "below",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.28299434404487417,
+      -0.28014426953398613
+    ],
+    "claimed": -0.3111,
+    "half_width": 0.003490614140294004,
+    "id": "C-65",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.28156930678943015,
+    "pi": [
+      -0.28505992092972415,
+      -0.27807869264913615
+    ],
+    "quote": "A2C & 20.47\\% & 45.23\\% & 0.82 & -31.11\\% & -0.03 & 1.02",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "below",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 318,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.22447364056597185,
+      0.25328047519451663
+    ],
+    "claimed": 0.2789,
+    "half_width": 0.03528102297233584,
+    "id": "C-67",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.23887705788024424,
+    "pi": [
+      0.2035960349079084,
+      0.2741580808525801
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.9383063221083123,
+      1.0266572344689764
+    ],
+    "claimed": 1.09,
+    "half_width": 0.10820732679649109,
+    "id": "C-67",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 0.9824817782886444,
+    "pi": [
+      0.8742744514921532,
+      1.0906891050851355
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.2864320330864467,
+      -0.27485251302336433
+    ],
+    "claimed": -0.25329999999999997,
+    "half_width": 0.014181957810436126,
+    "id": "C-67",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.2806422730549055,
+    "pi": [
+      -0.29482423086534165,
+      -0.2664603152444694
+    ],
+    "quote": "PPO & 27.89\\% & 63.71\\% & 1.09 & -25.33\\% & 0.05 & 0.91",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 321,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.09495719696837945,
+      0.22853370377297338
+    ],
+    "claimed": 0.5550999999999999,
+    "half_width": 0.1635971416473301,
+    "id": "C-69",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.16174545037067642,
+    "pi": [
+      -0.0018516912766536886,
+      0.3253425920180065
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.49144649637881566,
+      0.9096482490585835
+    ],
+    "claimed": 1.38,
+    "half_width": 0.5121904518015196,
+    "id": "C-69",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 0.7005473727186996,
+    "pi": [
+      0.18835692091718004,
+      1.2127378245202192
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.31226516772691004,
+      -0.27277102278890675
+    ],
+    "claimed": -0.33520000000000005,
+    "half_width": 0.04837025146281555,
+    "id": "C-69",
+    "lab_rule_symbol": "◐",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.2925180952579084,
+    "pi": [
+      -0.34088834672072393,
+      -0.24414784379509286
+    ],
+    "quote": "DDPG & 55.51\\% & 142.26\\% & 1.38 & -33.52\\% & 0.22 & 1.24",
+    "rank": {
+      "k": 5,
+      "n": 5,
+      "p": 1.0
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 324,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.08530617910621317,
+      0.22869526124373762
+    ],
+    "claimed": 0.42,
+    "half_width": 0.17561504296148042,
+    "id": "C-71",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.1570007201749754,
+    "pi": [
+      -0.018614322786505016,
+      0.3326157631364558
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.43808160416225084,
+      0.9587754361462193
+    ],
+    "claimed": 1.37,
+    "half_width": 0.6377171002875992,
+    "id": "C-71",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 0.6984285201542351,
+    "pi": [
+      0.06071141986663586,
+      1.3361456204418343
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.32622504211664954,
+      -0.25880117885898063
+    ],
+    "claimed": -0.25239999999999996,
+    "half_width": 0.0825770307342378,
+    "id": "C-71",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.2925131104878151,
+    "pi": [
+      -0.37509014122205286,
+      -0.20993607975357728
+    ],
+    "quote": "TD3 & 42.00\\% & 101.93\\% & 1.37 & -25.24\\% & 0.18 & 0.89",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 327,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.05634023232822315,
+      0.245437892205064
+    ],
+    "claimed": 0.3895,
+    "half_width": 0.23159638912631192,
+    "id": "C-73",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": 0.1508890622666436,
+    "pi": [
+      -0.08070732685966833,
+      0.38248545139295553
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "above",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      0.33096688611323316,
+      0.9847908905573357
+    ],
+    "claimed": 1.33,
+    "half_width": 0.800767596235626,
+    "id": "C-73",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": 0.6578788883352844,
+    "pi": [
+      -0.14288870790034158,
+      1.4586464845709104
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": [
+      -0.33333643950547626,
+      -0.2707838385153786
+    ],
+    "claimed": -0.2419,
+    "half_width": 0.07661097725482656,
+    "id": "C-73",
+    "lab_rule_symbol": "✗",
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": -0.30206013901042744,
+    "pi": [
+      -0.378671116265254,
+      -0.22544916175560087
+    ],
+    "quote": "SAC & 38.95\\% & 93.32\\% & 1.33 & -24.19\\% & 0.15 & 0.90",
+    "rank": {
+      "k": 0,
+      "n": 5,
+      "p": 0.16666666666666666
+    },
+    "reading": "consistent",
+    "rule": "§8.1",
+    "setup": "C",
+    "source": {
+      "line": 330,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-05",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 4.046313422011589,
+          "holds": false,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.2513026504456615,
+          "p_one_sided": 0.9899015923074141,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.020196815385171638,
+          "p_two_sided_holm": 0.08078726154068655,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.0040927170185601795,
+          "symbol": "✗",
+          "t": -3.7122395311454235
+        },
+        "ppo": {
+          "df": 4.3712637321561285,
+          "holds": false,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.23887705788024424,
+          "p_one_sided": 0.9844870830370247,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.031025833925950545,
+          "p_two_sided_holm": 0.09307750177785164,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.011600092565387169,
+          "symbol": "✗",
+          "t": -3.1343683912976985
+        },
+        "sac": {
+          "df": 7.196098209591684,
+          "holds": true,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.1508890622666436,
+          "p_one_sided": 0.40092960634751706,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.8018592126950341,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.07614687232230154,
+          "symbol": "◐",
+          "t": 0.2603871743436781
+        },
+        "td3": {
+          "df": 7.960133770383958,
+          "holds": true,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.1570007201749754,
+          "p_one_sided": 0.44819361512673866,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.8963872302534773,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.057740694078654266,
+          "symbol": "◐",
+          "t": 0.13444584928488476
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG achieves the highest annual return (55.5\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "C",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-05",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 4.046366497653647,
+          "holds": false,
+          "mean_claimed": 0.7005473727186996,
+          "mean_other": 1.0256219492680754,
+          "p_one_sided": 0.993852661663183,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.012294676673634042,
+          "p_two_sided_holm": 0.04917870669453617,
+          "sd_claimed": 0.1684037522569527,
+          "sd_other": 0.012820832053593243,
+          "symbol": "✗",
+          "t": -4.303891260628574
+        },
+        "ppo": {
+          "df": 4.3563494478619225,
+          "holds": false,
+          "mean_claimed": 0.7005473727186996,
+          "mean_other": 0.9824817782886444,
+          "p_one_sided": 0.9907257771508725,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.018548445698255017,
+          "p_two_sided_holm": 0.055645337094765046,
+          "sd_claimed": 0.1684037522569527,
+          "sd_other": 0.035577625061399755,
+          "symbol": "✗",
+          "t": -3.6626849776432846
+        },
+        "sac": {
+          "df": 6.8036786302905625,
+          "holds": true,
+          "mean_claimed": 0.7005473727186996,
+          "mean_other": 0.6578788883352844,
+          "p_one_sided": 0.3846417878493937,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.7692835756987874,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.1684037522569527,
+          "sd_other": 0.26328539983036797,
+          "symbol": "◐",
+          "t": 0.3052752247511922
+        },
+        "td3": {
+          "df": 7.644166484193944,
+          "holds": true,
+          "mean_claimed": 0.7005473727186996,
+          "mean_other": 0.6984285201542351,
+          "p_one_sided": 0.4931975380071855,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.986395076014371,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.1684037522569527,
+          "sd_other": 0.20967581919795658,
+          "symbol": "◐",
+          "t": 0.01761753745724001
+        }
+      },
+      "paired": false,
+      "symbol": "✗"
+    },
+    "pi": null,
+    "quote": "DDPG achieves the highest annual return (55.5\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "✗",
+    "rule": "§8.2",
+    "setup": "C",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-81",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 4.046313422011589,
+          "holds": false,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.2513026504456615,
+          "p_one_sided": 0.9899015923074141,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.020196815385171638,
+          "p_two_sided_holm": 0.08078726154068655,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.0040927170185601795,
+          "symbol": "✗",
+          "t": -3.7122395311454235
+        },
+        "ppo": {
+          "df": 4.3712637321561285,
+          "holds": false,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.23887705788024424,
+          "p_one_sided": 0.9844870830370247,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.031025833925950545,
+          "p_two_sided_holm": 0.09307750177785164,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.011600092565387169,
+          "symbol": "✗",
+          "t": -3.1343683912976985
+        },
+        "sac": {
+          "df": 7.196098209591684,
+          "holds": true,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.1508890622666436,
+          "p_one_sided": 0.40092960634751706,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.8018592126950341,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.07614687232230154,
+          "symbol": "◐",
+          "t": 0.2603871743436781
+        },
+        "td3": {
+          "df": 7.960133770383958,
+          "holds": true,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.1570007201749754,
+          "p_one_sided": 0.44819361512673866,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.8963872302534773,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.057740694078654266,
+          "symbol": "◐",
+          "t": 0.13444584928488476
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "DDPG attains the highest annual return (55.51\\%), cumulative return (142.26\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "C",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-81",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "sharpe",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 4.046366497653647,
+          "holds": false,
+          "mean_claimed": 0.7005473727186996,
+          "mean_other": 1.0256219492680754,
+          "p_one_sided": 0.993852661663183,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.012294676673634042,
+          "p_two_sided_holm": 0.04917870669453617,
+          "sd_claimed": 0.1684037522569527,
+          "sd_other": 0.012820832053593243,
+          "symbol": "✗",
+          "t": -4.303891260628574
+        },
+        "ppo": {
+          "df": 4.3563494478619225,
+          "holds": false,
+          "mean_claimed": 0.7005473727186996,
+          "mean_other": 0.9824817782886444,
+          "p_one_sided": 0.9907257771508725,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.018548445698255017,
+          "p_two_sided_holm": 0.055645337094765046,
+          "sd_claimed": 0.1684037522569527,
+          "sd_other": 0.035577625061399755,
+          "symbol": "✗",
+          "t": -3.6626849776432846
+        },
+        "sac": {
+          "df": 6.8036786302905625,
+          "holds": true,
+          "mean_claimed": 0.7005473727186996,
+          "mean_other": 0.6578788883352844,
+          "p_one_sided": 0.3846417878493937,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.7692835756987874,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.1684037522569527,
+          "sd_other": 0.26328539983036797,
+          "symbol": "◐",
+          "t": 0.3052752247511922
+        },
+        "td3": {
+          "df": 7.644166484193944,
+          "holds": true,
+          "mean_claimed": 0.7005473727186996,
+          "mean_other": 0.6984285201542351,
+          "p_one_sided": 0.4931975380071855,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.986395076014371,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.1684037522569527,
+          "sd_other": 0.20967581919795658,
+          "symbol": "◐",
+          "t": 0.01761753745724001
+        }
+      },
+      "paired": false,
+      "symbol": "✗"
+    },
+    "pi": null,
+    "quote": "DDPG attains the highest annual return (55.51\\%), cumulative return (142.26\\%), Sharpe ratio (1.38), and alpha (0.22)",
+    "rank": null,
+    "reading": "✗",
+    "rule": "§8.2",
+    "setup": "C",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-89",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "annual_return",
+    "ours": {
+      "comparisons": {
+        "a2c": {
+          "df": 4.046313422011589,
+          "holds": false,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.2513026504456615,
+          "p_one_sided": 0.9899015923074141,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.020196815385171638,
+          "p_two_sided_holm": 0.08078726154068655,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.0040927170185601795,
+          "symbol": "✗",
+          "t": -3.7122395311454235
+        },
+        "ppo": {
+          "df": 4.3712637321561285,
+          "holds": false,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.23887705788024424,
+          "p_one_sided": 0.9844870830370247,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.031025833925950545,
+          "p_two_sided_holm": 0.09307750177785164,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.011600092565387169,
+          "symbol": "✗",
+          "t": -3.1343683912976985
+        },
+        "sac": {
+          "df": 7.196098209591684,
+          "holds": true,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.1508890622666436,
+          "p_one_sided": 0.40092960634751706,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.8018592126950341,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.07614687232230154,
+          "symbol": "◐",
+          "t": 0.2603871743436781
+        },
+        "td3": {
+          "df": 7.960133770383958,
+          "holds": true,
+          "mean_claimed": 0.16174545037067642,
+          "mean_other": 0.1570007201749754,
+          "p_one_sided": 0.44819361512673866,
+          "p_one_sided_holm": 1.0,
+          "p_two_sided": 0.8963872302534773,
+          "p_two_sided_holm": 1.0,
+          "sd_claimed": 0.05378931296946298,
+          "sd_other": 0.057740694078654266,
+          "symbol": "◐",
+          "t": 0.13444584928488476
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "On the 2019--2020 test period, the DRL agents achieved the highest returns, led by DDPG with a 55.51\\% annual return",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "C",
+    "source": {
+      "line": 350,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-07",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": {
+      "comparisons": {
+        "sac": {
+          "df": 6.751789549359182,
+          "holds": false,
+          "mean_claimed": -0.30206013901042744,
+          "mean_other": -0.2925180952579084,
+          "p_one_sided": 0.7510719288710499,
+          "p_one_sided_holm": 0.9997280546282126,
+          "p_two_sided": 0.4978561422579002,
+          "p_two_sided_holm": 0.9957122845158004,
+          "sd_claimed": 0.0251890209753156,
+          "sd_other": 0.015903716704010466,
+          "symbol": "?",
+          "t": -0.7162473485922993
+        },
+        "td3": {
+          "df": 6.455796541515158,
+          "holds": true,
+          "mean_claimed": -0.2925131104878151,
+          "mean_other": -0.2925180952579084,
+          "p_one_sided": 0.4998640273141063,
+          "p_one_sided_holm": 0.9997280546282126,
+          "p_two_sided": 0.9997280546282126,
+          "p_two_sided_holm": 0.9997280546282126,
+          "sd_claimed": 0.027150607312125798,
+          "sd_other": 0.015903716704010466,
+          "symbol": "◐",
+          "t": 0.0003542372138091031
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "TD3 and SAC offer a better risk--return balance, with Sharpe ratios of 1.37 and 1.33 and maximum drawdowns of about 25\\%.",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "C",
+    "source": {
+      "line": 63,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "ordering",
+    "half_width": null,
+    "id": "C-83",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "max_drawdown",
+    "ours": {
+      "comparisons": {
+        "sac": {
+          "df": 6.751789549359182,
+          "holds": false,
+          "mean_claimed": -0.30206013901042744,
+          "mean_other": -0.2925180952579084,
+          "p_one_sided": 0.7510719288710499,
+          "p_one_sided_holm": 0.9997280546282126,
+          "p_two_sided": 0.4978561422579002,
+          "p_two_sided_holm": 0.9957122845158004,
+          "sd_claimed": 0.0251890209753156,
+          "sd_other": 0.015903716704010466,
+          "symbol": "?",
+          "t": -0.7162473485922993
+        },
+        "td3": {
+          "df": 6.455796541515158,
+          "holds": true,
+          "mean_claimed": -0.2925131104878151,
+          "mean_other": -0.2925180952579084,
+          "p_one_sided": 0.4998640273141063,
+          "p_one_sided_holm": 0.9997280546282126,
+          "p_two_sided": 0.9997280546282126,
+          "p_two_sided_holm": 0.9997280546282126,
+          "sd_claimed": 0.027150607312125798,
+          "sd_other": 0.015903716704010466,
+          "symbol": "◐",
+          "t": 0.0003542372138091031
+        }
+      },
+      "paired": false,
+      "symbol": "?"
+    },
+    "pi": null,
+    "quote": "TD3 and SAC offer a better balance between return and risk, with Sharpe ratios of 1.37 and 1.33 and maximum drawdowns of $-25.24\\%$ and $-24.19\\%$, respectively.",
+    "rank": null,
+    "reading": "?",
+    "rule": "§8.2",
+    "setup": "C",
+    "source": {
+      "line": 340,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": null,
+    "half_width": null,
+    "id": "C-51",
+    "lab_rule_symbol": null,
+    "level": "record",
+    "metric": "cap",
+    "ours": {
+      "amzn_share": 0.459,
+      "amzn_usd": 153913.0,
+      "basket_usd": 335358.52,
+      "note": "D11 publishes only these values; no other per-ticker value or price is written to any output, history.json included.",
+      "nvda_usd": 13541.98,
+      "shares_each": 100
+    },
+    "pi": null,
+    "quote": "where $k$ is the maximum number of shares per trade",
+    "rank": null,
+    "reading": "100 shares",
+    "rule": "§8.3",
+    "setup": null,
+    "source": {
+      "line": 267,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "S&P 500",
+    "half_width": null,
+    "id": "C-60",
+    "lab_rule_symbol": null,
+    "level": "record",
+    "metric": "benchmark",
+    "ours": {
+      "available_at": "references.spy and facts.C60",
+      "call_site": {
+        "blob": "4c6c974f39afec9f0bc87e99d4b265f41bd7a425",
+        "cell": 52,
+        "commit": "848a611",
+        "format": "text_stream",
+        "path": "rl_portfolio_trading.ipynb"
+      },
+      "claim": "v1 says the benchmark is the S&P 500; the code uses SPY",
+      "flag": "supported: cell 52 calls get_baseline(ticker=\"SPY\") twice and prints SPY's statistics",
+      "get_baseline_spy_calls": 2,
+      "spy_statistics": {
+        "annual_return": "0.244922",
+        "cumulative_return": "0.551180",
+        "max_drawdown": "-0.337173",
+        "sharpe": "0.997196"
+      }
+    },
+    "pi": null,
+    "quote": "with the S\\&P~500 index as the benchmark",
+    "rank": null,
+    "reading": "benchmark was SPY",
+    "rule": "§8.3",
+    "setup": null,
+    "source": {
+      "line": 304,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "intercept",
+    "half_width": null,
+    "id": "C-61",
+    "lab_rule_symbol": null,
+    "level": "record",
+    "metric": "alpha convention",
+    "ours": {
+      "benchmark_mean_intersection": {
+        "compounded": [
+          0.24797728859920784,
+          0.25242202755143645
+        ],
+        "linear": null
+      },
+      "benchmark_mean_spy": 0.2508336355675694,
+      "reading": "compounded, against SPY, rf 0"
+    },
+    "pi": null,
+    "quote": "alpha and beta are the intercept and slope of a regression of strategy returns on benchmark returns",
+    "rank": null,
+    "reading": "compounded, against SPY, rf 0",
+    "rule": "§8.3",
+    "setup": null,
+    "source": {
+      "line": 304,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": -0.3352,
+    "half_width": null,
+    "id": "C-70",
+    "lab_rule_symbol": null,
+    "level": "record",
+    "metric": "max_drawdown",
+    "ours": {
+      "available_at": "facts.C70, tables.table4, ddpg_retrained_scan",
+      "claim": "DDPG (retrained) max drawdown is -33.52%",
+      "classification": "factual erratum in v1: the seven stored blobs all hold -27.696%, not -33.52%",
+      "printed": "-33.52\\%",
+      "scan_blobs": [
+        "4ceee79d6ae46ac47a7effcd898f107ecc0091cc",
+        "6a9a0e122cbc436bdee380a663b5e90cfbb94429",
+        "9279041ff12b7177c7c640ae4d53d80df46196c8",
+        "9bec32e15e02bd5f927baaa6c60422e104fe078e",
+        "a6330db2dd4636d1af4010c3bc38639ee5fa211a",
+        "c67eb161ba23019b7dbd46f27d0e39f593f5a2cb",
+        "d2f4ed3ff05e5feeeb4531176f94c5c1ae8df6a1"
+      ],
+      "scan_count": 7,
+      "stored": "-27.696%",
+      "stored_percent": -27.696
+    },
+    "pi": null,
+    "quote": "DDPG (retrained) & 29.82\\% & 68.72\\% & 1.09 & $-33.52\\%$ & 0.04 & 1.02",
+    "rank": null,
+    "reading": "erratum confirmed",
+    "rule": "§8.3",
+    "setup": null,
+    "source": {
+      "line": 325,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": "window-specific tuning",
+    "half_width": null,
+    "id": "C-85",
+    "lab_rule_symbol": null,
+    "level": "record",
+    "metric": "configuration",
+    "ours": {
+      "available_at": "facts.C85 and history.sessions[*].ddpg_kwargs",
+      "claim": "DDPG is difficult to tune to a suitable configuration for every retraining window",
+      "classification": "supported: the printed once-trained DDPG kwargs differ only in buffer_size (100000 -> 10000), and the phase-2 source defines DDPG_PARAMS once and passes that same model_kwargs to both retraining slices; only initial_amount is updated between slices",
+      "common_values": {
+        "batch_size": 128,
+        "learning_rate": 0.0005
+      },
+      "ddpg_get_model_kwargs": {
+        "S1": {
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "learning_rate": 0.001
+        },
+        "S2": {
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "learning_rate": 0.001
+        },
+        "S3": null,
+        "S4": {
+          "batch_size": 128,
+          "buffer_size": 50000,
+          "learning_rate": 0.001
+        },
+        "S5": {
+          "batch_size": 128,
+          "buffer_size": 100000,
+          "learning_rate": 0.0005
+        },
+        "S6": {
+          "batch_size": 128,
+          "buffer_size": 10000,
+          "learning_rate": 0.0005
+        }
+      },
+      "ddpg_once_trained_sessions": [
+        {
+          "annual_return": "0.433536",
+          "cell": 62,
+          "session": "S1",
+          "sharpe": "1.380355",
+          "valid": true
+        },
+        {
+          "annual_return": "0.457158",
+          "cell": 57,
+          "session": "S2",
+          "sharpe": "1.487889",
+          "valid": true
+        },
+        {
+          "annual_return": "38.528%",
+          "cell": 61,
+          "session": "S4",
+          "sharpe": "1.27",
+          "valid": true
+        },
+        {
+          "annual_return": "31.534%",
+          "cell": 62,
+          "session": "S5",
+          "sharpe": "1.14",
+          "valid": false
+        },
+        {
+          "annual_return": "0.555118",
+          "cell": 51,
+          "session": "S6",
+          "sharpe": "1.384265",
+          "valid": true
+        }
+      ],
+      "ddpg_retrained_annual_return": "29.823%",
+      "ddpg_retrained_printed": "29.82\\%",
+      "different_keys": {
+        "buffer_size": {
+          "S5": 100000,
+          "S6": 10000
+        }
+      },
+      "only_buffer_size_differs": true,
+      "printed_kwargs": {
+        "S5": {
+          "batch_size": 128,
+          "buffer_size": 100000,
+          "learning_rate": 0.0005
+        },
+        "S6": {
+          "batch_size": 128,
+          "buffer_size": 10000,
+          "learning_rate": 0.0005
+        }
+      },
+      "printed_kwargs_note": "S4's printed DDPG kwargs are buffer 50000 and learning rate 0.001; section 5.5 records that the source says 100000 and 0.0005, and A0 reports the printed values.",
+      "retraining_ddpg_params": {
+        "batch_size": 128,
+        "buffer_size": 100000,
+        "learning_rate": 0.0005
+      },
+      "retraining_loop_reuses_model_kwargs": true,
+      "retraining_one_configuration": true,
+      "retraining_only_initial_amount_changes": true,
+      "retraining_slices": [
+        "2019-01-01",
+        "2020-01-01"
+      ],
+      "retraining_source_cells": {
+        "ddpg_call": 33,
+        "ddpg_params": 29,
+        "rolling_predict": 27,
+        "slices": 22,
+        "train_and_predict": 28
+      },
+      "source": {
+        "blob": "c67eb161ba23019b7dbd46f27d0e39f593f5a2cb",
+        "commit": "2c4428f",
+        "path": "rl_portfolio_trading_phase2.ipynb"
+      },
+      "supported": true
+    },
+    "pi": null,
+    "quote": "In our experience, DDPG is difficult to tune to a suitable configuration for every retraining window",
+    "rank": null,
+    "reading": "withdrawn as worded",
+    "rule": "§8.3",
+    "setup": null,
+    "source": {
+      "line": 342,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": null,
+    "half_width": null,
+    "id": "C-93",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "power",
+    "ours": {
+      "generalisation": "untested",
+      "reading": "supported"
+    },
+    "pi": null,
+    "quote": "The test period covers only two years (2019--2020), which include both a strong bull market and the COVID-19 crash of early 2020, so the results may not generalize to other market regimes.",
+    "rank": null,
+    "reading": "supported",
+    "rule": "§8.4",
+    "setup": null,
+    "source": {
+      "line": 352,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  },
+  {
+    "ci95": null,
+    "claimed": null,
+    "half_width": null,
+    "id": "C-94",
+    "lab_rule_symbol": null,
+    "level": "L2",
+    "metric": "seed dispersion",
+    "ours": {
+      "note": "R0 differs from v1; its seed noise is not a test of the retraining effect.",
+      "reading": "supported",
+      "setups": {
+        "A": {
+          "a2c": {
+            "delta": 0.0936,
+            "half_width": 0.19900384067914303,
+            "within_seed_noise": true
+          },
+          "ddpg": {
+            "delta": -0.2569,
+            "half_width": 0.2299859382954737,
+            "within_seed_noise": false
+          },
+          "ppo": {
+            "delta": 0.0427,
+            "half_width": 0.18319425798252023,
+            "within_seed_noise": true
+          },
+          "sac": {
+            "delta": 0.0149,
+            "half_width": 0.09699080908551982,
+            "within_seed_noise": true
+          },
+          "td3": {
+            "delta": -0.0011,
+            "half_width": 0.37039207524156115,
+            "within_seed_noise": true
+          }
+        },
+        "B": {
+          "a2c": {
+            "delta": 0.0936,
+            "half_width": 0.25395404407751543,
+            "within_seed_noise": true
+          },
+          "ddpg": {
+            "delta": -0.2569,
+            "half_width": 0.3273759156968743,
+            "within_seed_noise": true
+          },
+          "ppo": {
+            "delta": 0.0427,
+            "half_width": 0.3111394935285938,
+            "within_seed_noise": true
+          },
+          "sac": {
+            "delta": 0.0149,
+            "half_width": 0.27495787855622744,
+            "within_seed_noise": true
+          },
+          "td3": {
+            "delta": -0.0011,
+            "half_width": 0.4816631031091841,
+            "within_seed_noise": true
+          }
+        },
+        "C": {
+          "a2c": {
+            "delta": 0.0936,
+            "half_width": 0.016069997397102173,
+            "within_seed_noise": false
+          },
+          "ddpg": {
+            "delta": -0.2569,
+            "half_width": 0.21120300169574846,
+            "within_seed_noise": false
+          },
+          "ppo": {
+            "delta": 0.0427,
+            "half_width": 0.04554760480300601,
+            "within_seed_noise": true
+          },
+          "sac": {
+            "delta": 0.0149,
+            "half_width": 0.29898965270932626,
+            "within_seed_noise": true
+          },
+          "td3": {
+            "delta": -0.0011,
+            "half_width": 0.22671804557777125,
+            "within_seed_noise": true
+          }
+        }
+      }
+    },
+    "pi": null,
+    "quote": "Finally, DRL performance is known to be sensitive to random seeds and hyperparameters, and we do not report variability across runs.",
+    "rank": null,
+    "reading": "supported",
+    "rule": "§8.4",
+    "setup": null,
+    "source": {
+      "line": 352,
+      "url": "https://arxiv.org/src/2609.31870v1"
+    },
+    "status": "post hoc"
+  }
+]
