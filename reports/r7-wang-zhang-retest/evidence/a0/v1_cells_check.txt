@@ -1,0 +1,12 @@
+R7 A0 v1-cell transcription check
+arxiv 2609.31870v1
+
+eprint sha256 639f654537d0e16951229e6cbea55e6826e9e1866661015e85bf44b8f26ef5d2 OK (16409 bytes)
+main.tex sha256 30995e9c7d0c835037c335ba3558b82f505002da6d1b5e4e87373c19b5475bb3 OK (30535 bytes)
+table4 cells on their lines: 72/72
+table3 cells on their lines: 63/63
+text numbers on their lines: 15/15
+table4 cells transcribed: 72
+table3 cells transcribed: 63
+
+RESULT PASS

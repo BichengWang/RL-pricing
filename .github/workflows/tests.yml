@@ -86,4 +86,27 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install -e ".[test]"
       - name: Run tests
-        run: python -m pytest -q -n auto
+        run: python -m pytest -q -n auto --ignore=tests/test_a0_records.py --ignore=tests/test_a0_reproduce.py
+
+  a0:
+    runs-on: ubuntu-latest
+    env:
+      A0_FULL: "1"
+      CI: "true"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install the analysis lock
+        run: |
+          pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+      - name: Check registered analysis
+        run: python -m pytest -q tests/test_a0_stats.py tests/test_a0_market.py tests/test_a0_records.py tests/test_a0_reproduce.py
