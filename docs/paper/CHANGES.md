@@ -1,21 +1,14 @@
 # Changes from arXiv:2609.31870v1 to the draft of v2
 
-Draft of 2026-11-23, published in the repository on 2026-11-29, brought into
-line with the owner's decisions of 2026-11-29, and not yet posted to arXiv. It
-goes with `main.tex` (28 pages as built on 2026-11-29) and lists: the
-decisions the draft records and the choices it still assumes, the arXiv
-Comments line, every change from v1 by section and by claim, the placeholders
-and what fills each, and the text left to the authors. Section, table and
-figure numbers refer to the built draft. The report id is
-`r7-wang-zhang-retest` (R7). The five main changes are in the box "What this
-version changes" on page 1 of the draft.
+The manuscript corrects [arXiv:2609.31870v1](https://arxiv.org/abs/2609.31870v1).
+It traces the 2021 results, separates corrections from reanalysis, and lists
+the status of every v1 claim. The sole-author revision has not been posted to
+arXiv. The public evidence is R7 (`r7-wang-zhang-retest`).
 
 ## Decisions recorded and choices assumed
 
-Rows 13 to 16 are the owner's decisions of 2026-11-29. Rows 19 to 22 are moot
-under row 13. For the rows still open and for the drafting choices, the draft
-follows the recommended option; a different choice changes the parts named
-here.
+Rows 13–16 were decided on 2026-11-29; rows 19–22 are moot. Rows 17, 18 and
+24 were decided on 2026-12-01. Row 23 and the arXiv byline process remain open.
 
 | Decision | Status and the option the draft uses | Where it shows in the draft |
 | --- | --- | --- |
@@ -23,42 +16,38 @@ here.
 | Row 14, report id | decided 2026-11-29: `r7-wang-zhang-retest` (R7), which holds only A0: its registration, its code and its outputs. R0's verdicts, `preregistration.md` and `claims.json` untouched. P3.3's "Reports R6 and R7 from scored nominations" become R8 and R9 | Section 5 (A0's registration, `reports/r7-wang-zhang-retest/preregistration.md`); `reports/r7-wang-zhang-retest/...` paths in Appendices E and F |
 | Row 15, title | decided 2026-11-29: *Deep Reinforcement Learning for Equity Trading: Corrections and a Multi-Seed Re-Examination* | title, PDF metadata |
 | Row 16, notice | decided 2026-11-29: no further wait before the A0 registration merges under the report's id and v2 posts | the order of the steps left to the owner (`README.md`); no sentence of `main.tex` depends on it |
-| Row 17, still open | (b) what v2 and R7 cite is published, with its sources, in `reports/r7-wang-zhang-retest/evidence/` | Appendix E (level constants file); the search records behind "we found no ..." |
-| Row 18, still open on its remaining question | whether R7's analysis-only work in December, beside R1, is an exception to the one-report-a-month cap; recommended: an explicit exception. v2 posts only after A0 | every `[A0...]` placeholder; planning values marked in the abstract, Section 6.2 and Table 8 |
+| Row 17 | keep the private research notes private; cite independently checkable public evidence | manuscript and R7 |
+| Row 18 | R7 is a December exception to the monthly cap; no new fits or backtests | R7 |
 | Rows 19 to 22 | moot under row 13, which drops the runs they concern. What remains: the point-in-time universe stays open and is named as open (row 19); the forecast rule is not re-tested, its comparative claims and v1's second contribution are withdrawn, and its rows and Table 3 are kept as relabelled records (row 20); whiteboard row 8 stands as it was (row 22) | Section 9 and claim C-95 (universe); Section 8 and Tables 2 (trace) and 10 (Table 3 relabelled) (forecast rule) |
 | Row 23, still open | (b) keep cs.LG, add q-fin.TR, ask to drop cs.MA, CC BY 4.0 for v2 | metadata of the submission only (below) |
+| Row 24 | report only the registered AMZN, NVDA and basket-level cap examples; omit the other per-ticker ratios and values | Section 5 and Appendix E |
 | Row 6, still open | the seed-averaged series for tests against 1/N, the per-seed estimand as a column | Section 5; Table 15 |
 | Drafting choice | full disclosure of the 2021 run history, including the 2021 README line, without a condition | Section 2.1, Figure 1, Appendix B (Table 13) |
 | Drafting choice | v1's Table 1 replaced by a schema | Table 3 |
 | Drafting choice | R0 restated as post hoc distributions with both readings of 55.51%; C-05, C-69, C-81, C-89 "withdrawn", not "refuted" | Sections 2.1, 6; Appendix A |
 | Drafting choice | the 2021 notebooks cited by commit `2c4428f` (deleted from `main` in `0feaad7`) | Sections 3, Appendix F |
-| Drafting choice | the CS230 report cited, archived with its sha256, v1 called a heavy 2026 rewrite, corrections split by origin, three-date line | date line; Sections 1, 2.2, 3 |
+| Drafting choice | cite the public CS230 report linked from the 2021 README, verified against its recorded hash | Section 3 and bibliography |
 | Drafting choice | alpha in both conventions, labelled | Section 3 (metrics), Appendix C |
 | Drafting choice | one rulebook; for A0's readings, the prediction-interval rule at five seeds with the conjoint "above", the lab symbol beside | Section 5; Tables 6 and 7 |
-| Authorship and consent | no default: [to be completed by the authors] (below) | author note, competing interests, novelty sentence, Responsibility (Section 2.3), Author contributions, Acknowledgments, Comments line |
+| Authorship | credit both original authors; no institutional affiliation claimed for this revision and no unsupported allocation of the v1 rewrite | author note and contributions; arXiv submission needs written guidance |
 | A0 registration, §16: D3, D4, D6, D8, D11, D12 | B as headline setup; PI rule; studentised circular block bootstrap as primary; DSR with normal moments, V = max(V, 1/T), markers 4, 21, 46; AMZN, NVDA and basket totals only for the cap; the README line in Appendix B | Sections 5 and 6; Tables 5 (cap), 13, 14, 15 |
 
 Not relied on: the venue; no sentence of the draft depends on it.
 
 Choices made in drafting, not taken from a decision row:
 
-- Fawcett's (2026) claim labels could not be checked against its appendix, so
-  the draft defines its own three labels (superseded, kept, open) and cites
-  Fawcett only as the nearest audit (Section 11).
 - The deviation cases of Lakens (2024) are taken from its abstract; the case
   given to each deviation in Appendix D is the draft's own reading.
 - The cap's dollar value is a table (Table 5), not a figure.
-- v1 itself and the CS230 report have no entry in `references.bib`, so the
-  draft names them in the text (arXiv:2609.31870v1; the report's title, date
-  and sha256) and does not cite them by key.
+- The [original course report](https://drive.google.com/file/d/1-ogSAAA5L0sdy1iLt8HQKwV2kcN1UuCc/view)
+  is linked from the 2021 README at `2c4428f`. Its verified SHA-256 is
+  `1169ac41624b1e0cf35dbdf2302c5f8aea202cadc5a88b630667243e2786f18b`.
 - `\pdfoutput=1` is guarded so that the source builds with tectonic (XeTeX),
   as v1's source does not; pdfLaTeX on arXiv still sees it in line 1.
 
 ## arXiv Comments line
 
-Leads with the substantive content.
-
-> v2: a correction of v1 by Bicheng Wang; the original study is by Bicheng Wang and Xinyi Zhang. Every Table 3 and Table 4 cell is traced to the 2021 notebooks (commit 2c4428f); includes a post hoc multi-seed analysis. Withdraws the 55.5% annual return and the ranking it headed: a single unseeded run obtained after the replay buffer was changed; the earlier configurations had each been scored on the test window. Corrects one Table 4 drawdown (DDPG retrained: -27.70%, not -33.52%). The LSTM rows trade SPY without fees. Forward retraining is untested here. Claim table in Sec. 11. 28 pages. v1 (a 2021 course project, rewritten in 2026) remains available.
+> v2 withdraws the 55.51% annual return as an out-of-sample result and corrects retrained DDPG maximum drawdown from -33.52% to -27.70%. It traces the 2021 records and adds a post hoc multi-seed re-examination. Forward retraining is not re-tested. This revision is by Bicheng Wang; Bicheng Wang and Xinyi Zhang co-authored the original study.
 
 
 Metadata (row 23, still open; recommended option b, subject to arXiv's written
@@ -70,20 +59,21 @@ v2.
 | Part | v1 | This draft |
 | --- | --- | --- |
 | Title | "... Benchmarking Actor-Critic Methods with Forward Retraining" | "... Corrections and a Multi-Seed Re-Examination" |
-| Authors | Wang, Zhang (Stanford) | B. Wang as sole author, as `.plan/paper-v2.md` proposes; the author note and Author contributions credit both authors for the original study; "we" defined as B. Wang; arXiv support is to be asked in writing what confirmation the byline change needs |
-| Author contributions | 2021 split of the models | v1's sentence kept for the 2021 work; v1's 2026 text [to be completed by the authors]; this version added |
-| Date | "June 8, 2021" | "CS230 report 2021-06-04; arXiv v1 2026-09-25; this version [DATE-V2]" |
-| Abstract | DDPG headline, ranking, retraining effects, trade-off | a new abstract (1,390 characters), no "we" or "our" |
+| Authors | Wang, Zhang (Stanford) | proposed revision by B. Wang, with both original authors credited; replacement requires arXiv's written guidance |
+| Author contributions | 2021 split of the models | both original authors credited; responsibility for this revision stated separately |
+| Date | "June 8, 2021" | v1 posting date; original course report identified separately |
+| Abstract | DDPG headline, ranking, retraining effects, trade-off | withdrawal, drawdown erratum, instrument and costs, post hoc evidence and limits |
 | Front matter | none | "What this version changes" box; competing-interests statement naming the lab |
 | Sections | 1 Introduction, 2 Related Work, 3 Data, 4 Methods, 5 Results, 6 Conclusion | 1 Introduction, 2 Corrections, 3 Provenance, 4 Related work, 5 Design and statistics, 6 R0 post hoc, 7 Retraining (untested), 8 Forecast rule, 9 Universe, 10 Limitations, 11 Changes; Appendices A–F |
 | Table 1 | five raw Yahoo rows | schema (Table 3) |
 | Table 2 | processed-data sample | indicator list (Table 3) |
 | Table 3 | nine LSTM rows, bolded | relabelled record, ten rows (`lstm_8` added), no bolding (Table 10) |
-| Table 4 | twelve rows, bolded, "S&P 500" | kept as a record beside the stored values; one cell corrected; no bolding (Table 2) |
+| Table 4 | twelve rows, bolded, "S&P 500" | notebook trace, one corrected drawdown and one separate precision discrepancy (Table 2) |
+| 2021 reference portfolios | not reported | endpoint returns; no Sharpe or drawdown where daily values are unavailable |
 | Fig. 1 | overview | corrected (Figure 2) |
 | New tables | – | corrections (1), trace (2), schema (3), setups (4), cap (5), R0 annual return and Sharpe (6, 7), power (8), reference points (9), claim table (11), claim ledger (12, Appendix A), run history and trial ledger (13), DSR (14), tests against 1/N (15), registration status (16) |
 | New figures | – | 2021 sessions against R0 B (1), per-seed results (3), seed-averaged equity (4) |
-| References | 23 | 71, each checked against its primary record; of v1's 23: 9 kept, 8 replaced by corrected entries, 6 dropped (the Kaggle notebook becomes a footnote) |
+| References | 23 | corrected and expanded, including the public 2021 course report |
 
 
 ## Claim-by-claim change list
@@ -218,64 +208,23 @@ window; not reached under R0's settings)"; the drawdown erratum (C-70) reads
 "corrected"; every retraining claim reads "untested", except C-85, which is
 withdrawn.
 
-## Placeholders and what fills each
+## Evidence and reproduction
 
-Each appears in the draft in bold red brackets.
+[R7](../../reports/r7-wang-zhang-retest/report.md) records the analysis, the
+[frozen specification](../../reports/r7-wang-zhang-retest/preregistration.md),
+and its [pre-run clarifications](../../reports/r7-wang-zhang-retest/addendum-2026-12-01.md).
+The [manifest](../../reports/r7-wang-zhang-retest/evidence/a0/manifest.json)
+pins code and inputs; the [tables](../../reports/r7-wang-zhang-retest/evidence/a0/tables.md)
+point to the exact values in `summary.json`.
 
-| Placeholder | Where | Filled by |
-| --- | --- | --- |
-| `A0-REG`, `A0-REG-DATE` | Section 5, Appendix D | merge commit and date of A0's registration, `reports/r7-wang-zhang-retest/preregistration.md`, registered on 2026-11-29 in its own pull request, before A0's code |
-| `A0-CODE`, `A0-OUT` | Appendices E, F | main commit holding A0's code, and the commit of its outputs; both follow the registration |
-| `A0:T7-MDE`, `A0:T7` (planning-value marks) | abstract, Section 6.2, Table 8 | A0.5: the primary test's standard errors and MDEs, setup B; until then the planning values of the A0 registration's §9 stand, marked |
-| `A0:F1N-min-p`, `A0:F1N-holm-count` | Section 6.2 | A0.4: smallest primary p of family F-1N and the number of Holm rejections out of 15 |
-| `A0` cells of Table 15 | Appendix C | A0.4: primary p (generator seed 0), Holm-adjusted p, automatic block length, range of p over the block grid {1, 4, 8, 16, 32, 63}, per-seed Δ with its 95% interval |
-| `A0` cells of Table 14, `A0:T10` | Appendix B | A0.6: DSR at N = 4, 21, 46, break-even N, PSR against 1.1049, for A2C, PPO, TD3, SAC and DDPG's DSR cells |
-| `A0` cells of Table 9, `A0:T9` | Section 6.2 | A0.7: Sharpe and maximum drawdown of 1/N and of the 100-share basket at 2021 prices; cumulative return and drawdown of the one-pass DDPG (`history.json`) |
-| `DATE-V2` | date line, Section 11 | posting date of v2, once A0's outputs are in and arXiv has answered in writing |
-| `AFFILIATION-BW` | author block | B. Wang's affiliation for this version, as the owner records it |
-| `CS230-ARCHIVE` | Section 3 | where the authors' copy of the CS230 report is archived with its sha256 `1169ac41…f18b` |
-| `DECISION-D11` | Table 5 caption | the owner's ruling (WHITEBOARD row 24, open) whether per-ticker cap values may be printed under the rule on vendor prices; drop the mark if not |
+| Manuscript evidence | Source key |
+| --- | --- |
+| Notebook trace and TD3 rounding difference | `history.json` → `tables`, `facts.TD3_drawdown_precision` |
+| Ensemble test, stability and per-seed interval | `A0.4.primary`, `A0.4.secondary.seed_mean` |
+| Precision and minimum track record | `A0.5.power`, `A0.5.mintrl` |
+| Deflated Sharpe and variance sensitivity | `A0.6.agents` |
+| The 2021 reference portfolios and share limit | `A0.7` |
 
-A0's registration (its §18) uses the same names for `A0-REG`, `A0-CODE`,
-`A0-OUT` and the `A0:` values; it gives its own date, `A0-REG-DATE`, as
-2026-11-29.
-
-Before posting: set `\draftfalse`, remove every mark, and rebuild.
-
-## Text to be completed by the authors
-
-Each appears in the draft in blue brackets as "[to be completed by the
-authors]": the author note, the
-competing-interests statement, the contribution's novelty sentence (Section 1),
-Responsibility (Section 2.3), Author contributions, Acknowledgments, and the
-Comments line above. If the co-author points to an error, it is fixed and
-credited before posting (`.plan/lab-protocol.md`, Authors).
-
-## Sources
-
-Committed sources are cited in `main.tex` by path and commit. The prediction
-intervals, predictive p values and Holm adjustments of Tables 6 and 7, and the
-data of Figures 3 and 4, were recomputed for this draft from committed records
-(R0's `summary.json`, sha256 `f568238a…627a`, and
-`paper-2021-share-env-equity.json`, sha256 `8cead338…b4be`). They match the A0
-registration's known items K3, K19 and K20 where those give a value. Other
-sources are the private notes, which are not in the repository.
-
-## Open issues
-
-- v1 and the CS230 report need bibliography entries checked against their
-  records before they can be cited by key.
-- Grądzki (2026) was not read in full; Section 4 uses only its abstract.
-  Reading the full text before posting would allow a closer comparison with
-  its design.
-- The search scope of the novelty sentence rests on the searches of
-  2026-11-21 and 2026-11-22; a later search before posting would update it.
-- The CS230 report copy (sha256 `1169ac41…f18b`) is not yet archived;
-  Section 3 and `CS230-ARCHIVE` depend on it.
-- C-49's origin (2021: the "higher or equal" rule) is to be checked against
-  page 3 of the CS230 report.
-- The abstract's 1/N sentence rests on R0's own test (smallest p 0.133) until
-  A0 runs. If A0's primary test rejects any cell, the abstract and Section 6.2
-  change.
-- The `\pdfoutput` guard was tested with tectonic only; the source has not
-  been built with pdfLaTeX.
+The four unobserved 2021 basket path metrics are explicitly unavailable, not
+estimated from a substitute series. Both original authors are credited;
+written arXiv guidance on the proposed replacement byline is still required.
