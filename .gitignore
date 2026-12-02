@@ -5,6 +5,7 @@ datasets/
 tensorboard_log/
 *events.out.tfevents.*
 *.log
+!reports/r7-wang-zhang-retest/evidence/a0/run.log
 
 # Secrets
 .env
