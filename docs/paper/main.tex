@@ -2,15 +2,7 @@
 \documentclass[10pt]{article}
 
 % ---------------------------------------------------------------------------
-% Draft of arXiv:2609.31870v2. Same class and packages as v1, plus
-% longtable and pgfplots (both standard TeX Live).
-% Draft conventions (switch \draftfalse before posting):
-%   \ph{NAME}   a value that does not exist yet; CHANGES.md lists what fills it
-%   \plan{NAME} a planning value that the A0 run replaces
-%   \alt{...}   text to be completed by the authors
-%   \infer      a conclusion of this draft, not of a cited source
-% Where a table rests on committed records, a "% Source:" comment names them.
-% Comments can be stripped.
+% Revision of arXiv:2609.31870v1. Public evidence and hashes are in Appendix F.
 % ---------------------------------------------------------------------------
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -52,13 +44,6 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\ind}[1]{\texttt{\detokenize{#1}}}   % technical-indicator names
 
-% Draft markers
-\newif\ifdraft \drafttrue
-\newcommand{\ph}[1]{\ifdraft\textbf{\textcolor{red!70!black}{[#1]}}\else[#1]\fi}
-\newcommand{\plan}[1]{\ifdraft\textsuperscript{\textcolor{red!70!black}{[planning value; #1]}}\fi}
-\newcommand{\alt}[1]{\ifdraft\textcolor{blue!60!black}{[#1]}\else[#1]\fi}
-\newcommand{\infer}{\ifdraft\textsuperscript{\textcolor{gray}{[INFERENCE]}}\fi}
-
 % Verdict symbols of the lab protocol
 \newcommand{\vno}{$\times$}
 \newcommand{\vyes}{\checkmark}
@@ -72,37 +57,31 @@
 \title{\vspace{-0.6in}\textbf{Deep Reinforcement Learning for Equity Trading:\\
 Corrections and a Multi-Seed Re-Examination}}
 
-% Author block: the sole-author byline that .plan/paper-v2.md proposes for v2.
-% The author note and Author contributions credit both authors of v1 for the
-% original study. The affiliation for this version is still open.
+% Proposed sole-author byline. Submission depends on arXiv's written guidance.
 \author{
   \begin{tabular}{c}
-    \textbf{Bicheng Wang}\thanks{Author note. The original study, arXiv v1, is by Bicheng Wang and Xinyi Zhang; their contributions to it are described under Author contributions. \alt{to be completed by the authors} B.~Wang carried out the 2026 re-analysis in this version and takes sole responsibility for its corrections and conclusions. In this version, ``we'' refers to B.~Wang.} \\
-    \ph{AFFILIATION-BW} \\
+    \textbf{Bicheng Wang}\thanks{Bicheng Wang and Xinyi Zhang co-authored the original study. B.~Wang is responsible for this revision and its conclusions.} \\
     \texttt{bichengw@stanford.edu}
   \end{tabular}
 }
 
 % Source: CS230 compile date from the PDF Info dictionary of the report copy.
-\date{CS230 report 2021-06-04; arXiv v1 2026-09-25; this version \ph{DATE-V2}}
+\date{Revision of arXiv:2609.31870v1 (2026-09-25)}
 
 \begin{document}
 \maketitle
 
 % ---------------------------------------------------------------------------
-% Abstract (1,390 characters, 229 words, counted without footnote marks).
+% Abstract sources (registered A0 results are reported separately below).
 % Sources of each number:
-%  "71 of the 72 cells", "miscopied in 2021": stored notebook outputs at 2c4428f
-%     and the CS230 report of 2021-06-04 (Table 3 below).
+% The trace and drawdown correction use the 2021 notebooks and course report.
 %  55.51%: v1 main.tex:324; stored 0.555118 (848a611 cell 51).
 %  buffer change: git 3b608ce -> 848a611, buffer_size 100000 -> 10000.
 %  28.52% and 24.49%: 2c4428f:rl_portfolio_trading.ipynb cell 52, 252/505.
 %  16-31%: R0 summary.json per_setup DDPG means 24.58 / 30.62 / 16.17.
-%  p = 0.026: A0 registration K3, K19.
-%  0.36-0.47, 0.28: planning values for setup B (tab:power).
 % ---------------------------------------------------------------------------
 \begin{abstract}
-This version replaces v1, a 2026 rewrite of a 2021 course project, and withdraws its headline. v1 reported single unseeded backtests of five actor-critic agents and an LSTM forecast rule on 20 large U.S.\ stocks (training 2000--2018, test 2019--2020), each agent trained once and with forward retraining. The authors' 2021 notebooks match 71 of the 72 cells of v1's results table; one drawdown was miscopied in 2021. DDPG's 55.51\% annual return, the headline, was a single run obtained after the replay buffer was changed; each earlier configuration had been scored on the test window. The LSTM rows traded the SPY ETF alone, without fees. Equal-weight (1/N) and SPY buy-and-hold, which v1 did not report, returned 28.52\% and 24.49\% a year before costs. In post hoc re-runs with five seeds per agent in each of three setups that differ from v1's, two of which share their trained policies, DDPG's mean annual return was 16--31\%; 55.51\% lies above the 95\% single-run prediction interval in two setups and just inside it in the setup closest to v1's notebook (predictive $p = 0.026$). No agent's seed-averaged Sharpe ratio detectably exceeded that of 1/N; at 80\% power the test detects edges above about 0.36--0.47\plan{A0:T7-MDE}, larger than v1's implied edges of at most 0.28. Forward retraining, named in v1's title, is untested here: v1's comparisons rest on single runs that also differ in replay-buffer size.
+v1 reported single unseeded backtests of five actor-critic agents on 20 U.S.\ stocks, with and without yearly retraining, and an LSTM forecast rule on SPY. We trace both results tables to the 2021 records and correct retrained DDPG's maximum drawdown from $-33.52\%$ to $-27.70\%$. We withdraw DDPG's headline 55.51\% annual return as evidence of out-of-sample performance: it came from one run after a replay-buffer change, with earlier configurations already evaluated on the 2019--2020 test window. The SPY rule incurred no fees or financing costs. In the post hoc R0 re-examination, which changed the protocol, DDPG averaged 16--31\% a year across setups. The headline lies above the 95\% single-run prediction interval in two setups and just inside it in the setup closest to v1's notebook. Our re-analysis of the archived curves detected no ensemble Sharpe advantage over buy-and-hold of the same hindsight-selected stocks (0 of 15 Holm rejections). Small advantages remain unresolved: in the closest setup the detectable annualised Sharpe differences at 80\% power were 0.33--0.47 before multiplicity adjustment. The withdrawal rests on the 2021 run history, not the re-examination. This revision does not test forward retraining.
 \end{abstract}
 
 \noindent\textbf{Keywords:} deep reinforcement learning, algorithmic trading, correction, reproducibility, backtesting
@@ -116,34 +95,31 @@ This version replaces v1, a 2026 rewrite of a 2021 course project, and withdraws
 \begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
   \item \emph{Withdrawn:} DDPG's 55.51\% annual return and the ranking it headed. It was a single unseeded run obtained after the replay buffer was changed from 100000 to 10000; each earlier configuration had been scored on the test window (\cref{sec:headline}, \cref{app:history}).
   \item \emph{Corrected:} the maximum drawdown of DDPG (retrained) is $-27.70\%$, not $-33.52\%$. The error is already in the authors' 2021 course report (\cref{sec:corrections}).
-  \item \emph{Disclosed:} the LSTM rows traded the SPY ETF alone, at leverage 1 and 2, without fees. Their comparative claims are withdrawn (\cref{sec:lstm}).
+  \item \emph{Disclosed:} the LSTM rows traded the SPY ETF alone, at leverage 1 and 2, without fees or financing costs. Their comparative claims are withdrawn (\cref{sec:lstm}).
   \item \emph{Untested:} forward retraining, named in v1's title. This version does not test it (\cref{sec:retraining}).
   \item \emph{Every claim of v1} has its status in this version in \cref{sec:changes} and \cref{app:ledger}.
 \end{enumerate}
 \end{minipage}}
 \end{center}
 
-\noindent\textbf{Competing interests.} B.~Wang maintains RL-pricing, a public reproducibility lab\footnote{\url{https://github.com/BichengWang/RL-pricing}.} whose repository holds the code, records and reports this version cites. The lab publishes re-tests of published trading results, including R0, its re-test of v1. Its stated sources of income are consulting and reputation. The lab therefore has an interest in this self-correction, not only in v1's results. \alt{to be completed by the authors}
-% Source: .plan/decisions.md (2026-10-14 identity row: "R0 shows we publish
-% against ourselves"; 2026-10-12: "Money: consulting and reputation").
+\noindent\textbf{Competing interests.} B.~Wang co-authored v1 and maintains RL-pricing, the public repository that hosts R0 and the records used in this revision.\footnote{\url{https://github.com/BichengWang/RL-pricing}.}
 
 % ---------------------------------------------------------------------------
 \section{Introduction}
 \label{sec:intro}
 
-v1 asked whether deep reinforcement learning (DRL) agents that learn trading actions end to end earn more than a forecast-driven rule on large U.S.\ stocks, and whether retraining them before each test year helps. It reported one backtest per agent and setting on 20 stocks, trained on 2000--2018 and tested on 2019--2020: five actor-critic agents \citep{konda1999actor} (A2C, the synchronous variant of A3C \citep{mnih2016asynchronous}; PPO \citep{schulman2017proximal}, which simplifies TRPO \citep{schulman2015trust}; DDPG \citep{lillicrap2016continuous}; TD3 \citep{fujimoto2018addressing}; SAC \citep{haarnoja2018soft}), each trained once and under forward retraining, and an LSTM forecast rule with and without leverage. Each number in its results table comes from a single unseeded run. Its headline was DDPG's 55.51\% annual return.
+v1 compared five actor-critic agents \citep{konda1999actor} on 20 U.S.\ stocks and a forecast rule that traded SPY alone. The agents were A2C, the synchronous variant of A3C \citep{mnih2016asynchronous}; PPO \citep{schulman2017proximal,schulman2015trust}; DDPG \citep{lillicrap2016continuous}; TD3 \citep{fujimoto2018addressing}; and SAC \citep{haarnoja2018soft}. Each agent was fitted once and with yearly retraining. v1 reported one unseeded result per setting on the 2019--2020 window and led with DDPG's 55.51\% annual return.
 
-v1 ended with three remedies for its own limits: ``a point-in-time stock universe, longer walk-forward evaluation, and multiple random seeds''. That Limitations paragraph, like the abstract, the ranking of the agents and the trade-off between DRL and the forecast rule, was first written in 2026. The tables and most of the method date from the authors' 2021 Stanford CS230 course report, of which v1 is a heavy rewrite (\cref{sec:provenance}).
+v1 proposed ``a point-in-time stock universe, longer walk-forward evaluation, and multiple random seeds''. That paragraph, the abstract and the rankings appeared in 2026; the tables and most of the method come from the authors' 2021 Stanford CS230 course report (\cref{sec:provenance}).
 % Source: v1 main.tex:352 (quote).
 
 \paragraph{What this version does.} It corrects v1 from the authors' 2021 records and withdraws the headline on the 2021 run history: the git history shows that 55.51\% appeared only after the replay buffer was changed, and that each earlier configuration had been scored on the test window (\cref{sec:headline}). It traces every cell of v1's two results tables to the 2021 notebooks and report, discloses how each reported row arose, and dates each correction: present since 2021, first written in 2026, or origin not traced (\cref{sec:corrections,sec:provenance}). It restates R0, the lab's post hoc re-examination of v1 with five seeds per agent under a changed protocol, as seed distributions read by rules fixed before the analysis code ran (\cref{sec:design,sec:r0}). It gives v1's own reference points from the 2021 outputs, which v1 did not report: equal weighting (1/N) and SPY buy-and-hold. It marks every retraining claim untested and withdraws the LSTM's comparative claims (\cref{sec:retraining,sec:lstm}). Forward retraining, the method of v1's title, has not been tested at any level, and two of the remedies v1 proposed, a point-in-time universe and a longer walk-forward evaluation, remain open (\cref{sec:retraining,sec:universe}).
 
 \paragraph{Scope.} The 2019--2020 window has been examined many times: in 2021, when every configuration tried was scored on it, by R0, and in preparing this version. New runs on it can describe and replicate. They cannot test how the agents generalise. Only data from after the configuration was fixed, or a forward test, could bear on that, and this version has neither.
 
-\paragraph{The conflict.} One of v1's authors re-tests and corrects v1 here, in the lab he maintains. An author re-testing his own work may be lenient or, wanting to be seen as rigorous, severe. The lab also has an interest in the self-correction itself. The mitigations are that every number is traced to a committed record or a git object, that the analysis rules were fixed before the code that applies them, and that the commands are given (\cref{app:repro}). Independent replication is invited; the records needed for it are public.
+\paragraph{Independence.} One of v1's authors prepared this correction and maintains the lab that produced R0. Readers can check the table trace against the archived notebooks and course report and recompute the analysis from the committed R0 curves. They cannot reconstruct the R0 fits from this archive alone: the price input and some run provenance are missing (\cref{app:r0,app:repro}).
 
-\paragraph{Contribution.} One is claimed: \emph{a traced self-correction by one of the two authors.} Every cell of v1's Tables~3 and~4 is traced to the authors' 2021 notebooks at commit \texttt{2c4428f} and to their 2021 course report (71 of 72 and 63 of 63). The run history behind each reported row is disclosed, with one trial ledger (\cref{app:history}), and each correction is dated. Prior work limits the novelty. The form of a loss-of-confidence statement is set by \citet{rohrer2021putting}, and how often authors' own code regenerates their results has been measured \citep{perignon2024computational}. Third-party multi-run re-tests of FinRL-line papers exist \citep{jager2021evaluation,kong2023empirical,he2026sharpe}, and best-run inflation is well documented \citep{henderson2018deep,machado2018revisiting,buczynski2021review}. The nearest public audit we found is by an author of his own machine-learning equity pipeline, which is not reinforcement learning and not a published paper \citep{fawcett2026when}. Self-authorship is a property of this paper, not a scientific advance. We found no earlier case in which an author of a published DRL (or machine-learning) trading paper re-tested and replaced it; here one of the two authors did so \alt{to be completed by the authors}. The search covered arXiv, Crossref, OpenAlex and publisher records in November 2026, with the limits stated in \cref{sec:related}.
-Two further items are reported without a novelty claim: the post hoc multi-seed re-examination of v1's trained-once cells (\cref{sec:r0}), and two reproducibility hazards of FinRL-style share environments (\cref{sec:provenance,sec:discussion}): the DDPG/TD3 update schedule, which changed between Stable-Baselines3 0.11 and 2.9, and a 100-share cap that makes results depend on the price-adjustment basis of the download. No search for earlier statements of either hazard was made, so both are described here without a novelty claim.
+\paragraph{Contribution.} This correction links each published result to the saved output that bears on it, distinguishes transcription errors from claims the design cannot support, and records what remains open. The run history and trial ledger show where evaluation on the test window entered the published result (\cref{app:history}). The post hoc multi-seed analysis separately shows what can and cannot be inferred under the changed R0 protocol (\cref{sec:r0}). Two implementation details further limit comparisons between the 2021 notebooks and R0: the DDPG/TD3 update schedule and the dependence of a fixed share limit on the price-adjustment basis (\cref{sec:provenance,sec:discussion}).
 
 \paragraph{Outline.} \Cref{sec:corrections} lists the corrections. \Cref{sec:provenance} says how v1's numbers were produced. \Cref{sec:related} places this version in prior work. \Cref{sec:design} gives the rules of the post hoc analysis. \Cref{sec:r0} restates R0. \Cref{sec:retraining,sec:lstm,sec:universe} cover retraining, the forecast rule and the universe. \Cref{sec:discussion} states the limits, and \cref{sec:changes} the change list. Appendix~\ref{app:ledger} gives every claim of v1 with its status.
 
@@ -220,7 +196,7 @@ This section follows the order of a loss-of-confidence statement \citep{rohrer20
 \midrule
 \endhead
 \multicolumn{5}{@{}l}{\emph{Present since 2021}}\\
-1 & DDPG (retrained) maximum drawdown $-33.52\%$ (Table~4) & Corrected to $-27.70\%$ (stored $-27.696\%$, Calmar 1.08). $-33.518\%$ is A2C (retrained)'s stored drawdown, four lines above in the 2021 table. DDPG's drawdown therefore improves under retraining, by 5.82\pp; ``DDPG degrades'' can only be about return. v1's ``one of the deepest drawdowns ($-33.52\%$)'' refers to the trained-once DDPG and stays correct ($-33.516\%$) & copy error & 2021 \\
+1 & DDPG (retrained) maximum drawdown $-33.52\%$ (Table~4) & Corrected to $-27.70\%$ (stored $-27.696\%$, Calmar 1.08). $-33.518\%$ is A2C (retrained)'s stored drawdown, four lines above in the 2021 table. The reported retrained DDPG run's drawdown is 5.82\pp{} shallower than the reported trained-once run's, a descriptive comparison, not an effect of retraining. v1's $-33.52\%$ for DDPG trained once is unaffected (stored $-33.516\%$) & copy error & 2021 \\
 2 & ``simple single-stock trading strategy'' (Section~4) & Described: the rule trades the SPY ETF alone (\cref{sec:lstm}) & wording & 2021 \\
 3 & LSTM features ``trained on 2000--2018'' (Fig.~1) & Described: the min--max scaler (range 0.2--0.8) was fitted on 2000--2020, test years included & preprocessing over the whole span & 2021 \\
 4 & ``DDPG is difficult to tune \ldots{} the individually tuned, once-trained DDPG'' (Section~5.2) & Withdrawn. Both retraining slices used one DDPG configuration, so none was set per window. The once-trained DDPG differs from the retrained one in its buffer, which was changed after the earlier configurations had been scored on the test window (\cref{sec:headline}) & run history & 2021 (``tuned''); ``individually'' 2026 \\
@@ -231,7 +207,7 @@ This section follows the order of a loss-of-confidence statement \citep{rohrer20
 \multicolumn{5}{@{}l}{\emph{First written in 2026}}\\
 9 & The abstract's headline sentences (DDPG highest return, Sharpe and alpha; TD3 and SAC better balance; retraining effects; the forecast rule's risk) & Withdrawn or restated item by item (items 10--14; \cref{sec:headline,sec:r0,sec:retraining,sec:lstm}) & single runs; run history & 2026 \\
 10 & The ranking of the agents; TD3 and SAC ``better risk--return balance'' & No ranking. In v1's own table DDPG's Sharpe (1.38) is above TD3's (1.37) and SAC's (1.33). Under R0 the order is not determined by five seeds (\cref{sec:r0}) & single runs & 2026 \\
-11 & ``a trade-off between the higher returns of end-to-end DRL and the lower risk of forecast-driven strategies'' (abstract) & Withdrawn as confounded: SPY without fees against 20 stocks at 0.1\% a side & different instrument and costs & 2026 \\
+11 & ``a trade-off between the higher returns of end-to-end DRL and the lower risk of forecast-driven strategies'' (abstract) & Withdrawn: the SPY rule incurred no fees or financing costs; the DRL agents traded 20 stocks at 0.1\% a side & different instruments and costs & 2026 \\
 12 & The LSTM's ``smallest maximum drawdown'' and ``lowest beta''; ``leverage roughly doubles'' (abstract, Sections~5.2, 6) & Comparisons withdrawn (\cref{sec:lstm}). The doubling holds mechanically for daily $2\times$ leverage at a zero rate with no financing cost, which is now stated & different instrument and costs & 2026 \\
 13 & Forward retraining: ``the model never sees data from the slice it trades'' (Section~4.2.3) & Stands; the slice length (one year; two slices, 2019 and 2020) is stated & incomplete & 2026 (clause) \\
 14 & The Limitations paragraph, with its three remedies (Section~6) & Stands, with the survivorship bias understated: the list was fixed after the test window (\cref{sec:universe}). Seeds: R0, post hoc. Longer walk-forward: open. Point-in-time universe: open & -- & 2026 \\
@@ -246,27 +222,27 @@ This section follows the order of a loss-of-confidence statement \citep{rohrer20
 
 \subsection{Responsibility}
 
-B.~Wang takes responsibility for every correction in this version. Errors present since 2021 belong to the 2021 work. Wording first written in 2026 belongs to the author or authors of v1's 2026 text, \alt{to be completed by the authors}. The drawdown error was in the 2021 report and was not caught when v1 was written.
+B.~Wang takes responsibility for the corrections and interpretations in this revision. The original course report contains the uncorrected drawdown; this revision identifies the discrepancy without assigning it to an individual.
 
 \subsection{What is unaffected}
 
-The numbers are what the 2021 code printed. 71 of the 72 cells of v1's Table~4 and all 63 cells of its Table~3 equal the authors' stored notebook outputs. The description of the data (20 stocks, 2000--2020, Yahoo Finance, 105,680 rows, a chronological split at 2019-01-01, post-2000 listings excluded), of the action, reward and state of the share environment, and of the five algorithms stands, with the details of \cref{sec:provenance} added. The trained-once Sharpe ratios of all five agents are not withdrawn; R0 leaves them inconclusive (\cref{sec:r0}).
+The two tables preserve what was reported, with the notebook trace and its exceptions given in \cref{tab:trace,sec:lstm}. The dates, row count, chronological split and five algorithm identities stand; \cref{sec:provenance} clarifies the action, reward and state. The trained-once Sharpe ratios are historical single-run observations, not a ranking of the algorithms.
 
 % ---------------------------------------------------------------------------
 \section{What v1 reported and how the numbers were produced}
 \label{sec:provenance}
 
-\paragraph{The course report and the rewrite.} The authors' Stanford CS230 final report, ``Deep Learning Applying on Stock Trading'' (Spring 2021, six pages, compiled 2021-06-04), holds v1's Tables~3 and~4. It has no abstract and ranks no agents. A PDF in the repository, titled ``Applying Deep Learning to Stock Trading: LSTM Forecasting and Deep Reinforcement Learning'', was compiled on 2026-09-24 from the same lineage. v1 was posted on 2026-09-25. Its date line, ``June 8, 2021'', matched the 2021 README commit, not the report. The report copy used here was downloaded from the Drive link in the 2021 README (\texttt{git show 2c4428f:README.md}); its sha256 is \texttt{1169ac41\ldots f18b}, and it is to be archived at \ph{CS230-ARCHIVE}.
-% Source: the report copy's PDF CreationDate D:20210604064655Z; HTTP
-% last-modified 2021-06-04.
+\paragraph{The course report and the rewrite.} The authors' Stanford CS230 final report, \citet{wangzhang2021cs230}, contains the original Tables~3 and~4. It has no abstract and ranks no agents. The repository PDF compiled on 2026-09-24 and arXiv v1, posted on 2026-09-25, expand that report. v1's date line, ``June 8, 2021'', matches the final 2021 notebook commit, not the course report's compilation date. The copy linked from the 2021 README (\texttt{git show 2c4428f:README.md}) has SHA-256 \texttt{1169ac41\ldots f18b}; the full hash is in the accompanying change list.
 
 \paragraph{The notebooks.} The 2021 notebooks were deleted from \texttt{main} in commit \texttt{0feaad7} (2026-10-13) and remain in git history. They are cited here by commit: \texttt{2c4428f} (2021-06-08) for the final copies, \texttt{848a611} for the trained-once session, \texttt{2808b3b} and \texttt{dbc9354} for the retrained rows, and \texttt{e2c342b} for the LSTM. The notebooks were not run top to bottom: execution counts are out of order, and a global variable that no saved cell defines is used. Their outputs are evidence of what was printed, not a recipe.
 
 \Cref{tab:trace} sets v1's Table~4 against the stored outputs and the 2021 report.
 
+All 63 cells of v1's Table~3 match the stored metrics. In Table~4, 70 of 72 match the most precise stored copy at v1's printed precision. For the trained-once TD3 drawdown, the evaluation stream prints $-25.2347\%$ (rounds to $-25.23\%$), whereas its tear sheet prints $-25.235\%$ (rounds to v1's $-25.24\%$). Allowing either copy to match gives 71 of 72. The other discrepancy is the DDPG (retrained) erratum: all seven distinct stored copies report $-27.696\%$.
+
 {\small
 \begin{longtable}{@{}lrrrrrr@{}}
-\caption{v1's Table~4 as printed, and as stored in the 2021 notebooks (three decimals; the 2021 report prints the same values). Only one cell differs. Row labels follow this version (\cref{sec:lstm}).}\label{tab:trace}\\
+\caption{v1's Table~4 as printed, alongside the saved notebook results. The 2021 report carried the uncorrected DDPG (retrained) drawdown. Row labels distinguish the SPY rules from the five DRL agents (\cref{sec:lstm}).}\label{tab:trace}\\
 % Source: stored values in cells 55-59 and 40-44 at 2c4428f and LSTM cells
 % 69-70 at e2c342b. Alpha and beta are printed to two decimals in both.
 \toprule
@@ -296,7 +272,7 @@ DDPG (retrained) & 29.82\% & 68.72\% & 1.09 & $-33.52\%$ & 0.04 & 1.02 \\
 \quad 2021 report & 29.823\% & 68.715\% & 1.09 & $-33.518\%$ & 0.04 & 1.02 \\
 \quad this version & 29.82\% & 68.72\% & 1.09 & $\mathbf{-27.70\%}$ & 0.04 & 1.02 \\
 TD3 & 42.00\% & 101.93\% & 1.37 & $-25.24\%$ & 0.18 & 0.89 \\
-\quad stored & 42.003\% & 101.928\% & 1.37 & $-25.235\%$ & 0.18 & 0.89 \\
+\quad stored (evaluation stream) & 42.003\% & 101.928\% & 1.37 & $-25.2347\%$ & 0.18 & 0.89 \\
 TD3 (retrained) & 41.89\% & 101.61\% & 1.27 & $-28.68\%$ & 0.13 & 1.11 \\
 \quad stored & 41.889\% & 101.605\% & 1.27 & $-28.681\%$ & 0.13 & 1.11 \\
 SAC & 38.95\% & 93.32\% & 1.33 & $-24.19\%$ & 0.15 & 0.90 \\
@@ -311,7 +287,7 @@ SAC (retrained) & 40.44\% & 97.51\% & 1.28 & $-23.20\%$ & 0.19 & 0.83 \\
 \paragraph{The recovered setup.} The code base was a verbatim copy of FinRL~0.3.0 \citep{liu2020finrl,liu2021finrl}, which v1 did not cite; only its configuration file was edited. The notebooks ran on Windows under Anaconda, with Python~3.8.8 on CPU. The repository's requirements file of 2021 pins Stable-Baselines3~0.11.0a4 \citep{raffin2021stable}, torch~1.7.1, gym~0.18.0, pandas~1.1.5, empyrical~0.5.5, pyfolio at commit \texttt{4b901f6}, stockstats~0.3.2 and yfinance~0.1.55. Which versions were installed in 2021 is not recorded; the stored training logs match the pinned Stable-Baselines3's update schedule. The share environment, as coded:
 \begin{itemize}[leftmargin=1.5em]
   \item \emph{Fills and fees.} Orders filled at the decision day's close, at 0.1\% of the traded value on each side. Sells were processed first.
-  \item \emph{Action.} At most 100 shares per ticker per session ($\Delta\text{shares} = \lfloor 100a \rfloor$, $a \in [-1, 1]$). In dollars, the cap depends on the price level: on 2019-01-02, at the 2021 download's levels, it allowed \$153,913 of AMZN and \$13,541.98 of NVDA per session (\cref{sec:design}).
+  \item \emph{Action.} At most 100 shares per ticker per session: the environment multiplies $a \in [-1, 1]$ by 100 and truncates toward zero. The dollar cap depends on the price level (\cref{sec:design}).
   \item \emph{State and reward.} 321 raw numbers (cash, 20 closes, 20 holdings and 14 indicators per ticker), without scaling. The reward was the change in account value times $10^{-6}$. No turbulence rule was used.
   \item \emph{Agents} (session \texttt{848a611}). A2C: \texttt{n\_steps} 5, entropy coefficient 0.005, learning rate $10^{-4}$. PPO: \texttt{n\_steps} 2048, entropy 0.005, learning rate $10^{-4}$, batch 128. DDPG and TD3: batch 128, buffer 10000, learning rate $5\times10^{-4}$, no action noise. SAC: batch 128, buffer 10000, learning rate $10^{-4}$, \texttt{learning\_starts} 100, entropy coefficient \texttt{auto\_0.1}. 100,000 steps per fit. The retrained notebook used the same settings except a buffer of 100000.
   \item \emph{Update schedule.} Under the library's defaults, which no notebook overrides, DDPG and TD3 collected one whole episode on a frozen policy and then made as many gradient steps as the episode had: 4,779 after each 4,779-step pass over 2000--2018. SAC updated once per step after step 100. Stable-Baselines3~2.9, which the lab uses, updates DDPG and TD3 once per step. This is the first of the two hazards named in \cref{sec:intro}.
@@ -375,7 +351,7 @@ Scaling & none in the DRL state; the LSTM's inputs only: 12 price columns logged
   \draw[arr] (rule.east) -- ++(0.3,0) |- (bt.west);
   \draw[arr] (env.east)  -- ++(0.3,0) |- (bt.west);
 \end{tikzpicture}
-\caption{The two approaches as coded in 2021 (corrects v1's Fig.~1). The LSTM's scaler used the test years; the DRL agents did not see them. Both were trained on 2000--2018 and backtested on 2019--2020.}
+\caption{The two approaches as coded in 2021. The LSTM scaler was fitted through 2020. The trained-once DRL fits used 2000--2018, but their configurations were evaluated on the 2019--2020 window before v1 reported the last session.}
 \label{fig:overview}
 \end{figure}
 
@@ -391,19 +367,17 @@ Scaling & none in the DRL state; the LSTM's inputs only: 12 price columns logged
 
 \paragraph{Re-tests of DRL trading claims, and the 1/N bar.} The FinRL ensemble has been re-tested with 30 runs per configuration \citep{jager2021evaluation} and five runs per agent on three markets \citep{kong2023empirical}, and reconstructed with ten seeds, in which equal-weight buy-and-hold beats the ensemble's mean \citep{he2026sharpe}. A closely related multi-run, multiplicity-aware evaluation of financial DRL finds that Sharpe ratios vary across seeds, that outperformance often disappears, and that differences between algorithms frequently lose significance after family-wise correction \citep{gradzki2026unstable}. The gap between a best seed and the seed mean has been shown again for PPO \citep{goimba2026seed}. A SAC agent does not systematically beat 1/N on seven datasets, even without costs \citep{kruthof2025deep}; a walk-forward SAC study with point-in-time membership finds no significant mean-return gain over buy-and-hold \citep{kashif2026deep}; and a FinRL-derived PPO agent trails equal-weight buy-and-hold of its own stocks \citep{yerra2026semantic}; 1/N is hard to beat out of sample \citep{demiguel2009optimal}. This version's methods are those of this literature.
 
-\paragraph{Environment rules and execution.} FinRL's environments include a turbulence rule that halts or liquidates above a threshold \citep{liu2020finrl,liu2021finrl}, credited with surviving the March 2020 crash \citep{yang2020deep}; with/without comparisons exist for one agent \citep{sun2026optimizing}, for 30 rule-off runs \citep{jager2021evaluation} and, in prose, for thresholds \citep{kong2023empirical}. v1's notebooks used no such rule, so this version says no more about it. A clean reference for fill timing is a signal at the close and a fill at the next open; same-close fills inflate results only weakly \citep{zhang2026alpha}.
+\paragraph{Environment and execution.} FinRL environments can halt trading or liquidate positions above a turbulence threshold \citep{liu2020finrl,liu2021finrl}. Prior studies examine that rule \citep{yang2020deep,sun2026optimizing,jager2021evaluation,kong2023empirical}; v1's reported notebook did not use it. With a signal formed at the close, a next-open fill makes the timing assumption explicit. R0 changes same-close fills to next-open fills, among other protocol differences.
 
 \paragraph{Walk-forward and retraining.} Recursive out-of-sample tests use only information available at each forecast date \citep{welch2008comprehensive}; annual refits on an expanding window are standard in machine-learning asset pricing \citep{gu2020empirical}. Repeated choice of the window is itself a data-snooping risk \citep{rossi2012outofsample}. Multi-seed walk-forward DRL studies exist \citep{sood2023deep,kashif2026deep}, and warm-started networks generalise worse than fresh ones \citep{ash2020warm}, so the initialisation of a retrained agent must be stated. Backtest performance barely predicts performance after deployment \citep{wiecki2016all}. This version runs no retraining comparison (\cref{sec:retraining}).
 
-\paragraph{Self-correction.} In finance, original authors have re-tested their results on later data \citep{jegadeesh2001profitability,goyal2024comprehensive}. Whether a failed replication means anything depends on whether the original method was kept \citep{hou2020replicating,chen2022open}. Researchers' own code on common data regenerates the same results only about half the time \citep{perignon2024computational}, and machine-learning equity studies often ran several configurations and averaged them or presented the best \citep{buczynski2021review}. The nearest public audit we found is by an author of his own machine-learning equity pipeline, not of a published reinforcement-learning paper \citep{fawcett2026when}. Loss-of-confidence statements \citep{rohrer2021putting}, preregistration when the data already exist \citep{nosek2018preregistration} and the reporting of deviations \citep{lakens2024deviate} set the form used here. What this version adds is the application of these methods by one of v1's authors to v1's own claims, with every cell traced.
-
-\paragraph{Limits of the search.} The searches ran on 2026-11-21 and 2026-11-22. One closely related paper \citep{gradzki2026unstable} was not read in full; this version uses only its abstract. No count of practice in DRL trading exists, so every ``we found no \ldots'' is bounded by these searches.
+\paragraph{Self-correction.} Finance researchers have revisited their own results on later data \citep{jegadeesh2001profitability,goyal2024comprehensive}; exact regeneration from published artifacts is a separate question \citep{perignon2024computational}. A revision can withdraw a claim without claiming that a changed protocol disproves it \citep{rohrer2021putting}. Registering an analysis after seeing data preserves a record of later choices, not an independent test \citep{nosek2018preregistration}. The 2021 table trace and the R0 re-examination serve these distinct purposes.
 
 % ---------------------------------------------------------------------------
 \section{Re-examination design and statistics}
 \label{sec:design}
 
-\paragraph{Instrument and setups.} The lab's share environment is the 2021 environment as changed in October 2026: fees included in the cost of a buy, a clean reset, next-open fills (\cref{tab:setups}). R0 ran three setups with seeds 0--4. Setup A is the share environment with a turbulence rule; it follows the 2021 \emph{training script} in having a turbulence rule, 80,000 steps, a reward scale of $10^{-4}$ and the configuration file's hyperparameters, not the notebook behind v1's Table~4, which used no rule. Setup B is the same without the rule and is the closer copy of the notebook. A and B are the same 25 trained policies, trained twice deterministically, so R0's 75 runs are 50 trained policies. Setup C is the lab's \texttt{paper-2021} benchmark task, a weights environment with its own features and checkpoints. R0 is a re-examination under a changed protocol (the lab's level L2), not a reproduction under v1's own (L1). R0 said no L1 was possible because v1's PDF gives no fill timing or fees; the notebooks fix both, so an L1 was possible and was not run.
+\paragraph{Instrument and setups.} R0 changed the 2021 share environment to include fees in the buy cost, reset its state and fill at the next open (\cref{tab:setups}). R0 used seeds 0--4. Its setup A has a turbulence rule; B removes that rule and is closer to the Table~4 notebook in that one respect. Both differ from the notebook in budget, scaling, execution and hyperparameters, and they evaluate the same set of 25 trained policies. Setup C uses the lab's weights environment, with different features and checkpoint selection. None is an exact reproduction. The notebooks specify fees and fills, but a rerun under the original protocol was not performed.
 % Source: .plan/lab-protocol.md levels L1-L3.
 
 {\small
@@ -432,15 +406,14 @@ Evaluation & sampled (A2C, PPO, SAC), deterministic actor (DDPG, TD3); unseeded 
 Seeds & none & none & 0--4 & 0--4 \\
 Benchmark & SPY & -- & 1/N & 1/N \\
 Retraining & two yearly slices & none & none & none \\
-Price level (2021 close / basis close) & 1 & -- & AMZN 20.0000, NVDA 40.1925; dividend payers 1.027--1.41 & not level-sensitive\infer \\
+Price level (2021 close / basis close) & 1 & -- & AMZN 20.0000, NVDA 40.1925 (reconstructed) & no share cap \\
 100-share cap on 2019-01-02, AMZN / NVDA & \$153,913 / \$13,541.98 & -- & \$7,695.65 / \$336.93 & no share cap \\
 \bottomrule
 \end{longtable}
 }
 
-\paragraph{Registration status.} Every reading of R0 in this version is post hoc. R0's registration file is labelled post hoc: it was written with R0's results in view, and so were many of the statistics below. The rules that read R0 here were specified in an analysis-only registration (A0), \texttt{reports/\allowbreak r7-wang-zhang-retest/\allowbreak preregistration.md}, at \ph{A0-REG} on \ph{A0-REG-DATE}, after R0's results and the values listed in its Section~3.1 were known; its code was committed afterwards. A0 makes no runs. \Cref{app:registration} marks every result.
-% Source: A0 registration 14 rule 2 (wording; its known values are its 3.1);
-% R0 preregistration.md:1-13.
+\paragraph{Registration status.} Every reading of R0 in this version is post hoc. R0's registration was written with its results in view. A0's analysis specification was merged on 2026-11-29 in commit \texttt{b243018}, after R0's results and the observations in its Section~3.1 were known. A0 only re-reads the records; it trains and backtests nothing. \Cref{app:registration} separates the historical trace, R0, and A0.
+% Source: R7 registration, https://github.com/BichengWang/RL-pricing/pull/161.
 
 \paragraph{Level cells: the prediction-interval rule.} v1's values are single runs. Each is read against R0's five seeds in one setup by the 95\% single-run prediction interval
 \[
@@ -452,12 +425,12 @@ whose half-width is 3.0414 seed standard deviations. v1's printed value is ``abo
 
 \paragraph{Power and trial counts.} The paired standard error of the Sharpe difference sets the edge the window can detect (\cref{tab:power}). The minimum track record is computed against the benchmark's Sharpe ratio \citep{bailey2012sharpe}. A deflated Sharpe ratio is computed ``against zero'' on a grid of trial counts marked at the ledger's counts \citep{bailey2014deflated}, with the probabilistic Sharpe ratio and the minimum track record against 1/N's Sharpe beside it (\cref{app:history}).
 
-\paragraph{Data, price levels and the cap.} The 100-share cap makes results depend on the price level of the download, and so on its adjustment basis. The 2021 closes equal the closes of a 2026-11-22 Yahoo download times one constant per ticker for 19 of the 20 tickers; against R0's basis the constants are 20.0000 for AMZN and 40.1925 for NVDA, and against the toolkit's own download 20.0 and 39.9862 (\cref{app:settings} lists the latter set). This is the second hazard named in \cref{sec:intro}. \Cref{tab:cap} gives the cap in dollars.
+\paragraph{Data, price levels and the cap.} Multiplying a ticker's prices by a constant leaves its percentage returns unchanged but changes the traded notional under a fixed share limit. AMZN and NVDA illustrate the difference between the 2021 and R0 price bases (\cref{tab:cap}); the records do not isolate the effect of that difference on learned policies.
 
 \begin{table}[t]
 \centering
 \small
-\caption{The 100-share cap in dollars on 2019-01-02, and buying 100 shares of each stock (no costs), at the 2021 download's levels and at R0's reconstructed levels. Per-ticker values for other stocks are not printed \ph{DECISION-D11}.}
+\caption{Dollar value of the 100-share cap on 2019-01-02. Only AMZN, NVDA and the 2021 basket aggregate are reported. The R0 values are reconstructed, not a recovered price file.}
 \label{tab:cap}
 \begin{tabular}{@{}lrr@{}}
 \toprule
@@ -465,9 +438,7 @@ whose half-width is 3.0414 seed standard deviations. v1's printed value is ``abo
 \midrule
 Cap, AMZN, per session & \$153,913 & \$7,695.65 \\
 Cap, NVDA, per session & \$13,541.98 & \$336.93 \\
-Cost of 100 shares of each stock & \$335,358.52 (AMZN 45.9\%) & \$160,405.96--160,555.77 \\
-Return of that basket, 2019--2020 & 91.26\% & 62.15--62.18\% \\
-1/N buy-and-hold, same basis & 65.33\% & 65.56\% (Yahoo history of 2026-11-22) \\
+Cost of 100 shares of each stock & \$335,358.52 (AMZN 45.9\%) & -- \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -557,7 +528,7 @@ C & A2C  & 1.026 $\pm$ 0.013 & [1.012, 1.045] & [0.987, 1.065] & 0.82 & 0.9999 (
 \paragraph{How fragile the readings are.} Leaving one seed out (four seeds) turns DDPG's annual return in B ``above'' without seed~3 or seed~4. Under R0's own rule, leaving out seed~0 turns DDPG, TD3 and SAC (A) to \vno; in B, leaving out seed~0 turns TD3 to \vno{} and leaving out seed~4 turns PPO to \vno. Seed~0 was the best seed of every agent in A (Friedman test on per-seed Sharpe ranks, $p = 0.019896$; B 0.062107; C 0.259755), and no mechanism is known. A and B are one set of policies, so their two tests are not two pieces of evidence.
 % Source: A0 registration K4, K6, K10.
 
-\paragraph{Comparisons between agents.} With Welch tests and Holm within each claim, metric and setup, ``DDPG has the highest annual return'' is not determined by five seeds in any setup (in C, A2C and PPO exceed DDPG, Holm-adjusted two-sided $p$ 0.0808 and 0.0931). ``DDPG has the highest Sharpe ratio'' is not determined in A and B and does not hold in C (A2C against DDPG, Holm-adjusted $p$ 0.0492). ``TD3 and SAC offer a better balance'', read as a shallower drawdown than DDPG's, is not determined in any setup. These comparisons are exploratory and unpaired, because A2C is a special case of PPO and DDPG of TD3 in the library.
+\paragraph{Comparisons between agents.} The unpaired Welch comparisons use Holm within each claim, metric and setup. Five seeds do not establish that DDPG leads on annual return in any setup or on Sharpe in A or B. In C, A2C's higher Sharpe narrowly clears the within-family threshold (adjusted two-sided $p=0.0492$). There is no clear result for the claim that both TD3 and SAC have shallower drawdowns than DDPG. These rankings are exploratory: paired-by-seed comparisons are a sensitivity analysis, not a second source of evidence.
 % Source: A0 registration K21.
 
 \begin{figure}[t]
@@ -591,26 +562,27 @@ C & A2C  & 1.026 $\pm$ 0.013 & [1.012, 1.045] & [0.987, 1.065] & 0.82 & 0.9999 (
 
 \subsection{Against 1/N, and what the window can detect}
 
-No agent's seed-averaged Sharpe ratio detectably exceeded that of 1/N. In R0's own test the smallest $p$ was 0.133 (SAC, B); under the primary test of \cref{sec:design}, the smallest $p$ is \ph{A0:F1N-min-p} and Holm rejects \ph{A0:F1N-holm-count} of 15 (\cref{tab:boot}). The window has little power. In B the paired standard error of the difference is 0.145--0.189, so at 80\% power a one-sided 5\% test detects edges above 0.360--0.469\plan{A0:T7}, and 0.515--0.672 at Holm's first bar over 15. v1's own Sharpe values imply edges over B's 1/N of at most $+0.275$ (DDPG); if they were true, the registered Holm decision would detect them with probability 0.06--0.18 (\cref{tab:power}). A non-rejection therefore reads ``no evidence of an edge; edges above about 0.36--0.47 are excluded at 80\% power'', not ``no skill'' \citep{colas2019hitchhikers,lopezdeprado2026sharpe}.
-% Source: summary.json per_setup.share-no-rule.sac.p_value 0.133.
+In A0's primary test the smallest unadjusted $p$ was 0.1182 (SAC in B, $\Delta$Sharpe $+0.220$); the stability run gave 0.1190. No cell crossed 0.05 between generator seeds, and Holm rejected 0 of 15. StepM and SPA were not triggered because no unadjusted primary $p$ was below 0.05. R0's own smallest $p$ was 0.133, also SAC in B. The per-seed estimand for SAC in B was $+0.125$ (95\% interval $[-0.342, 0.453]$), distinct from the ensemble estimate (\cref{tab:boot}).
+
+Setup B's paired standard errors were 0.132--0.189. At 80\% power the corresponding detectable Sharpe differences were 0.329--0.471 at one-sided 5\%, or 0.470--0.673 at Holm's first threshold. v1's largest implied edge over B's 1/N was $+0.275$ (DDPG); power for the positive implied edges was 0.07--0.24 at that first threshold (\cref{tab:power}). These are sensitivity calculations, not confidence bounds. Non-rejection neither excludes these effects nor establishes an absence of skill.
+% Source: R7 summary.json A0.4.primary, A0.4.secondary.seed_mean, A0.5.power.
 
 \begin{table}[t]
 \centering
 \small
-\caption{What the window can detect: Sharpe difference against 1/N, setup B, seed-averaged series. Planning values from R0's committed curves (2,000 resamples, block 8); the A0 run replaces them with the primary test's standard errors \ph{A0:T7}.}
+\caption{Sharpe-difference precision and 80\% minimum detectable effects for the ensemble estimand, setup B. Power columns evaluate the positive edges implied by v1's Sharpe ratios. Holm denotes its first threshold, $0.05/15$.}
 \label{tab:power}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
 Agent & Corr.\ with 1/N & SE of $\Delta$ & MDE$_{80}$, 5\% & MDE$_{80}$, Holm (15) & v1's implied edge & Power & Power, Holm \\
 \midrule
-A2C  & 0.976 & 0.145 & 0.360 & 0.515 & $-0.285$ & -- & -- \\
-PPO  & 0.969 & 0.189 & 0.469 & 0.672 & $-0.015$ & -- & -- \\
-DDPG & 0.962 & 0.173 & 0.431 & 0.615 & $+0.275$ & 0.48 & 0.13 \\
-TD3  & 0.968 & 0.147 & 0.365 & 0.523 & $+0.265$ & 0.56 & 0.18 \\
-SAC  & 0.955 & 0.189 & 0.469 & 0.672 & $+0.225$ & 0.33 & 0.06 \\
+A2C  & 0.976 & 0.154 & 0.382 & 0.546 & $-0.285$ & -- & -- \\
+PPO  & 0.969 & 0.174 & 0.433 & 0.619 & $-0.015$ & -- & -- \\
+DDPG & 0.962 & 0.189 & 0.471 & 0.673 & $+0.275$ & 0.42 & 0.10 \\
+TD3  & 0.968 & 0.132 & 0.329 & 0.470 & $+0.265$ & 0.64 & 0.24 \\
+SAC  & 0.955 & 0.186 & 0.463 & 0.662 & $+0.225$ & 0.33 & 0.07 \\
 \midrule
-\multicolumn{8}{@{}l}{Setup A: SE 0.345--0.524 (MDE$_{80}$ 0.86--1.30). Setup C: SE 0.095--0.168 (MDE$_{80}$ 0.24--0.42).}\\
-\multicolumn{8}{@{}l}{A single annualised Sharpe on 505 sessions: SE 0.69 (bootstrap), 0.71 (Lo); a one-sided 5\% test needs about 1.13.}\\
+\multicolumn{8}{@{}l}{Setup A: SE 0.208--0.454 (MDE$_{80}$ 0.52--1.13). Setup C: SE 0.088--0.156 (MDE$_{80}$ 0.22--0.39).}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -619,13 +591,13 @@ SAC  & 0.955 & 0.189 & 0.469 & 0.672 & $+0.225$ & 0.33 & 0.06 \\
 
 \paragraph{Level cells.} The prediction-interval rule detects an excess of 4.120 seed standard deviations with 80\% power at five seeds. For DDPG's annual return that is 24.1\pp{} (A), 34.4\pp{} (B) and 22.2\pp{} (C) above the seed mean, against half-widths of 17.8, 25.4 and 16.4\pp. A reading ``inside'' with five seeds says little.
 
-\paragraph{Reference points that v1 did not report.} On the 2021 prices, before costs, 1/N buy-and-hold of the 20 stocks returned 28.52\% a year and SPY 24.49\% (\cref{tab:refs}). Buying 100 shares of each stock, the portfolio the cap tilts toward, returned 38.21\% a year. A DDPG that made one pass over each training slice and about 5,000 gradient steps on it, against about 100,000 in the reported run, earned 38.394\% under the yearly retraining scheme, more than the reported retrained DDPG (29.82\%).
+\paragraph{Reference points that v1 did not report.} On the 2021 prices, before costs, 1/N buy-and-hold of the 20 stocks returned 28.52\% a year, SPY 24.49\%, and a static 100-shares-each basket 38.21\% (\cref{tab:refs}). One archived yearly-retraining DDPG session, attributed to one pass per training slice by notebook execution order, returned 38.394\% a year. Both DDPG rows are single unseeded observations, not an estimate of the effect of changing the training budget.
 % Source: 2c4428f:rl_portfolio_trading.ipynb cell 52 (SPY); 0384ee7 cells 33-34.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Reference points on v1's window (2019-01-02 to 2020-12-31), from the 2021 outputs. Cells marked \ph{A0} are filled by the A0 extraction \ph{A0:T9}.}
+\caption{Reference points on v1's window (2019-01-02 to 2020-12-31) from the 2021 outputs. The two stock baskets lack a saved daily path, so their Sharpe ratios and drawdowns are unavailable.}
 \label{tab:refs}
 % Source: A0 registration K17; 2c4428f cell 52 (SPY: annual 0.244922,
 % cumulative 0.551180, Sharpe 0.997196, MDD -0.337173). Annualisation 252/505
@@ -636,9 +608,9 @@ Reference & Annual & Cumulative & Sharpe & Max drawdown & Costs \\
 \midrule
 Cash & 0.00\% & 0.00\% & -- & 0.00\% & none \\
 SPY buy-and-hold & 24.49\% & 55.12\% & 0.997 & $-33.72\%$ & none \\
-1/N buy-and-hold, 20 stocks & 28.52\% & 65.33\% & \ph{A0} & \ph{A0} & none \\
-100 shares of each stock & 38.21\% & 91.26\% & \ph{A0} & \ph{A0} & none \\
-One-pass DDPG, yearly retraining & 38.394\% & \ph{A0} & 1.36 & \ph{A0} & 0.1\% a side \\
+1/N buy-and-hold, 20 stocks & 28.52\% & 65.33\% & -- & -- & none \\
+100 shares of each stock & 38.21\% & 91.26\% & -- & -- & none \\
+One-pass DDPG, yearly retraining & 38.394\% & 91.775\% & 1.36 & $-23.943\%$ & 0.1\% a side \\
 v1's DDPG (trained once) & 55.51\% & 142.26\% & 1.38 & $-33.52\%$ & 0.1\% a side \\
 \bottomrule
 \end{tabular}
@@ -736,22 +708,22 @@ Id & Configuration (v1 label) & Loss & MAE & MAPE & MSE & MAE$_{\text{val}}$ & M
 The 20 stocks were fixed on 2021-05-16 (commit \texttt{ceb0f21}), after the test window. Seven companies listed after 2000 were swapped out: FB, GOOGL, GOOG, TSLA, V, MA and PYPL. The 2021 report states ``20 stocks with top market capitalization''; a course milestone says ``top performance''. The rule actually applied is not recorded. The 20 are AAPL, ADBE, AMZN, BAC, BRK-B, CMCSA, CSCO, DIS, HD, INTC, JNJ, JPM, MSFT, NVDA, PFE, PG, T, UNH, VZ and XOM.
 % Source: ticker list: R0 report.md "Reproduce".
 
-A list chosen at the end of a period biases any portfolio of it upward \citep{daniel2009look}, and 1/N of the same list shares that bias. The 1/N and SPY figures of \cref{tab:refs} are therefore reference points, not a benchmark free of hindsight. v1's survivorship-bias limitation stands but understates the problem: the list was fixed after the test window. A point-in-time universe, the third remedy v1 proposed, needs historical index membership and market capitalisation, which no source in the repository or its data plan supplies; the share environment also needs a rectangular price panel, which delisted names break. It is open.
+Because the list was fixed after the test period, the stock-based 1/N comparison shares its selection bias \citep{daniel2009look}. SPY is a separate, fee-free market reference, not the same opportunity set as the 20 stocks. Neither figure validates a strategy on a point-in-time universe. Reconstructing such a universe would require historical index membership and market capitalisation, neither of which is available in this archive.
 % Source: .plan/paper-v2.md "What exists today" (Data).
 
 % ---------------------------------------------------------------------------
 \section{Discussion and limitations}
 \label{sec:discussion}
 
-\paragraph{What this version can and cannot say.} It can say what v1's numbers are, where they came from and how they were chosen. It can say that R0's seeds, under setups that differ from v1's, do not reach the headline and leave the Sharpe claims inconclusive, and that the window cannot resolve edges of the size v1 implies. It cannot say how the 2021 code would behave if re-run, because no reproduction under v1's own protocol exists, and it cannot say anything about retraining.
+\paragraph{What this version can and cannot say.} The 2021 run history establishes how the headline was selected. The R0 results describe different protocols: none of their seeds reached the 55.51\% return, and the post hoc tests do not support an ensemble Sharpe advantage on this window. Their low power leaves the implied effect sizes unresolved. Neither the historical trace nor R0 identifies the effect of retraining or reproduces v1 under its original protocol.
 
-\paragraph{One universe, one cap.} Every result concerns one concentrated list of 20 stocks. The 100-share cap tilts the reachable portfolio toward high-priced names, and how much depends on the price levels of the download (\cref{tab:cap}). DDPG's 142.26\% cumulative return exceeds even the 91.26\% of the price-weighted basket, so the tilt can be at most part of the gap between v1 and R0\infer.
+\paragraph{One universe, one cap.} The DRL results concern a fixed list of 20 stocks. The cap changes how much notional a policy can trade at a given price level (\cref{tab:cap}). The return of the static 100-share basket does not bound the effect on a dynamic policy, and the records do not identify how much of the v1--R0 gap the cap explains.
 
-\paragraph{Seed noise against market noise.} Seed intervals describe training noise on one market path; bootstrap intervals over dates describe market noise. More seeds narrow the first, not the second.
+\paragraph{Seed noise and market noise.} Seed intervals describe training variation conditional on one price path. Their predictive interpretation assumes exchangeable seeds and a normal model; with five seeds these assumptions are hard to assess, and the reported v1 run was selected after test-window evaluations. A date bootstrap instead describes uncertainty under resampling assumptions for this path. It does not supply a second market regime. More seeds improve the first measurement without adding a market path.
 
-\paragraph{Budget.} Every statement is scoped to v1's 100,000 steps per fit.
+\paragraph{Budget.} The v1 notebook fits used 100,000 steps; R0's A and B used 80,000. Setup C used 100,000 off-policy and 200,000 on-policy (\cref{tab:setups}).
 
-\paragraph{The lab's benchmark task.} On the lab's \texttt{paper-2021} task (a weights environment, not v1's), no seed of any learned entry beats 1/N (Sharpe 1.1108) at 10 basis points, mostly because of fees: turnover of DDPG, TD3 and SAC is 98.7, 102.4 and 122.8 times a year, a fee bill of 9.87, 10.24 and 12.28\% a year. On three survivorship-free tasks (ETFs 2018--2025, crypto 2023--2025), all 18 pairs of v1's six methods trail 1/N (lowest $p$ 0.650); at 0 basis points 13 of 18 lead. These tasks pose a different decision problem and were not registered before their runs; they are supporting evidence only.
+\paragraph{The weights benchmark.} Setup C did not produce a seed with Sharpe above its equal-weight reference. It tests a different execution and allocation problem from v1, and fees matter for interpreting this difference: in the benchmark, reported annual turnover for DDPG, TD3 and SAC was 98.7, 102.4 and 122.8 times, respectively, at 10 basis points per unit traded.
 % Source: leaderboard/LEADERBOARD.md.
 
 % ---------------------------------------------------------------------------
@@ -790,17 +762,17 @@ Limitations & C-92--C-95 & kept; survivorship bias understated; remedies: seeds 
 \end{longtable}
 }
 
-\paragraph{Post-publication changes.} \ph{DATE-V2} (v2): title changed; author note, competing-interests statement and date line added; author contributions extended to v1's 2026 text and this version; abstract replaced; Sections~2--11 and Appendices~A--F replace v1's Sections~1--6; v1's Table~1 replaced by a schema and Table~2 by an indicator list (\cref{tab:schema}); Table~3 relabelled with one row added (\cref{tab:lstm}); Table~4 kept as a record with one cell corrected (\cref{tab:trace}); Fig.~1 corrected (\cref{fig:overview}); references revised (nine kept, eight replaced by corrected entries, six dropped). v1 remains available as arXiv:2609.31870v1.
+\paragraph{Version history.} v2 replaces the abstract and results narrative, separates the DRL agents from the SPY trading rule, and records decisions on all v1 claims. It preserves the original result rows for inspection and corrects the retrained DDPG drawdown. The original remains available as \href{https://arxiv.org/abs/2609.31870v1}{arXiv:2609.31870v1}.
 
 % ---------------------------------------------------------------------------
 \section*{Author contributions}
 
-\emph{The 2021 work} (unchanged from v1): Bicheng Wang developed the LSTM forecasting model and half of the reinforcement learning models. Xinyi Zhang developed the other half of the reinforcement learning models. \emph{v1's 2026 text:} \alt{to be completed by the authors}. \emph{This version:} B.~Wang carried out the re-analysis and wrote the text.
+\emph{Original study:} Bicheng Wang developed the LSTM forecasting model and half of the reinforcement learning models. Xinyi Zhang developed the other half of the reinforcement learning models. \emph{Revision:} B.~Wang is responsible for the re-analysis and text.
 % Source: v1 main.tex:357 (2021 contributions, verbatim).
 
 \section*{Acknowledgments}
 
-The 2021 work was carried out under the guidance of Ayush Kanodia, who advised on comparing the LSTM and reinforcement learning approaches and on the forward-retraining scheme. The authors thank Huizi Mao for discussions that inspired the original trading-model design, and Andrew Ng and Kian Katanforoosh, the instructors of Stanford CS230. \alt{to be completed by the authors}
+The 2021 work was carried out under the guidance of Ayush Kanodia, who advised on comparing the LSTM and reinforcement learning approaches and on the forward-retraining scheme. The original authors thank Huizi Mao for discussions that inspired the trading-model design, and Andrew Ng and Kian Katanforoosh, the instructors of Stanford CS230.
 % Source: v1 main.tex:361 (kept for the 2021 work).
 
 % ---------------------------------------------------------------------------
@@ -949,7 +921,7 @@ Item & Record \\
 DDPG, trained once, by session & 43.3536\% (\texttt{c31b3c8}, Sharpe 1.380355); 45.7158\% (\texttt{7d56c53}, 1.487889); 38.528\% (\texttt{ea8ef30}, 1.27; printed configuration buffer 50000, learning rate 0.001, while the source cell reads 100000 and 0.0005); 31.534\% (\texttt{3b608ce}; DDPG, TD3 and SAC tear sheets identical, an artefact, excluded); 55.512\% (\texttt{848a611}, 1.384265, reported) \\
 The configuration change & between \texttt{3b608ce} and \texttt{848a611}, only \texttt{buffer\_size} 100000 $\to$ 10000, made after the earlier configurations had been scored on the test window \\
 DDPG configurations scored on the window & 4 valid and 1 artefact \\
-Once-trained test-window trials & six sessions of the main notebook plus an 80-step SAC trial (13.606\%; if it kept \texttt{learning\_starts} 100, a policy at its random initialisation\infer) \\
+Once-trained test-window trials & six sessions of the main notebook plus a separate 80-step SAC trial (13.606\% annual return) \\
 Once-trained agent $\times$ configuration results & 21 (20 valid plus the 80-step SAC) \\
 Reported trained-once rows & one session, \texttt{848a611} (2021-06-01), the last complete one; A2C's best was 44.15\% and SAC's 66.43\%, in earlier sessions \\
 Retraining schemes & 4: 24 monthly, 8 quarterly, 4 half-year and 2 yearly slices, all scored on 2019--2020 \\
@@ -967,24 +939,24 @@ The 2021 README & its second line read ``We beat 90\% portfolio managers'' (\tex
 
 \paragraph{Deflated Sharpe ratio.} \Cref{tab:dsr} deflates v1's trained-once Sharpe ratios by the trial counts of \cref{tab:ledger}: 4 (DDPG's valid configurations), 21 (once-trained agent $\times$ configuration results) and 46 (all results on the window), under normal moments and the variance of trial Sharpe ratios floored at $1/T$. It tests $\mathrm{SR} > \mathrm{SR}_0$ against zero, not whether a value beat 1/N. The probabilistic Sharpe ratio and the minimum track record against 1/N's Sharpe (1.1049 in R0 B) are beside it; without v1's daily returns these ignore the correlation with the benchmark.
 
+The variance floor is a sensitivity choice, not a correction for dependent trials. DDPG's break-even count is 2 at $1/T$, versus 6 using the unfloored B seed variance, 80 using its four 2021 sessions, and 3 using the 20 pooled once-trained results. Break-even is the first count at which the deflated Sharpe probability drops below 0.95. The planning calculation reported 85 for the four-session variance because it omitted the normal-moments denominator term; the registered formula includes it.
+
 \begin{table}[ht]
 \centering
 \small
-\caption{Deflated Sharpe ratio of v1's trained-once Sharpe ratios ($T = 504$, normal moments, $V = \max(V, 1/T)$), with PSR and minimum track record (years, one-sided 95\%) against 1/N's 1.1049. To be filled by the A0 run \ph{A0:T10}.}
+\caption{Deflated Sharpe for v1's trained-once results ($T=504$, normal moments, variance floored at $1/T$). The PSR uses the stored Sharpe; minimum track-record lengths use the printed Sharpe and are in years, one-sided 95\%.}
 \label{tab:dsr}
 \footnotesize\setlength{\tabcolsep}{4pt}
-% Source: stored Sharpe values 0.821682, 1.094789, 1.384265, 1.368851,
-% 1.326743; DSR break-even N = 2 for DDPG under 1/T (A0 registration K22);
-% MinTRL against 1.1049 and against 0 (K18).
+% Source: R7 summary.json A0.6.agents and A0.5.mintrl.v1.
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
 Agent & Stored SR & DSR, $N=4$ & $N=21$ & $N=46$ & Break-even $N$ & PSR vs 1.1049 & MinTRL vs 1.1049 & MinTRL vs 0 \\
 \midrule
-A2C  & 0.821682 & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & undefined & 4.03 \\
-PPO  & 1.094789 & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & undefined & 2.29 \\
-DDPG & 1.384265 & \ph{A0} & \ph{A0} & \ph{A0} & 2 & \ph{A0} & 35.89 & 1.43 \\
-TD3  & 1.368851 & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 38.65 & 1.45 \\
-SAC  & 1.326743 & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 53.59 & 1.54 \\
+A2C  & 0.821682 & 0.544 & 0.224 & 0.140 & 1 & 0.345 & -- & 4.03 \\
+PPO  & 1.094789 & 0.690 & 0.355 & 0.244 & 1 & 0.494 & -- & 2.29 \\
+DDPG & 1.384265 & 0.817 & 0.514 & 0.388 & 2 & 0.653 & 35.88 & 1.43 \\
+TD3  & 1.368851 & 0.811 & 0.505 & 0.379 & 2 & 0.645 & 38.64 & 1.45 \\
+SAC  & 1.326743 & 0.794 & 0.482 & 0.357 & 2 & 0.623 & 53.57 & 1.54 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -999,13 +971,13 @@ SAC  & 1.326743 & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 53.59 & 1.54
 % Source: summary.json share_env_pooled.sharpe_beating_one_over_n and
 % benchmark_beating_one_over_n.
 
-\paragraph{Against 1/N.} \Cref{tab:boot} gives the primary test and its sensitivity columns. Only R0's own column exists in this draft.
+\paragraph{Against 1/N.} \Cref{tab:boot} reports the family of 15 DRL tests. The different R0 LSTM, not v1's SPY rule, was outside the family (C: $\Delta$Sharpe $-0.274$, $p=0.859$). None of the 80 individual runs passed the unadjusted one-sided 5\% threshold under either bootstrap.
 
-{\small
+{\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{@{}llrrrrrrr@{}}
 \caption{Seed-averaged Sharpe difference against 1/N, one-sided. ``Primary'': studentised circular block bootstrap, automatic block, 20,000 resamples. ``R0'': R0's unstudentised stationary bootstrap, block 8, 2,000 resamples, printed only beside the primary. Post hoc.}\label{tab:boot}\\
-% Source: $\Delta$ and R0 p: summary.json per_setup.*.*.delta_sharpe, p_value;
-% the other columns are A0 outputs.
+% Source: R7 summary.json A0.4.primary.seed_0, A0.4.secondary.block_grid and
+% A0.4.secondary.seed_mean; R0 summary.json per_setup.*.*.p_value.
 \toprule
 Setup & Agent & $\Delta$Sharpe & Primary $p$ & Holm (15) & Block & Grid range of $p$ & Per-seed $\Delta$ [95\%] & R0 $p$ \\
 \midrule
@@ -1014,31 +986,30 @@ Setup & Agent & $\Delta$Sharpe & Primary $p$ & Holm (15) & Block & Grid range of
 Setup & Agent & $\Delta$Sharpe & Primary $p$ & Holm (15) & Block & Grid range & Per-seed $\Delta$ & R0 $p$ \\
 \midrule
 \endhead
-A & A2C  & $+0.036$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.398 \\
-  & PPO  & $+0.151$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.339 \\
-  & DDPG & $+0.117$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.320 \\
-  & TD3  & $+0.095$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.328 \\
-  & SAC  & $+0.221$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.218 \\
-B & A2C  & $-0.111$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.792 \\
-  & PPO  & $-0.108$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.713 \\
-  & DDPG & $+0.001$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.496 \\
-  & TD3  & $-0.042$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.654 \\
-  & SAC  & $+0.220$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.133 \\
-C & A2C  & $-0.085$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.825 \\
-  & PPO  & $-0.128$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.898 \\
-  & DDPG & $-0.396$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.985 \\
-  & TD3  & $-0.402$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.977 \\
-  & SAC  & $-0.434$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.998 \\
+A & A2C  & $+0.036$ & 0.399 & 1.000 & 10 & 0.335--0.461 & $-0.011$ [$-0.810$, $+0.622$] & 0.398 \\
+  & PPO  & $+0.151$ & 0.335 & 1.000 & 7 & 0.321--0.397 & $+0.064$ [$-1.087$, $+0.938$] & 0.339 \\
+  & DDPG & $+0.117$ & 0.312 & 1.000 & 12 & 0.259--0.394 & $+0.056$ [$-0.743$, $+0.691$] & 0.320 \\
+  & TD3  & $+0.095$ & 0.224 & 1.000 & 35$^{a}$ & 0.235--0.413 & $-0.002$ [$-0.757$, $+0.589$] & 0.328 \\
+  & SAC  & $+0.221$ & 0.149 & 1.000 & 34$^{a}$ & 0.109--0.327 & $+0.128$ [$-0.635$, $+0.730$] & 0.218 \\
+B & A2C  & $-0.111$ & 0.767 & 1.000 & 1 & 0.761--0.817 & $-0.139$ [$-0.494$, $+0.119$] & 0.792 \\
+  & PPO  & $-0.108$ & 0.730 & 1.000 & 1 & 0.652--0.745 & $-0.158$ [$-0.673$, $+0.165$] & 0.713 \\
+  & DDPG & $+0.001$ & 0.498 & 1.000 & 1 & 0.491--0.504 & $-0.042$ [$-0.449$, $+0.265$] & 0.496 \\
+  & TD3  & $-0.042$ & 0.651 & 1.000 & 12 & 0.602--0.648 & $-0.109$ [$-0.472$, $+0.163$] & 0.654 \\
+  & SAC  & $+0.220$ & 0.118 & 1.000 & 13 & 0.116--0.146 & $+0.125$ [$-0.342$, $+0.453$] & 0.133 \\
+C & A2C  & $-0.085$ & 0.830 & 1.000 & 22 & 0.786--0.877 & $-0.085$ [$-0.275$, $+0.105$] & 0.825 \\
+  & PPO  & $-0.128$ & 0.911 & 1.000 & 19 & 0.881--0.946 & $-0.128$ [$-0.338$, $+0.056$] & 0.898 \\
+  & DDPG & $-0.396$ & 0.999 & 1.000 & 4 & 0.901--1.000 & $-0.410$ [$-0.790$, $-0.199$] & 0.985 \\
+  & TD3  & $-0.402$ & 0.992 & 1.000 & 13 & 0.937--0.993 & $-0.412$ [$-0.829$, $-0.141$] & 0.977 \\
+  & SAC  & $-0.434$ & 1.000 & 1.000 & 1 & 0.976--1.000 & $-0.453$ [$-0.783$, $-0.273$] & 0.998 \\
 \bottomrule
-\multicolumn{9}{@{}p{15.5cm}@{}}{\footnotesize Known sensitivity of R0's test for SAC in B: 0.150 / 0.118 / 0.093 / 0.065 at blocks 1 / 8 / 32 / 63 with 20,000 resamples, and 0.1039--0.1384 over 50 generator seeds at 2,000; SAC in A from 0.326 (block 1) to 0.104 (block 63). Jobson--Korkie with Memmel's correction for SAC in B: $z = 1.033$, one-sided $p = 0.1508$.}\\
+\multicolumn{9}{@{}p{15.0cm}@{}}{$^{a}$ Fewer than 20 complete blocks in the automatic-block test. Grid ranges also include the few-block lengths 32 and 63. The per-seed column averages the five individual Sharpe differences; its percentile interval resamples paired dates.}\\
 \end{longtable}
 }
-% Source for the footnote: A0 registration K7, K8.
 
 \paragraph{Alpha and beta.} R0's alphas and betas are against 1/N, not the S\&P~500. Its betas are 0.30--0.56 in A, 0.95--1.00 in B and 0.91--0.95 in C. R0's alpha is linear ($252\,\alpha_d$); v1's is compounded. R0's SAC alpha in B, 7.54\% linear, is 7.83\% compounded; v1's 0.22 is 0.199 linear (0.18 $\to$ 0.166, 0.15 $\to$ 0.140, 0.20 $\to$ 0.182, $-0.03 \to -0.030$).
 % Source: A0 registration K13; summary.json per_setup.*.*.beta.
 
-\paragraph{Provenance of R0's records.} R0's share-environment records hold no code commit, library versions or timestamp. Its benchmark records cite commit \texttt{68c03c7}, which lacks the benchmark code, and were created on 2026-10-13 before any commit holding it. R0's price file (sha256 \texttt{1d6537\ldots544f}) has not been found. R0's analysis reproduces byte for byte from the committed records.
+\paragraph{Provenance of R0's records.} R0's share-environment records hold no code commit, library versions or timestamp. Its benchmark records cite commit \texttt{68c03c7}, which lacks the benchmark code. R0's price file (SHA-256 \texttt{1d6537\ldots544f}) has not been found. R0's analyzer reproduced the recorded statistics used by A0 within the registered comparison tolerance; the maximum absolute error against the rounded per-run share-environment metrics was $4.994\times10^{-5}$.
 
 % ---------------------------------------------------------------------------
 \section{Registration status and deviations}
@@ -1055,31 +1026,18 @@ C & A2C  & $-0.085$ & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & \ph{A0} & 0.825 \\
 Result & Status & Where \\
 \midrule
 Trace of Tables~3 and~4; run history; reference points & facts from git objects, reproduced by A0's code & \cref{sec:corrections,sec:provenance}, \cref{app:history} \\
-R0's runs & post hoc; R0's rule written with its results in view & \cref{sec:r0}, \cref{app:r0} \\
-Prediction-interval readings, tests against 1/N, power, DSR & post hoc; analysis specified on \ph{A0-REG-DATE} (commit \ph{A0-REG}), after R0's results and the values of its Section~3.1 were known; code committed afterwards & \cref{sec:r0}, \cref{app:history,app:r0} \\
-Benchmark task, survivorship-free tasks & not registered before their runs; supporting only & \cref{sec:discussion} \\
+Prediction-interval readings, tests against 1/N, power, DSR & post hoc; analysis specified on 2026-11-29 (\texttt{b243018}), after R0's results and the values of its Section~3.1 were known & \cref{sec:r0}, \cref{app:history,app:r0} \\
+Weights benchmark (setup C) & run in R0; analysed here post hoc under the changed protocol & \cref{sec:design,app:r0} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Deviations from the lab protocol.} Classified by the cases of \citet{lakens2024deviate}: unforeseen events, errors in the preregistration, missing information, violated untested assumptions and falsified auxiliary hypotheses.
-\begin{itemize}[leftmargin=1.5em]
-  \item \emph{The level-cell rule} reads a distribution over seeds (the prediction interval), not ``no seed reaches the claim''; the lab's symbol is printed beside it. Case: violated assumption (with five seeds the maximum rule has a rank floor of 1/6).
-  \item \emph{The test against 1/N} is a studentised circular block bootstrap, not the protocol's paired stationary bootstrap, which is printed as a column. Case: violated assumption (dependence and studentisation).
-  \item \emph{The headline setup} is B, not R0's A, chosen after the readings were known. Case: error in the preregistration (R0's file makes A primary, but A copies the training script, not the notebook).
-  \item \emph{The S\&P~500} is replaced by SPY in every description; no index series is used. Case: missing information.
-\end{itemize}
-% The case assignment is this draft's [INFERENCE].
-
+\paragraph{Deviations.} The level-cell reading uses a single-run prediction interval, and the R0 verdict is retained beside it. The primary 1/N test is now studentised; R0's stationary bootstrap remains a separate column. B is highlighted after seeing the prediction intervals, not as a design kept blind to the results. The historical benchmark is SPY, not an index price series. The pre-run addendum (2026-12-01) documents the two-copy TD3 rounding difference, unavailable daily-path metrics, repeated rolling outputs, the synthetic validation fixture, and isolation of the R0 reproduction check. The number of tests, resamples and generator seeds did not change.
 % ---------------------------------------------------------------------------
 \section{Settings, hashes and the 2021 environment}
 \label{app:settings}
 
-\paragraph{Price levels.} The 2021 closes equal a 2026-11-22 download's closes (the toolkit's \texttt{fetch\_data} basis) times one constant per ticker, at all four stored anchor dates (2000-01-03, 2018-12-31, 2019-01-02, 2020-12-31), within $8.6\times10^{-7}$ for 19 tickers. T is the exception: that download divides T's prices by a 1.324 ``split'' on 2022-04-11 but not its earlier dividends; dividing those dividends by 1.324 restores a constant of 1.27911. The constants measured on that download are: AAPL 0.996814800301955, ADBE 1.0, AMZN 20.0, BAC 0.9950576149329728, BRK-B 1.0, CMCSA 1.0572956820928479, CSCO 0.9848944068638927, DIS 1.0000000045053234, HD 0.9937725769502703, INTC 0.9878822325680703, JNJ 0.9876410041720862, JPM 0.9870364406498557, MSFT 0.9954035814260485, NVDA 39.98619724577726, PFE 0.9795860466826567, PG 0.9876851650189171, T 1.27911, UNH 0.9964599827101439, VZ 0.9788766022654979, XOM 0.9691823151530223 (file sha256 \texttt{4220b619\ldots13d1}, to be committed in \texttt{reports/\allowbreak r7-wang-zhang-retest/\allowbreak evidence/}).
-% Source: the level-constants file
-% (sha256 4220b6194c6ae801eca1c890a6672cbc1ffacf54749ff8931eb7c644e37213d1).
-% Publication under R7's evidence assumes WHITEBOARD row 17 option (b),
-% which is still open.
+\paragraph{Price levels.} The 2021 notebook's stored state vectors identify the older price basis. The R0 price input is not available. This paper therefore reports only the documented AMZN and NVDA comparisons and the 2021 basket total, not a per-ticker conversion table.
 
 \paragraph{Defects of the 2021 environment that are part of its behaviour.}
 \begin{itemize}[leftmargin=1.5em]
@@ -1100,9 +1058,9 @@ Benchmark task, survivorship-free tasks & not registered before their runs; supp
   \item v1's source \texttt{main.tex}: \texttt{30995e9c\ldots75bb3}; v1's eprint: \texttt{639f6545\ldots f5d2}
   \item the 2021 report copy: \texttt{1169ac41\ldots f18b}
 \end{itemize}
-Full hashes and git blob ids are in A0's \texttt{inputs.json} (\ph{A0-CODE}).
+Full input hashes and git blob ids are in \texttt{inputs.json}, archived with \href{https://github.com/BichengWang/RL-pricing/tree/366ba734a122ec681f373fa9e9808ac7fffd4abf/reports/r7-wang-zhang-retest/evidence/a0}{the A0 code at \texttt{366ba73}}.
 
-\paragraph{Compute.} A0 makes no runs; its full pass takes about two minutes on one core and under 0.2 CPU-hours with its checks.
+\paragraph{Compute.} A0 re-reads stored outputs without new fits, backtests, or downloads.
 
 % ---------------------------------------------------------------------------
 \section{Reproduction}
@@ -1117,13 +1075,12 @@ git show e2c342b:LSTM_prediction.ipynb              # Table 3, LSTM rows
 git show 848a611:rl_portfolio_trading.ipynb         # reported session
 git diff 3b608ce 848a611 -- rl_portfolio_trading.ipynb \
     | grep buffer_size                              # the buffer change
-python reports/r0-wang-zhang-2026/evidence/analyze.py && git diff --exit-code
+export PYTHONPATH=$PWD OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python reports/r7-wang-zhang-retest/evidence/a0/run_a0.py --check-inputs
 python reports/r7-wang-zhang-retest/evidence/a0/run_a0.py \
-       --out reports/r7-wang-zhang-retest/evidence/a0 --boot 20000 --seeds 0 1
+       --out /tmp/r7-a0 --boot 20000 --seeds 0 1
 \end{verbatim}
 }
-\noindent The A0 commands run at commit \ph{A0-CODE}; its outputs are at \ph{A0-OUT}. The 2021 code was not re-run.
-% Source: R0 report "Reproduce".
+\noindent Use code commit \texttt{366ba73} and its \texttt{requirements.txt} lock. The \href{https://github.com/BichengWang/RL-pricing/tree/f807a2948b7f5f6fc10361637faadc9ca46cecb7/reports/r7-wang-zhang-retest/evidence/a0}{A0 evidence at \texttt{f807a29}} contains the run manifest, exact statistics and \texttt{SHA256SUMS}. Two fresh checkouts produced byte-identical artifacts, excluding run times and logs. Neither the 2021 code nor the R0 fits were re-run.
 
 \end{document}
