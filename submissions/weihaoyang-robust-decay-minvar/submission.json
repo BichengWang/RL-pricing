@@ -1,0 +1,8 @@
+{
+  "name": "Robust decay minimum variance",
+  "kind": "other",
+  "policy": "policy.py:RobustDecayMinVariance",
+  "trials": 1,
+  "authors": ["weihaoyang"],
+  "description": "Monthly long-only covariance policy with trailing robust clipping, exponential recency weights, diagonal shrinkage and a small equal-weight blend. OpenAI Codex developed the deterministic code. It does not call a model when making decisions, and no test-period optimization was performed."
+}
