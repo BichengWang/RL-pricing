@@ -504,3 +504,6 @@ script in the repository assembles them from the run outputs, so rerunning A and
 B reproduces the runs but not the file layout. `analyze.py` checks that [E]
 reproduces [S]. Downloads depend on Yahoo
 Finance and can differ from the hashed inputs; compare the SHA-256 values above.
+
+A separate [DDPG sensitivity run on refreshed Yahoo data](addendum-2026-12-02-ddpg-reconstruction.md)
+uses the archived same-close setup with new seeds and an Apple Silicon runtime.

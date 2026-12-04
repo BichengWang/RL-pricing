@@ -1,0 +1,66 @@
+{
+  "runs": [
+    {
+      "seed": 0,
+      "actual_timesteps": 100359,
+      "annual_return": 0.21423671500993757,
+      "sharpe": 0.9265399231638366,
+      "max_drawdown": -0.282890514437059
+    },
+    {
+      "seed": 1,
+      "actual_timesteps": 100359,
+      "annual_return": 0.25901677603007434,
+      "sharpe": 0.9638028927211171,
+      "max_drawdown": -0.2945198733829023
+    },
+    {
+      "seed": 2,
+      "actual_timesteps": 100359,
+      "annual_return": 0.1855242683893814,
+      "sharpe": 0.7898447502987288,
+      "max_drawdown": -0.31888821015906876
+    },
+    {
+      "seed": 3,
+      "actual_timesteps": 100359,
+      "annual_return": 0.2638382539864721,
+      "sharpe": 0.9751146765738212,
+      "max_drawdown": -0.28895119106326694
+    },
+    {
+      "seed": 4,
+      "actual_timesteps": 100359,
+      "annual_return": 0.23754874288647665,
+      "sharpe": 0.9392148870803707,
+      "max_drawdown": -0.2859228334346816
+    }
+  ],
+  "metrics": {
+    "annual_return": {
+      "defined_seeds": 5,
+      "mean": 0.2320329512604684,
+      "sample_sd": 0.032595596501057957,
+      "min": 0.1855242683893814,
+      "max": 0.2638382539864721,
+      "reported": 0.5551,
+      "seeds_at_or_above_reported": 0
+    },
+    "sharpe": {
+      "defined_seeds": 5,
+      "mean": 0.9189034259675749,
+      "sample_sd": 0.07467040932797979,
+      "min": 0.7898447502987288,
+      "max": 0.9751146765738212,
+      "reported": 1.38,
+      "seeds_at_or_above_reported": 0
+    },
+    "max_drawdown": {
+      "defined_seeds": 5,
+      "mean": -0.2942345244953957,
+      "sample_sd": 0.01443580639796621,
+      "min": -0.31888821015906876,
+      "max": -0.282890514437059
+    }
+  }
+}
