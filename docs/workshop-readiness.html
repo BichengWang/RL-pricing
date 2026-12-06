@@ -28,7 +28,7 @@
       <p class="eyebrow">RL-pricing · Workshop readiness · <time datetime="2026-12-05">December 2026</time></p>
       <h1>The 75-run re-test is the workshop paper</h1>
     </header>
-    <p>Target <a href="https://science-of-eval.github.io/">ICLR 2027 SciEval</a> if it is accepted. The contribution is a way to evaluate trading-RL claims, not a new trading algorithm. Keep the arXiv correction and the full lab study separate.</p>
+    <p><a href="https://bench-to-evidence.github.io/">AAAI-27 Bench2Evidence</a> fits a deployment-evidence version; <a href="https://science-of-eval.github.io/">ICLR 2027 SciEval</a> remains an evaluation-workshop option if accepted. The contribution is a way to evaluate trading-RL claims, not a new trading algorithm. Keep the arXiv correction and the full lab study separate.</p>
     <section>
       <h2>Milestones</h2>
       <h3>~25% left · Workshop paper</h3>
@@ -41,7 +41,12 @@
     </section>
     <section>
       <h2>Venue status</h2>
-      <p>AAAI-27 FinFM was the original fit but is no longer the target. <a href="https://iclr.cc/Conferences/2027/CallForWorkshops">ICLR’s timeline</a> lists December 7 for workshop decisions and February 1, 2027 as the suggested paper deadline. Use the workshop’s own confirmed call before submitting.</p>
+      <p>AAAI-27 FinFM was the original fit and is closed. Bench2Evidence is a separate, non-archival bridge with its own <a href="https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence">submission portal</a> and an in-person presentation requirement. <a href="https://iclr.cc/Conferences/2027/CallForWorkshops">ICLR’s timeline</a> lists February 1, 2027 as a suggested paper deadline; follow the confirmed workshop’s call.</p>
+    </section>
+    <section>
+      <h2>Which results inform a deployment decision?</h2>
+      <p>The <a href="https://github.com/BichengWang/RL-pricing/blob/b9836ed/reports/r0-wang-zhang-2026/report.md">75-run retrospective case</a> measures sensitivity to seeds and setup on a previously inspected test window. It does not validate forward retraining. Separately, <a href="https://github.com/BichengWang/RL-pricing/blob/b9836ed/leaderboard/FEES.md#L11-L26">fee re-pricing on the ranked tasks</a> moves 17 of 27 RL and forecast entry–task pairs above equal weight at zero fees, versus zero at the charged fees. It holds historical decisions fixed, so this is not retraining or the 75-run cohort.</p>
+      <p>Neither result supports deploying a trading policy. A supervised follow-up needs a frozen policy in a fresh forward window, a matched baseline, and observed costs and execution failures. Positive historical sensitivity alone does not meet that bar.</p>
     </section>
   </main>
   <footer>Gap estimates weight research evidence (45%), manuscript (30%), submission materials (15%) and author or publication steps (10%). They are estimates of work remaining, not acceptance probabilities. An unconfirmed venue or a missing external approval can still block submission.</footer>
