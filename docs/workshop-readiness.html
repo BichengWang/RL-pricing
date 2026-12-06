@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop readiness · RL-pricing</title>
+  <style>
+    :root { color-scheme: light dark; --ink: #1f2529; --paper: #faf9f5; --muted: #505b62; --accent: #175d51; --rule: #d7ddd7; }
+    @media (prefers-color-scheme: dark) { :root { --ink: #eef2ef; --paper: #171d20; --muted: #afbab9; --accent: #91dccb; --rule: #414e4e; } }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; }
+    main, footer { max-width: 68ch; margin-inline: auto; padding-inline: 1.25rem; }
+    main { padding-block: clamp(2rem, 6vw, 5rem) 1.5rem; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font: 600 clamp(2rem, 5vw, 3.5rem)/1.04 Georgia, serif; margin: .4rem 0 1rem; }
+    h2 { font-size: 1.35rem; } h3 { font-size: 1.1rem; }
+    section { border-top: 1px solid var(--rule); margin-top: 1.75rem; padding-top: .25rem; }
+    .eyebrow, footer { color: var(--muted); }
+    .eyebrow { letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+    a, .gap { color: var(--accent); } a { text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    li + li { margin-top: .55rem; }
+    footer { padding-bottom: 2rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">RL-pricing · Workshop readiness · <time datetime="2026-12-05">December 2026</time></p>
+      <h1>The 75-run re-test is the workshop paper</h1>
+    </header>
+    <p>Target <a href="https://science-of-eval.github.io/">ICLR 2027 SciEval</a> if it is accepted. The contribution is a way to evaluate trading-RL claims, not a new trading algorithm. Keep the arXiv correction and the full lab study separate.</p>
+    <section>
+      <h2>Milestones</h2>
+      <h3>~25% left · Workshop paper</h3>
+      <p><cite>Re-Testing Deep Reinforcement Learning Claims in Stock Trading: A Protocol, a Benchmark, and a 75-Run Case Study</cite> is a separate six-page draft in AAAI format. It presents a protocol, a benchmark and one retrospective case on the authors’ own study. It has not been submitted.</p>
+      <p>Once the call is confirmed, port the draft to its template, check anonymity and presentation rules, and incorporate the <a href="https://github.com/BichengWang/RL-pricing/blob/e81ba36/leaderboard/FEES.md#L15-L25">committed fee-sensitivity analysis</a>. Add R2 as a second case if its results are available in time; the current case does not test forward retraining.</p>
+      <h3>~15% left · arXiv correction (P2.6)</h3>
+      <p>The <a href="https://github.com/BichengWang/RL-pricing/tree/e81ba36/docs/paper">correction manuscript and reproduced R7 results</a> are complete. Obtain arXiv’s written guidance on the proposed change from the jointly authored v1 to a sole-author v2, confirm categories and license, and inspect the compiled preview. This is an arXiv replacement, not a workshop submission.</p>
+      <h3>~75% left · Full lab paper (P3.1)</h3>
+      <p>The <a href="https://github.com/BichengWang/RL-pricing/blob/e81ba36/.plan/phase-3-authority.md#L6-L8">plan</a> calls for synthesizing R0–R4, submitting to a venue such as ICAIF or NeurIPS Datasets and Benchmarks, and posting a preprint. The case evidence and cross-study manuscript are incomplete; R3 and R4 are scheduled after the suggested ICLR workshop deadline.</p>
+    </section>
+    <section>
+      <h2>Venue status</h2>
+      <p>AAAI-27 FinFM was the original fit but is no longer the target. <a href="https://iclr.cc/Conferences/2027/CallForWorkshops">ICLR’s timeline</a> lists December 7 for workshop decisions and February 1, 2027 as the suggested paper deadline. Use the workshop’s own confirmed call before submitting.</p>
+    </section>
+  </main>
+  <footer>Gap estimates weight research evidence (45%), manuscript (30%), submission materials (15%) and author or publication steps (10%). They are estimates of work remaining, not acceptance probabilities. An unconfirmed venue or a missing external approval can still block submission.</footer>
+</body>
+</html>
