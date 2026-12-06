@@ -27,6 +27,7 @@ SOURCES = (
     "docs/*.md",
     "docs/*.pdf",
     "docs/*.svg",
+    "docs/workshop-readiness.html",
     "reports/README.md",
     "reports/*/*.md",
     "reports/*/evidence/*.md",
