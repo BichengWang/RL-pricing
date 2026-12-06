@@ -443,7 +443,7 @@ earlier version, compiled 2026-09-24).
 
 ```bibtex
 @software{rl_pricing,
-  author  = {Wang, Bicheng and Zhang, Xinyi},
+  author  = {Wang, Bicheng and Zhang, Xinyi and Wu, Yue},
   title   = {{RL-pricing}: an honest, live-forward-tested benchmark for reinforcement learning portfolio policies},
   version = {2.0.0},
   year    = {2026},
