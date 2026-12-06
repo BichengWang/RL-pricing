@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 name = "rl-pricing"
 dynamic = ["version", "dependencies"]
 description = "A reproducibility lab for trading AI: causal backtests, a live forward-test track and a pre-open decision ledger for RL, LLM and forecasting policies."
-authors = [{ name = "Bicheng Wang" }]
+authors = [{ name = "Bicheng Wang" }, { name = "Yue Wu" }]
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"

@@ -9,6 +9,8 @@ authors:
     given-names: Bicheng
   - family-names: Zhang
     given-names: Xinyi
+  - family-names: Wu
+    given-names: Yue
 repository-code: "https://github.com/BichengWang/RL-pricing"
 license: MIT
 keywords:
