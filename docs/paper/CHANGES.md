@@ -22,7 +22,7 @@ Rows 13–16 were decided on 2026-11-29; rows 19–22 are moot. Rows 17, 18 and
 | Row 23, still open | (b) keep cs.LG, add q-fin.TR, ask to drop cs.MA, CC BY 4.0 for v2 | metadata of the submission only (below) |
 | Row 24 | report only the registered AMZN, NVDA and basket-level cap examples; omit the other per-ticker ratios and values | Section 5 and Appendix E |
 | Row 6, still open | the seed-averaged series for tests against 1/N, the per-seed estimand as a column | Section 5; Table 14 |
-| Drafting choice | full disclosure of the 2021 run history, including the 2021 README line, without a condition | Section 2.1, Figure 1, Appendix B (Table 12) |
+| Drafting choice | full disclosure of the 2021 run history, including the 2021 README line, without a condition | Section 2.1, Figure 2, Appendix B (Table 12) |
 | Drafting choice | v1's Table 1 replaced by a schema | Table 3 |
 | Drafting choice | R0 restated as post hoc distributions with both readings of 55.51%; C-05, C-69, C-81, C-89 "withdrawn", not "refuted" | Sections 2.1, 6; Appendix A |
 | Drafting choice | the 2021 notebooks cited by commit `2c4428f` (deleted from `main` in `0feaad7`) | Sections 3, Appendix F |
@@ -63,16 +63,17 @@ v2.
 | Author contributions | 2021 split of the models | both original authors credited; responsibility for this revision stated separately |
 | Date | "June 8, 2021" | v1 posting date; original course report identified separately |
 | Abstract | DDPG headline, ranking, retraining effects, trade-off | withdrawal, drawdown erratum, instrument and costs, post hoc evidence and limits |
-| Front matter | none | "What this version changes" box; competing-interests statement naming the lab |
+| Front matter | none | "What this version changes" box; competing-interests statement naming the lab; evidence map (Figure 1) and a box of terms in Section 1 |
 | Sections | 1 Introduction, 2 Related Work, 3 Data, 4 Methods, 5 Results, 6 Conclusion | 1 Introduction, 2 Corrections, 3 Provenance, 4 Related work, 5 Design and statistics, 6 R0 post hoc, 7 Retraining (untested), 8 Forecast rule (status paragraph), 9 Universe, 10 Limitations, 11 Changes; Appendices A–F |
 | Table 1 | five raw Yahoo rows | schema (Table 3) |
 | Table 2 | processed-data sample | indicator list (Table 3) |
 | Table 3 | nine LSTM rows, bolded | relabelled record, ten rows (`lstm_8` added), no bolding; kept in this file since 2026-12-06, not in the paper; Section 8 gives its status |
 | Table 4 | twelve rows, bolded, "S&P 500" | notebook trace of the ten DRL rows, one corrected drawdown and one separate precision discrepancy (Table 2); the two LSTM rows, whose cells match, are kept in this file since 2026-12-06 |
 | 2021 reference portfolios | not reported | endpoint returns; no Sharpe or drawdown where daily values are unavailable |
-| Fig. 1 | overview | DRL path corrected (Figure 2); the forecast-rule path omitted since 2026-12-06 |
+| Fig. 1 | overview | DRL path corrected, with the training and trading periods added (Figure 4); the forecast-rule path omitted since 2026-12-06 |
 | New tables | – | corrections (1), trace (2), schema (3), setups (4), cap (5), R0 annual return and Sharpe (6, 7), power (8), reference points (9), claim table (10), claim ledger (11, Appendix A; the 35 forecast-rule claims share one row), run history and trial ledger (12), DSR (13), tests against 1/N (14), registration status (15) |
-| New figures | – | 2021 sessions against R0 B (1), per-seed results (3), seed-averaged equity (4) |
+| New figures | – | evidence map (1), 2021 sessions against R0 B (2), provenance timeline (3), per-seed results with prediction intervals (5), Sharpe differences against 1/N (6), seed-averaged equity (7), retraining differences against two-run intervals (8), claims by status and origin (9) |
+| New equations | – | environment and metrics (1, 2), prediction interval, predictive *p* and Holm (3, 4), bootstrap test (5), detectable effect and power (6), PSR, DSR and minimum track record (7–9) |
 | References | 23 | corrected and expanded, including the public 2021 course report |
 
 
@@ -99,7 +100,7 @@ n.t., not traced.
 | C-12 | Constructed dataset with indicators and log scaling | Sec. 1 | n.t. | description corrected | as C-02; the vendor rows are not redistributed |
 | C-13 | MAPE gives the lowest validation error | Sec. 1 | n.t. | withdrawn | "MAPE" row is batch 32; log-cosh beats the batch-128 Baseline; `lstm_7` beats both; random 10% validation |
 | C-14 | Five agents, once and retrained, against the LSTM on 2019–2020 | Sec. 1 | n.t. | kept as a description | as C-04 |
-| C-15 | Fig. 1 (2 LSTM + 1 dense; long if p̂ ≥ p; S&P 500; both trained on 2000–2018) | Fig. 1 | n.t. | description corrected | benchmark SPY; DRL path redrawn (Fig. 2); forecast path: two dense layers, strict >, scaler fitted through 2020 (Table 1, item 13) |
+| C-15 | Fig. 1 (2 LSTM + 1 dense; long if p̂ ≥ p; S&P 500; both trained on 2000–2018) | Fig. 1 | n.t. | description corrected | benchmark SPY; DRL path redrawn (Fig. 4); forecast path: two dense layers, strict >, scaler fitted through 2020 (Table 1, item 13) |
 | C-16 | The 20 largest-capitalisation S&P 500 constituents | Sec. 3 | 2021 | description corrected | list fixed 2021-05-16, after the test window; rule applied unrecorded (Sec. 9) |
 | C-17 | They are a large share of the index's capitalisation | Sec. 3 | 2021, softened 2026 | dropped | no capitalisation data; 2021 wording "90%" |
 | C-18 | Post-2000 listings excluded | Sec. 3 | n.t. | kept | FB, GOOGL, GOOG, TSLA, V, MA, PYPL replaced |
