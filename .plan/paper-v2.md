@@ -100,6 +100,15 @@ the other claims R0 did not test (above) stay untested, and v2 says so. A0's
 readings of some of their values are post hoc and do not test them. There is
 no v3: v2 is the version P2.6 posts (Not pursued).
 
+**Data window.** v2's evidence on v1's claims rests on sessions from 2000 to
+2020. Its test window is v1's, 2019-01-02 to 2020-12-31 (505 sessions), which
+v1 and R0 scored and A0 re-reads. The survivorship-free ETF and crypto tasks,
+tested through 2025-12-31, enter at most as one paragraph of supporting
+evidence (above). Stage 2's runs on later sessions were dropped (Not
+pursued): E8, E8-B, E8-10k and E8-D on 2021-07-01 to 2025-12-31, and E8-P,
+which would have refitted the agents through a 2027 freeze and scored the
+sessions after it on the live track.
+
 **Why soon.** The bare identifier resolves to the latest version, so v1, with
 the 55.5% headline that R0 marks ✗, stays the version of record until v2
 replaces it.
