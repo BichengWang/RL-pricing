@@ -13,32 +13,33 @@ Rows 13–16 were decided on 2026-11-29; rows 19–22 are moot. Rows 17, 18 and
 | Decision | Status and the option the draft uses | Where it shows in the draft |
 | --- | --- | --- |
 | WHITEBOARD row 13, scope | decided 2026-11-29: v2 only, on existing evidence, with no new runs, as the plan words P2.6. Forward retraining and the other claims R0 did not test stay untested, and v2 says so | whole draft; "What this version changes" box; Sections 1, 7 and 11 and Appendix A mark those claims untested in this version |
-| Row 14, report id | decided 2026-11-29: `r7-wang-zhang-retest` (R7), which holds only A0: its registration, its code and its outputs. R0's verdicts, `preregistration.md` and `claims.json` untouched. P3.3's "Reports R6 and R7 from scored nominations" become R8 and R9 | Section 5 (A0's registration, `reports/r7-wang-zhang-retest/preregistration.md`); `reports/r7-wang-zhang-retest/...` paths in Appendices E and F |
+| Row 14, report id | decided 2026-11-29: `r7-wang-zhang-retest` (R7), which holds only A0: its registration, its code and its outputs. R0's verdicts, `preregistration.md` and `claims.json` untouched. P3.3's "Reports R6 and R7 from scored nominations" become R8 and R9 | Section 5 (A0's registration, `reports/r7-wang-zhang-retest/preregistration.md`); `reports/r7-wang-zhang-retest/...` paths in Appendices I and K |
 | Row 15, title | decided 2026-11-29: *Deep Reinforcement Learning for Equity Trading: Corrections and a Multi-Seed Re-Examination* | title, PDF metadata |
 | Row 16, notice | decided 2026-11-29: no further wait before the A0 registration merges under the report's id and v2 posts | the order of the steps left to the owner (`README.md`); no sentence of `main.tex` depends on it |
 | Row 17 | keep the private research notes private; cite independently checkable public evidence | manuscript and R7 |
 | Row 18 | R7 is a December exception to the monthly cap; no new fits or backtests | R7 |
 | Rows 19 to 22 | moot under row 13, which drops the runs they concern. What remains: the point-in-time universe stays open and is named as open (row 19); the forecast rule is not re-tested, its comparative claims and v1's second contribution are withdrawn, and its rows and Table 3 are kept as relabelled records (row 20); whiteboard row 8 stands as it was (row 22) | Section 9 and claim C-95 (universe); Section 8, a status paragraph (forecast rule). Since 2026-12-06 its rows and the relabelled Table 3 are kept in this file ("Forecast rule records moved from the paper") and in R7's records |
 | Row 23, still open | (b) keep cs.LG, add q-fin.TR, ask to drop cs.MA, CC BY 4.0 for v2 | metadata of the submission only (below) |
-| Row 24 | report only the registered AMZN, NVDA and basket-level cap examples; omit the other per-ticker ratios and values | Section 5 and Appendix E |
-| Row 6, still open | the seed-averaged series for tests against 1/N, the per-seed estimand as a column | Section 5; Table 14 |
-| Drafting choice | full disclosure of the 2021 run history, including the 2021 README line, without a condition | Section 2.1, Figure 2, Appendix B (Table 12) |
-| Drafting choice | v1's Table 1 replaced by a schema | Table 3 |
+| Row 24 | report only the registered AMZN, NVDA and basket-level cap examples; omit the other per-ticker ratios and values | Section 5, Appendices E and I |
+| Row 6, still open | the seed-averaged series for tests against 1/N, the per-seed estimand as a column | Section 5; Table 11 |
+| Drafting choice | full disclosure of the 2021 run history, including the 2021 README line, without a condition | Section 2.1, Figure 2, Appendix C (Table 5) |
+| Drafting choice | v1's Table 1 replaced by a schema | Table 8 |
 | Drafting choice | R0 restated as post hoc distributions with both readings of 55.51%; C-05, C-69, C-81, C-89 "withdrawn", not "refuted" | Sections 2.1, 6; Appendix A |
-| Drafting choice | the 2021 notebooks cited by commit `2c4428f` (deleted from `main` in `0feaad7`) | Sections 3, Appendix F |
+| Drafting choice | the 2021 notebooks cited by commit `2c4428f` (deleted from `main` in `0feaad7`) | Section 3, Appendices D and K |
 | Drafting choice | cite the public CS230 report linked from the 2021 README, verified against its recorded hash | Section 3 and bibliography |
-| Drafting choice | alpha in both conventions, labelled | Section 3 (metrics), Appendix C |
-| Drafting choice | one rulebook; for A0's readings, the prediction-interval rule at five seeds with the conjoint "above", the lab symbol beside | Section 5; Tables 6 and 7 |
+| Drafting choice | alpha in both conventions, labelled | Section 3 (metrics), Appendix F |
+| Drafting choice | one rulebook; for A0's readings, the prediction-interval rule at five seeds with the conjoint "above", the lab symbol beside | Section 5; Tables 12 and 13 |
 | Authorship | credit both original authors; no institutional affiliation claimed for this revision and no unsupported allocation of the v1 rewrite | author note and contributions; arXiv submission needs written guidance |
-| A0 registration, §16: D3, D4, D6, D8, D11, D12 | B as headline setup; PI rule; studentised circular block bootstrap as primary; DSR with normal moments, V = max(V, 1/T), markers 4, 21, 46; AMZN, NVDA and basket totals only for the cap; the README line in Appendix B | Sections 5 and 6; Tables 5 (cap), 12, 13, 14 |
+| A0 registration, §16: D3, D4, D6, D8, D11, D12 | B as headline setup; PI rule; studentised circular block bootstrap as primary; DSR with normal moments, V = max(V, 1/T), markers 4, 21, 46; AMZN, NVDA and basket totals only for the cap; the README line in Appendix C | Sections 5 and 6; Tables 10 (cap), 5, 6, 11 |
+| Page budget | main text (Sections 1–11) in eight pages; the full corrections table, the run history, the 2021 setup and trace, design details, R0 in full, the extended discussion and the full related work in Appendices A–K. Paragraphs shortened in the main text keep their v2 wording in the appendix: contribution, forecast rule, records, tests against 1/N, retraining | whole draft |
 
 Not relied on: the venue; no sentence of the draft depends on it.
 
 Choices made in drafting, not taken from a decision row:
 
 - The deviation cases of Lakens (2024) are taken from its abstract; the case
-  given to each deviation in Appendix D is the draft's own reading.
-- The cap's dollar value is a table (Table 5), not a figure.
+  given to each deviation in Appendix H is the draft's own reading.
+- The cap's dollar value is a table (Table 10), not a figure.
 - The [original course report](https://drive.google.com/file/d/1-ogSAAA5L0sdy1iLt8HQKwV2kcN1UuCc/view)
   is linked from the 2021 README at `2c4428f`. Its verified SHA-256 is
   `1169ac41624b1e0cf35dbdf2302c5f8aea202cadc5a88b630667243e2786f18b`.
@@ -64,16 +65,16 @@ v2.
 | Date | "June 8, 2021" | v1 posting date; original course report identified separately |
 | Abstract | DDPG headline, ranking, retraining effects, trade-off | withdrawal, drawdown erratum, instrument and costs, post hoc evidence and limits |
 | Front matter | none | "What this version changes" box; competing-interests statement naming the lab; evidence map (Figure 1) and a box of terms in Section 1 |
-| Sections | 1 Introduction, 2 Related Work, 3 Data, 4 Methods, 5 Results, 6 Conclusion | 1 Introduction, 2 Corrections, 3 Provenance, 4 Related work, 5 Design and statistics, 6 R0 post hoc, 7 Retraining (untested), 8 Forecast rule (status paragraph), 9 Universe, 10 Limitations, 11 Changes; Appendices A–F |
-| Table 1 | five raw Yahoo rows | schema (Table 3) |
-| Table 2 | processed-data sample | indicator list (Table 3) |
+| Sections | 1 Introduction, 2 Related Work, 3 Data, 4 Methods, 5 Results, 6 Conclusion | 1 Introduction, 2 Corrections, 3 Provenance, 4 Related work, 5 Design and statistics, 6 R0 post hoc, 7 Retraining (untested), 8 Forecast rule (status paragraph), 9 Universe, 10 Limitations, 11 Changes; Appendices A–K |
+| Table 1 | five raw Yahoo rows | schema (Table 8) |
+| Table 2 | processed-data sample | indicator list (Table 8) |
 | Table 3 | nine LSTM rows, bolded | relabelled record, ten rows (`lstm_8` added), no bolding; kept in this file since 2026-12-06, not in the paper; Section 8 gives its status |
-| Table 4 | twelve rows, bolded, "S&P 500" | notebook trace of the ten DRL rows, one corrected drawdown and one separate precision discrepancy (Table 2); the two LSTM rows, whose cells match, are kept in this file since 2026-12-06 |
+| Table 4 | twelve rows, bolded, "S&P 500" | notebook trace of the ten DRL rows, one corrected drawdown and one separate precision discrepancy (Table 7); the two LSTM rows, whose cells match, are kept in this file since 2026-12-06 |
 | 2021 reference portfolios | not reported | endpoint returns; no Sharpe or drawdown where daily values are unavailable |
 | Fig. 1 | overview | DRL path corrected, with the training and trading periods added (Figure 4); the forecast-rule path omitted since 2026-12-06 |
-| New tables | – | corrections (1), trace (2), schema (3), setups (4), cap (5), R0 annual return and Sharpe (6, 7), power (8), reference points (9), claim table (10), claim ledger (11, Appendix A; the 35 forecast-rule claims share one row), run history and trial ledger (12), DSR (13), tests against 1/N (14), registration status (15) |
-| New figures | – | evidence map (1), 2021 sessions against R0 B (2), provenance timeline (3), per-seed results with prediction intervals (5), Sharpe differences against 1/N (6), seed-averaged equity (7), retraining differences against two-run intervals (8), claims by status and origin (9) |
-| New equations | – | environment and metrics (1, 2), prediction interval, predictive *p* and Holm (3, 4), bootstrap test (5), detectable effect and power (6), PSR, DSR and minimum track record (7–9) |
+| New tables | – | main text: corrections in short (1). Appendices: claim table (2), claim ledger (3; the 35 forecast-rule claims share one row), corrections in full (4), run history and trial ledger (5), DSR (6), trace (7), schema (8), setups (9), cap (10), tests against 1/N (11), R0 annual return and Sharpe (12, 13), power (14), reference points (15), registration status (16) |
+| New figures | – | main text: evidence map (1), 2021 sessions against R0 B (2), provenance timeline (3), per-seed results with prediction intervals (5), Sharpe differences against 1/N and retraining differences against two-run intervals (6a, 6b). Appendices: claims by status and origin (7), seed-averaged equity (8) |
+| New equations | – | environment and metrics (1, 2), prediction interval, predictive *p* and Holm (3, 4), bootstrap test (5); in Appendix E, detectable effect and power (6), PSR, DSR and minimum track record (7–9) |
 | References | 23 | corrected and expanded, including the public 2021 course report |
 
 
@@ -136,7 +137,7 @@ n.t., not traced.
 | C-48 | Table 3, More units row | Tab. 3 | 2021 | record | `lstm_9`; cells match; `lstm_8` added |
 | C-49 | Rule: long if p̂ ≥ p | Sec. 4.1.3 | 2021 | description corrected | strict >; the 2021 report also says "higher or equal" |
 | C-50 | A leveraged variant (λ > 1) evaluated | Sec. 4.1.3 | n.t. | kept | λ = 2, daily, no borrowing cost or fees |
-| C-51 | Action a ∈ {−k, …, k} | Sec. 4.2.1 | n.t. | kept; k and its dollar value stated | k = 100; the cap's dollar value depends on the price level (cap table, Sec. 5) |
+| C-51 | Action a ∈ {−k, …, k} | Sec. 4.2.1 | n.t. | kept; k and its dollar value stated | k = 100; the cap's dollar value depends on the price level (Sec. 5; cap table, App. E) |
 | C-52 | Reward v′ − v | Sec. 4.2.1 | n.t. | kept | scaled by 10⁻⁶ |
 | C-53 | State [b, p, h, x], 14 indicators | Sec. 4.2.1 | n.t. | kept | 321 raw numbers |
 | C-54 | PPO is sample-efficient | Sec. 4.2.2 | n.t. | dropped | general and uncited |
@@ -178,7 +179,7 @@ n.t., not traced.
 | C-90 | LSTM smallest drawdown and market exposure | Sec. 6 | 2026 | withdrawn | as C-75 |
 | C-91 | TD3: strong risk-adjusted results, stable across schemes | Sec. 6 | 2026 | untested | as C-86, C-87 |
 | C-92 | Limitation: survivorship bias | Sec. 6 | 2026 | kept; understated | the list was fixed after the test window |
-| C-93 | Limitation: two-year test window | Sec. 6 | 2026 | kept | Sharpe SE about 0.69–0.71 on 505 sessions; v1's implied edges are below the detectable edge (power table, Sec. 6) |
+| C-93 | Limitation: two-year test window | Sec. 6 | 2026 | kept | Sharpe SE about 0.69–0.71 on 505 sessions; v1's implied edges are below the detectable edge (Sec. 6; power table, App. F) |
 | C-94 | Limitation: seed sensitivity, no variability reported | Sec. 6 | 2026 | kept | R0's seed sd of annual return 2.47–12.27 pp; v1's retraining differences inside two-run intervals (Sec. 7) |
 | C-95 | Future work: point-in-time universe, longer walk-forward, multiple seeds | Sec. 6 | 2026 | partly addressed | seeds: R0, post hoc; walk-forward and universe: open |
 
