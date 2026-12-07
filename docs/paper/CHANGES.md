@@ -18,11 +18,11 @@ Rows 13–16 were decided on 2026-11-29; rows 19–22 are moot. Rows 17, 18 and
 | Row 16, notice | decided 2026-11-29: no further wait before the A0 registration merges under the report's id and v2 posts | the order of the steps left to the owner (`README.md`); no sentence of `main.tex` depends on it |
 | Row 17 | keep the private research notes private; cite independently checkable public evidence | manuscript and R7 |
 | Row 18 | R7 is a December exception to the monthly cap; no new fits or backtests | R7 |
-| Rows 19 to 22 | moot under row 13, which drops the runs they concern. What remains: the point-in-time universe stays open and is named as open (row 19); the forecast rule is not re-tested, its comparative claims and v1's second contribution are withdrawn, and its rows and Table 3 are kept as relabelled records (row 20); whiteboard row 8 stands as it was (row 22) | Section 9 and claim C-95 (universe); Section 8 and Tables 2 (trace) and 10 (Table 3 relabelled) (forecast rule) |
+| Rows 19 to 22 | moot under row 13, which drops the runs they concern. What remains: the point-in-time universe stays open and is named as open (row 19); the forecast rule is not re-tested, its comparative claims and v1's second contribution are withdrawn, and its rows and Table 3 are kept as relabelled records (row 20); whiteboard row 8 stands as it was (row 22) | Section 9 and claim C-95 (universe); Section 8, a status paragraph (forecast rule). Since 2026-12-06 its rows and the relabelled Table 3 are kept in this file ("Forecast rule records moved from the paper") and in R7's records |
 | Row 23, still open | (b) keep cs.LG, add q-fin.TR, ask to drop cs.MA, CC BY 4.0 for v2 | metadata of the submission only (below) |
 | Row 24 | report only the registered AMZN, NVDA and basket-level cap examples; omit the other per-ticker ratios and values | Section 5 and Appendix E |
-| Row 6, still open | the seed-averaged series for tests against 1/N, the per-seed estimand as a column | Section 5; Table 15 |
-| Drafting choice | full disclosure of the 2021 run history, including the 2021 README line, without a condition | Section 2.1, Figure 1, Appendix B (Table 13) |
+| Row 6, still open | the seed-averaged series for tests against 1/N, the per-seed estimand as a column | Section 5; Table 14 |
+| Drafting choice | full disclosure of the 2021 run history, including the 2021 README line, without a condition | Section 2.1, Figure 1, Appendix B (Table 12) |
 | Drafting choice | v1's Table 1 replaced by a schema | Table 3 |
 | Drafting choice | R0 restated as post hoc distributions with both readings of 55.51%; C-05, C-69, C-81, C-89 "withdrawn", not "refuted" | Sections 2.1, 6; Appendix A |
 | Drafting choice | the 2021 notebooks cited by commit `2c4428f` (deleted from `main` in `0feaad7`) | Sections 3, Appendix F |
@@ -30,7 +30,7 @@ Rows 13–16 were decided on 2026-11-29; rows 19–22 are moot. Rows 17, 18 and
 | Drafting choice | alpha in both conventions, labelled | Section 3 (metrics), Appendix C |
 | Drafting choice | one rulebook; for A0's readings, the prediction-interval rule at five seeds with the conjoint "above", the lab symbol beside | Section 5; Tables 6 and 7 |
 | Authorship | credit both original authors; no institutional affiliation claimed for this revision and no unsupported allocation of the v1 rewrite | author note and contributions; arXiv submission needs written guidance |
-| A0 registration, §16: D3, D4, D6, D8, D11, D12 | B as headline setup; PI rule; studentised circular block bootstrap as primary; DSR with normal moments, V = max(V, 1/T), markers 4, 21, 46; AMZN, NVDA and basket totals only for the cap; the README line in Appendix B | Sections 5 and 6; Tables 5 (cap), 13, 14, 15 |
+| A0 registration, §16: D3, D4, D6, D8, D11, D12 | B as headline setup; PI rule; studentised circular block bootstrap as primary; DSR with normal moments, V = max(V, 1/T), markers 4, 21, 46; AMZN, NVDA and basket totals only for the cap; the README line in Appendix B | Sections 5 and 6; Tables 5 (cap), 12, 13, 14 |
 
 Not relied on: the venue; no sentence of the draft depends on it.
 
@@ -64,14 +64,14 @@ v2.
 | Date | "June 8, 2021" | v1 posting date; original course report identified separately |
 | Abstract | DDPG headline, ranking, retraining effects, trade-off | withdrawal, drawdown erratum, instrument and costs, post hoc evidence and limits |
 | Front matter | none | "What this version changes" box; competing-interests statement naming the lab |
-| Sections | 1 Introduction, 2 Related Work, 3 Data, 4 Methods, 5 Results, 6 Conclusion | 1 Introduction, 2 Corrections, 3 Provenance, 4 Related work, 5 Design and statistics, 6 R0 post hoc, 7 Retraining (untested), 8 Forecast rule, 9 Universe, 10 Limitations, 11 Changes; Appendices A–F |
+| Sections | 1 Introduction, 2 Related Work, 3 Data, 4 Methods, 5 Results, 6 Conclusion | 1 Introduction, 2 Corrections, 3 Provenance, 4 Related work, 5 Design and statistics, 6 R0 post hoc, 7 Retraining (untested), 8 Forecast rule (status paragraph), 9 Universe, 10 Limitations, 11 Changes; Appendices A–F |
 | Table 1 | five raw Yahoo rows | schema (Table 3) |
 | Table 2 | processed-data sample | indicator list (Table 3) |
-| Table 3 | nine LSTM rows, bolded | relabelled record, ten rows (`lstm_8` added), no bolding (Table 10) |
-| Table 4 | twelve rows, bolded, "S&P 500" | notebook trace, one corrected drawdown and one separate precision discrepancy (Table 2) |
+| Table 3 | nine LSTM rows, bolded | relabelled record, ten rows (`lstm_8` added), no bolding; kept in this file since 2026-12-06, not in the paper; Section 8 gives its status |
+| Table 4 | twelve rows, bolded, "S&P 500" | notebook trace of the ten DRL rows, one corrected drawdown and one separate precision discrepancy (Table 2); the two LSTM rows, whose cells match, are kept in this file since 2026-12-06 |
 | 2021 reference portfolios | not reported | endpoint returns; no Sharpe or drawdown where daily values are unavailable |
-| Fig. 1 | overview | corrected (Figure 2) |
-| New tables | – | corrections (1), trace (2), schema (3), setups (4), cap (5), R0 annual return and Sharpe (6, 7), power (8), reference points (9), claim table (11), claim ledger (12, Appendix A), run history and trial ledger (13), DSR (14), tests against 1/N (15), registration status (16) |
+| Fig. 1 | overview | DRL path corrected (Figure 2); the forecast-rule path omitted since 2026-12-06 |
+| New tables | – | corrections (1), trace (2), schema (3), setups (4), cap (5), R0 annual return and Sharpe (6, 7), power (8), reference points (9), claim table (10), claim ledger (11, Appendix A; the 35 forecast-rule claims share one row), run history and trial ledger (12), DSR (13), tests against 1/N (14), registration status (15) |
 | New figures | – | 2021 sessions against R0 B (1), per-seed results (3), seed-averaged equity (4) |
 | References | 23 | corrected and expanded, including the public 2021 course report |
 
@@ -99,7 +99,7 @@ n.t., not traced.
 | C-12 | Constructed dataset with indicators and log scaling | Sec. 1 | n.t. | description corrected | as C-02; the vendor rows are not redistributed |
 | C-13 | MAPE gives the lowest validation error | Sec. 1 | n.t. | withdrawn | "MAPE" row is batch 32; log-cosh beats the batch-128 Baseline; `lstm_7` beats both; random 10% validation |
 | C-14 | Five agents, once and retrained, against the LSTM on 2019–2020 | Sec. 1 | n.t. | kept as a description | as C-04 |
-| C-15 | Fig. 1 (2 LSTM + 1 dense; long if p̂ ≥ p; S&P 500; both trained on 2000–2018) | Fig. 1 | n.t. | description corrected | two dense layers; strict >; SPY; scaler fitted through 2020 (Fig. 2) |
+| C-15 | Fig. 1 (2 LSTM + 1 dense; long if p̂ ≥ p; S&P 500; both trained on 2000–2018) | Fig. 1 | n.t. | description corrected | benchmark SPY; DRL path redrawn (Fig. 2); forecast path: two dense layers, strict >, scaler fitted through 2020 (Table 1, item 13) |
 | C-16 | The 20 largest-capitalisation S&P 500 constituents | Sec. 3 | 2021 | description corrected | list fixed 2021-05-16, after the test window; rule applied unrecorded (Sec. 9) |
 | C-17 | They are a large share of the index's capitalisation | Sec. 3 | 2021, softened 2026 | dropped | no capitalisation data; 2021 wording "90%" |
 | C-18 | Post-2000 listings excluded | Sec. 3 | n.t. | kept | FB, GOOGL, GOOG, TSLA, V, MA, PYPL replaced |
@@ -123,7 +123,7 @@ n.t., not traced.
 | C-36 | Dropout added cost without improving metrics | Sec. 4.1.2 | n.t. | reworded | worse on all seven metrics; no cost recorded |
 | C-37 | Training on all stocks works (Baseline against Single ticker) | Sec. 4.1.2 | n.t. | reworded | Single is SPY only; "all" is 21 tickers including SPY; validation sets differ |
 | C-38 | Optional per-stock fine-tuning | Sec. 4.1.2 | n.t. | dropped | commented out, never run |
-| C-39 | Table 3 caption | Tab. 3 | 2026 | relabelled | row definitions added; "MAPE" is batch 32 (Table 3 relabelled) |
+| C-39 | Table 3 caption | Tab. 3 | 2026 | relabelled | row definitions added; "MAPE" is batch 32 (Table 3 relabelled, in "Forecast rule records moved from the paper" below) |
 | C-40 | Table 3, Baseline row | Tab. 3 | 2021 | record | `lstm_0`; cells match |
 | C-41 | Table 3, Dropout row | Tab. 3 | 2021 | record | `lstm_1`; cells match |
 | C-42 | Table 3, MSE row | Tab. 3 | 2021 | record | `lstm_2`; cells match |
@@ -207,6 +207,86 @@ read "withdrawn (obtained after earlier configurations were scored on the test
 window; not reached under R0's settings)"; the drawdown erratum (C-70) reads
 "corrected"; every retraining claim reads "untested", except C-85, which is
 withdrawn.
+
+## Forecast rule records moved from the paper
+
+2026-12-06: the LSTM material was reduced to a status paragraph (Section 8)
+and moved to this file and R7's records
+([`v1_cells.json`](../../reports/r7-wang-zhang-retest/evidence/a0/v1_cells.json)
+for v1's printed cells,
+[`history.json`](../../reports/r7-wang-zhang-retest/evidence/a0/history.json)
+for the stored values); no claim status changed.
+
+**The rule.** The forecaster was trained on 21 tickers (the 20 stocks and
+SPY) and traded SPY alone: long SPY for the next session if the predicted
+price was strictly above the current one, otherwise in cash, at leverage
+λ = 1 and λ = 2, with no fees and no financing cost, over 504 sessions
+(2020-12-31 is excluded). Its inputs were 12 price columns, logged, then
+min–max scaled to [0.2, 0.8] per ticker on 2000–2020, test years included.
+The network was LSTM(256) → LSTM(256) → Dense(32) → Dense(1) (Hochreiter and
+Schmidhuber, 1997, *Neural Computation* 9(8):1735–1780,
+doi:10.1162/neco.1997.9.8.1735), trained with Adam for 20 epochs on 90-day
+windows; the traded model used the MAPE loss at batch 32. v1 cited Moghar and
+Hamiche (2020, *Procedia Computer Science* 170:1168–1173,
+doi:10.1016/j.procs.2020.03.049) for LSTM design in stock prediction; its
+forecaster followed a public notebook (F. Sayah, "Stock Market Analysis +
+Prediction using LSTM", Kaggle notebook,
+<https://www.kaggle.com/faressayah/stock-market-analysis-prediction-using-lstm>,
+accessed 2026-11-29). Source: `git show e2c342b:LSTM_prediction.ipynb`.
+
+**What is withdrawn.** The comparative claims are withdrawn as confounded:
+the LSTM rows hold SPY part of the time without fees, while the agents trade
+20 stocks at 0.1% a side. That covers the trade-off of v1's abstract, "the
+smallest maximum drawdown" and "the lowest beta", "the lowest annual return",
+the mid-range Sharpe, and "second only to DDPG". That leverage doubles annual
+return, drawdown, alpha and beta while leaving the Sharpe ratio unchanged
+holds mechanically for daily 2× leverage at a zero rate with no financing
+cost; the drawdown doubles exactly because the worst drawdown lasted one
+session. The rule is not re-tested.
+
+**v1's Table 4, the two LSTM rows, relabelled.** Printed by v1 and stored in
+cells 69–70 at `e2c342b`. Alpha is compounded and beta is a regression slope,
+both against SPY at a zero rate. All 12 cells match at v1's printed precision.
+
+| Row | Annual | Cumulative | Sharpe | Max drawdown | Alpha | Beta |
+| --- | --- | --- | --- | --- | --- | --- |
+| LSTM rule on SPY, no fees, λ = 1 | 16.99% | 36.85% | 1.19 | −9.57% | 0.09 | 0.31 |
+| stored | 16.985% | 36.854% | 1.19 | −9.568% | 0.09 | 0.31 |
+| LSTM rule on SPY, no fees, λ = 2 | 34.25% | 80.22% | 1.19 | −19.14% | 0.20 | 0.61 |
+| stored | 34.245% | 80.216% | 1.19 | −19.135% | 0.20 | 0.61 |
+
+**v1's Table 3, relabelled.** Training and validation metrics of ten LSTM
+configurations (one search, 20 epochs). Every configuration differs from
+`lstm_0` only as stated. Metrics on scaled log prices; MSE columns ×10⁻⁶.
+"Loss" is the training objective's value. Source: `ret_df`, cell 48 at
+`e2c342b`; all 63 of v1's printed cells are equal. `lstm_8`'s row, omitted
+from v1, is read from the same cell (configuration 256/256/64, MAPE,
+batch 128); R7's `history.json` lists it as unmapped.
+
+| Id | Configuration (v1 label) | Loss | MAE | MAPE | MSE | MAE val | MAPE val | MSE val |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `lstm_0` | 256/256/32, MAPE, batch 128 (Baseline) | 1.052367 | 0.004578 | 1.052367 | 38 | 0.004099 | 0.972073 | 32 |
+| `lstm_1` | dropout 0.2 (Dropout) | 2.371855 | 0.011330 | 2.371855 | 271 | 0.007442 | 1.535101 | 95 |
+| `lstm_2` | MSE loss (MSE) | 0.000336 | 0.006153 | 1.412530 | 336 | 0.004355 | 1.036787 | 38 |
+| `lstm_3` | Huber loss (Huber) | 0.000098 | 0.005407 | 1.253396 | 196 | 0.004077 | 0.974119 | 35 |
+| `lstm_4` | log-cosh loss (Log-cosh) | 0.000066 | 0.005286 | 1.226172 | 133 | 0.003798 | 0.898953 | 29 |
+| `lstm_5` | batch 32 ("MAPE"; traded) | 0.935923 | 0.004015 | 0.935923 | 31 | 0.003789 | 0.888290 | 29 |
+| `lstm_6` | SPY only (Single ticker) | 2.464035 | 0.010135 | 2.464035 | 172 | 0.010011 | 2.582896 | 145 |
+| `lstm_7` | 128/128/32 (Fewer units) | 0.995828 | 0.004298 | 0.995828 | 35 | 0.003565 | 0.856291 | 27 |
+| `lstm_8` | 256/256/64 (omitted in v1) | 1.039690 | 0.004502 | 1.039690 | 37 | 0.003783 | 0.895130 | 28 |
+| `lstm_9` | 512/512/64 (More units) | 1.074033 | 0.004663 | 1.074033 | 39 | 0.005058 | 1.143134 | 44 |
+
+Its values are validation metrics on a random 10% of shuffled, overlapping
+windows, not later data, averaged over the last three epochs. The "MAPE" row
+is the MAPE-loss model at batch 32; the "Baseline" row is the same loss at
+batch 128. At batch 128, log-cosh beats the Baseline on all three validation
+metrics, and "Fewer units" beats both. v1's second contribution, that a MAPE
+loss gives the lowest validation error, is withdrawn. MSLE, which v1 says was
+compared, appears only in earlier searches.
+
+**How the traded model was chosen.** At least 42 LSTM configurations were
+printed in four searches. Only the last search's `lstm_5` was backtested; it
+was chosen on training MAPE ("lstm_5 performance well in training list").
 
 ## Evidence and reproduction
 
