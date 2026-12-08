@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "protocol_version": "2",
+  "code": {
+    "package_version": "2.0.0",
+    "git_commit": "ac3cf329a8868cff4b67c4df49652b7aab3ee7b7",
+    "code_sha256": "923284ca293769e3ec335b64568fd532a88d37ab9789494cb813f36752b4c634"
+  },
+  "policy_sha256": "21749b1c4f028caa319fca1031a553e81c424f8b703b3c9b179308dbe89080f2",
+  "submission": "ledger-canary",
+  "task": "us-aapl",
+  "decision_date": "2026-12-07",
+  "weights": null,
+  "hold": true,
+  "reason": null,
+  "cost_usd": 0.0,
+  "reserved_cost_usd": 0.0,
+  "inputs": {
+    "cost_basis": "reservation",
+    "policy": "rl.bench.policies.baselines:EqualWeightBuyHold",
+    "params": {}
+  },
+  "data_sha256": "032477ca838f0dc026767bbfcce1101980147f3f9788cfbb9bc6ceafabb7d455",
+  "run": {
+    "repository": "BichengWang/RL-pricing",
+    "run_id": "47985368589",
+    "run_attempt": "1",
+    "workflow": "BichengWang/RL-pricing/.github/workflows/ledger.yml@refs/heads/main",
+    "started_at": "2026-12-08T04:18:21+00:00"
+  },
+  "created_at": "2026-12-08T04:18:21+00:00",
+  "decision_sha256": "d19813c4a66fc2954964be544221552caeef2797637e6ec950aa240a028a6fa6"
+}
