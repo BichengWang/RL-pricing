@@ -50,6 +50,19 @@ Row 23 is open and is needed before the arXiv inquiry.
 | --- | --- | --- | --- |
 | 23 | **arXiv metadata at v2.** Change the cross-lists and the licence? | v1's primary category is cs.LG, cross-listed to cs.AI, cs.CE and cs.MA. arXiv's help pages do not say whether a replacement can drop a cross-list or whether a q-fin cross-list needs an endorsement; that question goes to arXiv support by 2026-12-04. Each version carries its own licence | (a) keep v1's categories and licence; (b) keep cs.LG, add q-fin.TR, ask to drop cs.MA, and give v2 CC BY 4.0. Recommended: (b) |
 
+## New RL algorithms (P2.9)
+
+Planning choices from the P2.9 proposal
+([`.plan/new-rl-algorithms.md`](.plan/new-rl-algorithms.md)). Needed by
+2027-01-08, before the registration.
+
+| # | Question | What was found | Options |
+| --- | --- | --- | --- |
+| 25 | **Form.** A new paper that builds on v2, or a v3 of arXiv:2609.31870? | The 2026-11-29 decision says v2 has no runs and no v3. v2 is a correction of one paper and still waits for arXiv's answer on its byline; this study is new runs on a new question | (a) a separate paper that cites v2; (b) v3, which reopens that decision. Recommended: (a) |
+| 26 | **Report id and slot.** Does it take R8? | P3.3 holds R8 and R9 (2027-04-15 and 05-15) for scored nominations. The one outside claim it re-tests, FRPO's shared price path, scores about 3.1 on the [`targets.md`](.plan/targets.md) rubric, below both R4 candidates (3.55 and 3.45), so it would not win a slot as a target alone | (a) R8 on 2027-04-15, and the nominations become R9 and R10; (b) a paper with its own registration folder, outside the monthly reports. Recommended: (a) |
+| 27 | **Authors of the new paper.** | v2 is proposed with a sole author; [`CITATION.cff`](CITATION.cff) lists three for the package | Settle before the registration: it and the draft to FRPO's authors both carry a byline |
+| 28 | **Data and compute.** Approve the Ken French industry series and a cap of 30 CPU-hours on the laptop? | The library allows summary statistics, charts and figures and forbids redistribution "in any form". It is free and starts in 1926, so it needs no purchase. The estimate is 20 CPU-hours | (a) approve both; (b) approve the compute and drop the industry panel, which leaves the real-return test on windows already scored by 45 learned entries. Recommended: (a) |
+
 ## Smaller notes
 
 - The `rl/bench/tasks.py` docstring still says the `paper-2021` universe "was chosen in 2021 by market capitalisation", which R0's correction of 2026-11-29 ("the universe") answers: the list was fixed in May 2021, after the test window, by a rule the 2021 records do not settle. #163 corrected the docstring and the next PR restored its bytes, because every submission's `code_sha256` covers `tasks.py`: even a docstring edit changes the code identity of all 37 submissions, `tradingagents` (R3) and `llm-portfolio` (R6) included. Fix it with the next intended change to `tasks.py`.

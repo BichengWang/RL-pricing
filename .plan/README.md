@@ -17,6 +17,7 @@ Bicheng Wang. This directory is the source of truth for direction; change
 | [`phase-3-authority.md`](phase-3-authority.md) | 2027-04-01 → 2027-06-30: lab paper, paid audit pilot, community nominations |
 | [`v2.md`](v2.md) | v2.0.0: integrity core, point-in-time information, modern RL suite, FinRL-DeepSeek re-test (R5), live LLM portfolio agent |
 | [`paper-v2.md`](paper-v2.md) | P2.6 plan (decided 2026-11-29): arXiv v2 of Wang & Zhang 2609.31870 on existing evidence, A0 as report R7, gates, timeline |
+| [`new-rl-algorithms.md`](new-rl-algorithms.md) | P2.9 proposal (2026-12-22): GRPO, GSPO and the computed gradient against PPO, a new study on top of arXiv v2 |
 
 ## Identity
 
