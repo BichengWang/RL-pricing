@@ -16,14 +16,14 @@ Pairs with a higher Sharpe ratio than 1/N at each fee, out of all pairs in the g
 
 | Fee per side | SB3 RL and LSTM | Other learned | Rule-based |
 | --- | --- | --- | --- |
-| as charged (5 bp or 10 bp) | 0 of 27 (0) | 4 of 12 (2) | 4 of 15 (1) |
-| 0 bp | 17 of 27 (3) | 8 of 12 (3) | 5 of 15 (1) |
-| 1 bp | 11 of 27 (1) | 8 of 12 (2) | 5 of 15 (1) |
-| 2 bp | 6 of 27 (0) | 6 of 12 (2) | 4 of 15 (1) |
-| 5 bp | 4 of 27 (0) | 4 of 12 (2) | 4 of 15 (1) |
-| 10 bp | 0 of 27 (0) | 3 of 12 (2) | 4 of 15 (1) |
-| 25 bp | 0 of 27 (0) | 3 of 12 (2) | 4 of 15 (1) |
-| 50 bp | 0 of 27 (0) | 2 of 12 (1) | 3 of 15 (1) |
+| as charged (5 bp or 10 bp) | 0 of 27 (0) | 5 of 14 (2) | 4 of 15 (1) |
+| 0 bp | 17 of 27 (3) | 9 of 14 (3) | 5 of 15 (1) |
+| 1 bp | 11 of 27 (1) | 9 of 14 (2) | 5 of 15 (1) |
+| 2 bp | 6 of 27 (0) | 7 of 14 (2) | 4 of 15 (1) |
+| 5 bp | 4 of 27 (0) | 5 of 14 (2) | 4 of 15 (1) |
+| 10 bp | 0 of 27 (0) | 3 of 14 (2) | 4 of 15 (1) |
+| 25 bp | 0 of 27 (0) | 3 of 14 (2) | 4 of 15 (1) |
+| 50 bp | 0 of 27 (0) | 2 of 14 (1) | 3 of 15 (1) |
 
 **Re-evaluations (survivorship-biased, not ranked)**: `paper-2021`
 
@@ -38,7 +38,7 @@ Pairs with a higher Sharpe ratio than 1/N at each fee, out of all pairs in the g
 | 25 bp | 0 of 6 (0) | 1 of 5 (0) |
 | 50 bp | 0 of 6 (0) | 1 of 5 (0) |
 
-Groups: *SB3 RL and LSTM*: A2C, CVaR-PPO, DDPG, LSTM forecast, PPO, PPO (tuned), SAC, SAC (tuned), TD3; *Other learned*: Behaviour cloning, CQL, Decision Transformer, IQL; *Rule-based*: 1/N monthly rebalance, Inverse volatility, Minimum variance, Momentum (top 3), Trend following (200d SMA). Constant-return entries (cash) have no Sharpe ratio and are left out.
+Groups: *SB3 RL and LSTM*: A2C, CVaR-PPO, DDPG, LSTM forecast, PPO, PPO (tuned), SAC, SAC (tuned), TD3; *Other learned*: Behaviour cloning, Breadth Budget, CQL, Decision Transformer, IQL; *Rule-based*: 1/N monthly rebalance, Inverse volatility, Minimum variance, Momentum (top 3), Trend following (200d SMA). Constant-return entries (cash) have no Sharpe ratio and are left out.
 
 ## By task
 
@@ -78,6 +78,7 @@ Fee columns give ΔSharpe vs 1/N (one-sided p) at that fee; the ◆ row gives 1/
 | Strategy | Kind | Turnover/yr | 0 bp | 1 bp | 2 bp | 5 bp (charged) | 10 bp | 25 bp | 50 bp | Break-even |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **1/N buy and hold** ◆ | baseline | 0.1× | 0.73 | 0.73 | 0.73 | 0.73 | 0.73 | 0.73 | 0.72 | – |
+| Breadth Budget | other | 2.5× | +0.02 (p=0.415) | +0.02 (p=0.421) | +0.02 (p=0.430) | +0.01 (p=0.462) | -0.00 (p=0.512) | -0.05 (p=0.645) | -0.11 (p=0.836) | 8.3 bp |
 | Momentum (top 3) | baseline | 5.0× | +0.00 (p=0.483) | +0.00 (p=0.488) | -0.00 (p=0.495) | -0.01 (p=0.506) | -0.03 (p=0.526) | -0.08 (p=0.606) | -0.16 (p=0.725) | 1.4 bp |
 | Behaviour cloning | rl | 15.3× | +0.05 (p=0.262) | +0.04 (p=0.322) | +0.02 (p=0.388) | -0.02 (p=0.600) | -0.10 (p=0.859) | -0.32 (p=1.000) | -0.70 (p=1.000) | 3.5 bp |
 | IQL | rl | 12.3× | +0.02 (p=0.404) | +0.01 (p=0.468) | -0.00 (p=0.532) | -0.04 (p=0.714) | -0.10 (p=0.920) | -0.27 (p=1.000) | -0.56 (p=1.000) | 1.9 bp |
@@ -112,6 +113,7 @@ Fee columns give ΔSharpe vs 1/N (one-sided p) at that fee; the ◆ row gives 1/
 | Inverse volatility | baseline | 0.8× | -0.01 (p=0.645) | -0.01 (p=0.649) | -0.01 (p=0.653) | -0.02 (p=0.664) | -0.02 (p=0.682) | -0.02 (p=0.734) | -0.03 (p=0.802) | never |
 | Momentum (top 3) | baseline | 5.7× | -0.00 (p=0.485) | -0.01 (p=0.493) | -0.01 (p=0.500) | -0.02 (p=0.522) | -0.03 (p=0.559) | -0.07 (p=0.667) | -0.15 (p=0.808) | never |
 | IQL | rl | 12.8× | +0.01 (p=0.391) | +0.00 (p=0.461) | -0.00 (p=0.527) | -0.03 (p=0.701) | -0.07 (p=0.900) | -0.18 (p=1.000) | -0.38 (p=1.000) | 1.6 bp |
+| Breadth Budget | other | 2.5× | -0.02 (p=0.568) | -0.03 (p=0.576) | -0.03 (p=0.583) | -0.03 (p=0.611) | -0.04 (p=0.648) | -0.07 (p=0.751) | -0.11 (p=0.872) | never |
 | SAC (tuned) | rl | 15.0× | +0.01 (p=0.430) | -0.00 (p=0.511) | -0.01 (p=0.604) | -0.04 (p=0.823) | -0.08 (p=0.983) | -0.22 (p=1.000) | -0.44 (p=1.000) | 1.0 bp |
 | CVaR-PPO | rl | 23.1× | +0.02 (p=0.308) | +0.01 (p=0.441) | -0.01 (p=0.588) | -0.05 (p=0.904) | -0.12 (p=0.998) | -0.32 (p=1.000) | -0.67 (p=1.000) | 1.5 bp |
 | PPO (tuned) | rl | 28.1× | +0.02 (p=0.339) | +0.00 (p=0.500) | -0.02 (p=0.656) | -0.07 (p=0.958) | -0.15 (p=0.999) | -0.40 (p=1.000) | -0.82 (p=1.000) | 1.1 bp |

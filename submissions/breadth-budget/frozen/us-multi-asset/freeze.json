@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "protocol_version": "2",
+  "code": {
+    "package_version": "2.0.0",
+    "git_commit": "8f30761bcfd52aa3043e97f1f151bdcb79a302c0",
+    "code_sha256": "3a2fde7bb67e45c47911c61d99cd1686feb150757cc613070cb1d9c7d5ed6214"
+  },
+  "cohort": 1,
+  "submission_sha256": "45be305316dca2abe5ab70e0a8910ea0e0ca7d03efa74f1fc74dc30ab503b353",
+  "task": "us-multi-asset",
+  "submission": "breadth-budget",
+  "policy": "policy.py:BreadthBudget",
+  "params": {},
+  "fitted_through": "2026-12-21",
+  "validation_start": "2023-12-21",
+  "frozen_at": "2026-12-23T02:42:03+00:00",
+  "seeds": [
+    0
+  ],
+  "data_sha256": "68036fce1b8ef6d6672f14c2ee4d8ee8895f9616ec113226dee4a19db9cccdb8",
+  "commit": "8f30761bcfd52aa3043e97f1f151bdcb79a302c0",
+  "artifacts": {}
+}

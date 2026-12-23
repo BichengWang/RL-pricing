@@ -23,6 +23,14 @@
     "published_at": "2026-11-02T20:00:58+00:00",
     "freeze_sha256": "a640a1f36187f3c6a0ab447e0cbda422c6638f57ea407591a2a582d051d4a9f6"
   },
+  "breadth-budget/us-multi-asset": {
+    "published_at": "2026-12-23T02:42:04+00:00",
+    "freeze_sha256": "758ee23fdcea13bb25d1bff8b51c6f31899db86912b94eed6eb1d3df12c75699"
+  },
+  "breadth-budget/us-sectors": {
+    "published_at": "2026-12-23T02:42:04+00:00",
+    "freeze_sha256": "ccc027ea8c9e53932886c80fd07140ec246b410906b74c4f2a88c36e7b801531"
+  },
   "cash/crypto-majors": {
     "published_at": "2026-10-14T17:10:18+00:00",
     "freeze_sha256": "13a82c013a47c156314bcbb699d8d0ade88e90cf3e5e86bf1eeede5074f5313c"

@@ -26,8 +26,8 @@
        "significant": 0
       },
       "Other learned": {
-       "entries": 12,
-       "ahead": 4,
+       "entries": 14,
+       "ahead": 5,
        "significant": 2
       },
       "Rule-based": {
@@ -46,8 +46,8 @@
        "significant": 3
       },
       "Other learned": {
-       "entries": 12,
-       "ahead": 8,
+       "entries": 14,
+       "ahead": 9,
        "significant": 3
       },
       "Rule-based": {
@@ -66,8 +66,8 @@
        "significant": 1
       },
       "Other learned": {
-       "entries": 12,
-       "ahead": 8,
+       "entries": 14,
+       "ahead": 9,
        "significant": 2
       },
       "Rule-based": {
@@ -86,8 +86,8 @@
        "significant": 0
       },
       "Other learned": {
-       "entries": 12,
-       "ahead": 6,
+       "entries": 14,
+       "ahead": 7,
        "significant": 2
       },
       "Rule-based": {
@@ -106,8 +106,8 @@
        "significant": 0
       },
       "Other learned": {
-       "entries": 12,
-       "ahead": 4,
+       "entries": 14,
+       "ahead": 5,
        "significant": 2
       },
       "Rule-based": {
@@ -126,7 +126,7 @@
        "significant": 0
       },
       "Other learned": {
-       "entries": 12,
+       "entries": 14,
        "ahead": 3,
        "significant": 2
       },
@@ -146,7 +146,7 @@
        "significant": 0
       },
       "Other learned": {
-       "entries": 12,
+       "entries": 14,
        "ahead": 3,
        "significant": 2
       },
@@ -166,7 +166,7 @@
        "significant": 0
       },
       "Other learned": {
-       "entries": 12,
+       "entries": 14,
        "ahead": 2,
        "significant": 1
       },
@@ -1100,6 +1100,42 @@
     ]
    },
    "entries": [
+    {
+     "id": "breadth-budget",
+     "name": "Breadth Budget",
+     "kind": "other",
+     "group": "Other learned",
+     "seeds": 1,
+     "turnover": 2.5372,
+     "sharpe": [
+      0.752,
+      0.7492,
+      0.7464,
+      0.7379,
+      0.7239,
+      0.6816,
+      0.6112
+     ],
+     "delta_sharpe": [
+      0.0227,
+      0.0199,
+      0.0172,
+      0.0091,
+      -0.0045,
+      -0.0453,
+      -0.1132
+     ],
+     "p_value": [
+      0.4153,
+      0.4213,
+      0.4303,
+      0.4623,
+      0.5122,
+      0.6447,
+      0.8361
+     ],
+     "break_even_bp": 8.3401
+    },
     {
      "id": "momentum",
      "name": "Momentum (top 3)",
@@ -2070,6 +2106,42 @@
       1.0
      ],
      "break_even_bp": 1.6072
+    },
+    {
+     "id": "breadth-budget",
+     "name": "Breadth Budget",
+     "kind": "other",
+     "group": "Other learned",
+     "seeds": 1,
+     "turnover": 2.5277,
+     "sharpe": [
+      0.6595,
+      0.6578,
+      0.656,
+      0.6509,
+      0.6423,
+      0.6165,
+      0.5736
+     ],
+     "delta_sharpe": [
+      -0.0246,
+      -0.0262,
+      -0.0279,
+      -0.0328,
+      -0.0411,
+      -0.0658,
+      -0.1071
+     ],
+     "p_value": [
+      0.5682,
+      0.5757,
+      0.5827,
+      0.6112,
+      0.6477,
+      0.7511,
+      0.8716
+     ],
+     "break_even_bp": null
     },
     {
      "id": "sac-tuned",

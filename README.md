@@ -190,10 +190,10 @@ how many you tried.
 | historical | `crypto-majors` | 2 | Decision Transformer | 1.25 ± 0.20 | 410.4% | 68.9% | -33.9% | +0.59 (p=0.002) | 0.89 |
 | historical | `crypto-majors` | 3 | CQL | 1.21 ± 0.09 | 297.8% | 58.1% | -34.1% | +0.44 (p=0.022) | 0.82 |
 | historical | `crypto-majors` | 7 | **1/N buy and hold** ◆ | 0.78 | 134.0% | 32.7% | -44.5% | – | 0.91 |
-| historical | `us-multi-asset` | 1 | **1/N buy and hold** ◆ | 0.73 | 96.8% | 8.9% | -26.6% | – | 0.98 |
-| historical | `us-multi-asset` | 2 | Momentum (top 3) | 0.72 | 112.1% | 9.9% | -23.7% | -0.01 (p=0.506) | 0.98 |
-| historical | `us-multi-asset` | 3 | 1/N monthly rebalance | 0.69 | 84.7% | 8.0% | -25.8% | -0.04 (p=0.827) | 0.97 |
-| historical | `us-multi-asset` | 4 | IQL | 0.68 ± 0.07 | 69.8% | 6.8% | -23.3% | -0.04 (p=0.714) | 0.77 |
+| historical | `us-multi-asset` | 1 | Breadth Budget | 0.74 | 64.8% | 6.5% | -19.2% | +0.01 (p=0.462) | 0.98 |
+| historical | `us-multi-asset` | 2 | **1/N buy and hold** ◆ | 0.73 | 96.8% | 8.9% | -26.6% | – | 0.98 |
+| historical | `us-multi-asset` | 3 | Momentum (top 3) | 0.72 | 112.1% | 9.9% | -23.7% | -0.01 (p=0.506) | 0.98 |
+| historical | `us-multi-asset` | 5 | IQL | 0.68 ± 0.07 | 69.8% | 6.8% | -23.3% | -0.04 (p=0.714) | 0.77 |
 | historical | `us-sectors` | 1 | 1/N monthly rebalance | 0.69 | 140.9% | 11.6% | -36.7% | +0.01 (p=0.449) | 0.97 |
 | historical | `us-sectors` | 2 | **1/N buy and hold** ◆ | 0.68 | 138.5% | 11.5% | -35.5% | – | 0.97 |
 | historical | `us-sectors` | 3 | A2C | 0.67 ± 0.01 | 119.0% | 10.3% | -34.3% | -0.01 (p=0.650) | 0.97 |
