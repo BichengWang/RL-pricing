@@ -1,0 +1,9 @@
+{
+  "name": "Breadth Budget",
+  "kind": "other",
+  "policy": "policy.py:BreadthBudget",
+  "tasks": ["synthetic", "us-sectors", "us-multi-asset"],
+  "trials": 1,
+  "authors": ["DeltaWeave"],
+  "description": "Deterministic multi-horizon trend with positive-correlation breadth, robust risk scaling and a cash-aware turnover band. Designed, written and tested by OpenAI Codex. No LLM used for fitting or prediction."
+}
