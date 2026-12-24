@@ -1,0 +1,40 @@
+runs.py mlp 4025 0.1 0 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 4025 0 0 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 4025 0.05 0 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 16000 0.1 0 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py mlp 64000 0.1 0 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py mlp 4025 0.1 1 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 4025 0 1 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 4025 0.05 1 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 16000 0.1 1 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py mlp 64000 0.1 1 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py mlp 4025 0.1 2 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 4025 0 2 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 4025 0.05 2 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py mlp 16000 0.1 2 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py mlp 64000 0.1 2 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py shared 4025 0.1 0 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 4025 0 0 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 4025 0.05 0 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 16000 0.1 0 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py shared 64000 0.1 0 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py shared 4025 0.1 1 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 4025 0 1 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 4025 0.05 1 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 16000 0.1 1 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py shared 64000 0.1 1 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py shared 4025 0.1 2 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 4025 0 2 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 4025 0.05 2 2 runs.jsonl rule,ppo,pooled,rloo,grpo,gspo,rtg,path,path_mean
+runs.py shared 16000 0.1 2 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py shared 64000 0.1 2 2 runs.jsonl ppo,grpo,rtg,path,path_mean
+runs.py mlp 4025 0 0 20 runs10x.jsonl ppo,grpo,rtg
+runs.py mlp 4025 0.1 0 20 runs10x.jsonl ppo,grpo,rtg
+runs.py shared 4025 0 0 20 runs10x.jsonl ppo,grpo,rtg
+runs.py shared 4025 0.1 0 20 runs10x.jsonl ppo,grpo,rtg
+p7_sb3.py 0.1 0 4025
+p7_sb3.py 0.1 1 4025
+p7_sb3.py 0.1 2 4025
+p7_sb3.py 0.1 0 16000
+p7_sb3.py 0.1 1 16000
+p7_sb3.py 0.1 2 16000

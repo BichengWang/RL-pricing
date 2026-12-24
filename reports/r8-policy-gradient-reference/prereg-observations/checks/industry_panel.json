@@ -1,0 +1,40 @@
+{
+ "sessions": 8281,
+ "first": "1926-07-01",
+ "last": "1954-12-31",
+ "assets": 12,
+ "sha256": "389aa581b1f7859cfec9deb4da5ba7c5192cefdba64cf718502d7a87ffb44fbd",
+ "features finite after the lookback": true,
+ "order decided at row 500, no fee: earned on rows 501 to 505 equals asset return on row": [
+  "none",
+  502,
+  503,
+  504,
+  505
+ ],
+ "largest difference from PortfolioEnv": 8.829742492721948e-16,
+ "flat ppo seconds": {
+  "fit": 4.5,
+  "score 755 sessions": 0.05
+ },
+ "flat grpo seconds": {
+  "fit": 2.9,
+  "score 755 sessions": 0.05
+ },
+ "flat path seconds": {
+  "fit": 2.6,
+  "score 755 sessions": 0.05
+ },
+ "shared ppo seconds": {
+  "fit": 14.3,
+  "score 755 sessions": 0.075
+ },
+ "shared grpo seconds": {
+  "fit": 13.2,
+  "score 755 sessions": 0.074
+ },
+ "shared path seconds": {
+  "fit": 5.5,
+  "score 755 sessions": 0.075
+ }
+}

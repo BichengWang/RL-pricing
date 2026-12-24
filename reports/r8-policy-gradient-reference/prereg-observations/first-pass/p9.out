@@ -1,0 +1,77 @@
+oracle {0.0: 0.1, 0.05: 7.3, 0.1: 25.9}
+== planted, strong signal, lr 1e-3, final checkpoint, points a year over 1/N (mean of 2 seeds)
+mlp ppo ['-2.2', '-2.6', '-1.7'] medium ['-1.5', '-3.8', '-1.6']
+mlp grpo ['-0.6', '-0.3', '-0.2'] medium ['-0.7', '-1.8', '-0.9']
+mlp rtg ['+1.2', '-0.4', '+0.2'] medium ['-1.4', '-1.1', '-1.0']
+mlp path_mean ['+5.6', '+9.9', '+11.7'] medium ['-1.5', '+0.7', '+1.6']
+shared ppo ['+1.9', '+3.8', '+2.3'] medium ['+0.5', '-1.3', '-0.7']
+shared grpo ['+10.6', '+7.8', '+8.4'] medium ['+1.7', '+1.8', '+1.5']
+shared rtg ['+11.3', '+12.1', '+12.0'] medium ['+1.5', '+1.4', '+2.2']
+shared path_mean ['+18.6', '+22.0', '+22.2'] medium ['+1.9', '+4.2', '+5.2']
+== no signal, 4,025 sessions: train / new
+mlp ppo +0.4 / -1.7
+mlp grpo -1.0 / -2.4
+mlp rtg +1.9 / -2.8
+mlp path_mean +51.1 / -3.5
+shared ppo -1.0 / -0.2
+shared grpo -2.3 / -2.1
+shared rtg -1.1 / -2.0
+shared path_mean +17.9 / -3.9
+== no signal, 3 seeds p3 lr 1e-3 (flat net)
+ppo -0.7 / -2.1
+pooled -1.3 / -1.9
+rloo +1.3 / -2.0
+grpo +2.3 / -1.1
+gspo +1.8 / -0.3
+rtg +2.8 / -2.5
+path +40.4 / -4.4
+path_mean +51.1 / -3.3
+== ten times the samples (lr 3e-3, 1 seed) against 200k at the same lr, same seed
+mlp 0 ppo train +2.4 -> +10.1, new -5.1 -> -3.4
+mlp 0 grpo train -2.4 -> +26.2, new -2.8 -> -4.2
+mlp 0 rtg train +4.2 -> +58.8, new -5.8 -> -6.0
+mlp 0.1 ppo train -2.3 -> +13.2, new -4.7 -> -1.6
+mlp 0.1 grpo train +0.3 -> +42.1, new +0.6 -> +3.5
+mlp 0.1 rtg train +7.4 -> +65.6, new +2.3 -> +4.5
+shared 0 ppo train -4.5 -> +4.6, new -2.0 -> +0.4
+shared 0 grpo train -0.3 -> +3.0, new +0.2 -> -0.8
+shared 0 rtg train -4.5 -> +5.9, new -3.9 -> -1.4
+shared 0.1 ppo train +1.4 -> +13.5, new +1.2 -> +9.1
+shared 0.1 grpo train +8.2 -> +13.0, new +9.7 -> +10.0
+shared 0.1 rtg train +3.0 -> +18.7, new +4.6 -> +12.5
+== shipped SB3 PPO
+[(0.1, 4025, 0, -0.5, 18), (0.1, 16000, 0, -0.8, 20), (0.1, 4025, 1, -0.8, 21), (0.0, 4025, 0, -0.8, 25), (0.1, 16000, 1, -0.9, 19), (0.0, 16000, 0, -0.6, 20)]
+== noise ranges
+pooled 1406.5 75537.6
+critic 351.1 11907.8
+loo 42.7 1065.9
+rtg 28.0 555.9
+pooled_over_same_path 4.11 463.03
+corr_group_sd_vs_cross_sectional_vol 0.866 0.955
+limit_cos_rtg_vs_exact 0.907 0.988
+limit_norm_ratio 0.954 1.064
+== seed spread of paired differences, detectable with n seeds (two-sided 5%, 80%)
+flat 0.05 rloo pooled 0.0130
+flat 0.05 grpo rloo 0.0097
+flat 0.05 gspo grpo 0.0113
+flat 0.05 path_mean ppo 0.0357
+flat 0.05 path_mean rtg 0.0235
+flat 0.1 rloo pooled 0.0020
+flat 0.1 grpo rloo 0.0097
+flat 0.1 gspo grpo 0.0037
+flat 0.1 path_mean ppo 0.0094
+flat 0.1 path_mean rtg 0.0180
+shared (2 seeds) 0.05 grpo ppo diff 0.012 sd 0.0137
+shared (2 seeds) 0.05 path_mean ppo diff 0.015 sd 0.0493
+shared (2 seeds) 0.05 path_mean rtg diff 0.004 sd 0.0266
+shared (2 seeds) 0.1 grpo ppo diff 0.087 sd 0.0238
+shared (2 seeds) 0.1 path_mean ppo diff 0.167 sd 0.0223
+shared (2 seeds) 0.1 path_mean rtg diff 0.073 sd 0.0281
+20 seeds: 0.1 to 3.1 points median 1.0
+40 seeds: 0.1 to 2.2 points median 0.7
+seconds per 200k-step fit {('mlp', 'rl'): np.float64(5.2), ('mlp', 'exact'): np.float64(3.7), ('shared', 'rl'): np.float64(16.1), ('shared', 'exact'): np.float64(6.7)}
+10x {'mlp': np.float64(25.816666666666666), 'shared': np.float64(113.05000000000001)}
+{'planted fast 8x3x2x2x20': (1920, np.float64(4.9)), 'planted slow 8x1x1x2x20': (320, np.float64(0.8)), 'placebo 2x20': (40, np.float64(0.1)), 'tuning planted 8x9x2x5': (720, np.float64(1.9)), 'ten times samples 3x2x2x10': (120, np.float64(2.3)), 'shipped PPO 3x2x10': (60, 0.9), 'industry tuning 8x9x2x5': (720, np.float64(2.5)), 'industry walk-forward 8x13x10': (1040, np.float64(5.3)), 'ranked and v2 window 8x4x5': (160, np.float64(0.8))}
+fits 5100 hours 19.5 plus Q1 about 1
+rho 0.99 {2: (0.1, 'mde one-sided 5% 0.25, first Holm step of 5 0.32'), 8: (0.05, 'mde one-sided 5% 0.12, first Holm step of 5 0.16'), 63.8: (0.018, 'mde one-sided 5% 0.04, first Holm step of 5 0.06')}
+rho 0.95 {2: (0.224, 'mde one-sided 5% 0.56, first Holm step of 5 0.71'), 8: (0.112, 'mde one-sided 5% 0.28, first Holm step of 5 0.35'), 63.8: (0.04, 'mde one-sided 5% 0.10, first Holm step of 5 0.13')}

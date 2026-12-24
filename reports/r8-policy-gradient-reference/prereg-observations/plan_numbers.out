@@ -1,0 +1,95 @@
+one starting actor per seed: True
+rule ic 0.05 points over buy and hold [7.1, 9.6, 9.7] mean 8.8 vs daily 1/N 8.7 turnover 171
+rule ic 0.1 points over buy and hold [25.8, 27.6, 28.2] mean 27.2 vs daily 1/N 27.0 turnover 257
+== strong signal, new data, points a year over 1/N buy and hold: mean (seeds)
+mlp    ppo        -1.5 (-1.9 -1.6 -1.0) |  -1.5 (-3.7 -0.5 -0.4) |  -0.2 (+0.5 -1.3 +0.1)
+mlp    pooled     -1.8 (-1.9 -2.4 -1.1) | - | -
+mlp    rloo       -0.5 (-0.5 -1.0 +0.0) | - | -
+mlp    grpo       -0.8 (-1.2 -1.2 +0.0) |  +0.3 (-0.4 +0.6 +0.7) |  +0.4 (-0.3 +0.5 +0.9)
+mlp    gspo       +0.4 (+0.7 -1.6 +2.1) | - | -
+mlp    rtg        +0.6 (+0.1 -0.6 +2.3) |  +0.7 (+1.5 +0.1 +0.5) |  +1.3 (+0.2 +1.0 +2.6)
+mlp    path       +7.1 (+3.8 +7.8 +9.7) | +10.5 (+10.2 +9.3 +12.0) | +10.9 (+8.3 +11.7 +12.7)
+mlp    path_mean  +7.9 (+3.6 +9.7 +10.4) | +10.9 (+9.2 +11.7 +11.8) | +13.8 (+11.4 +15.4 +14.8)
+shared ppo        +4.4 (+0.4 +5.4 +7.4) |  +3.6 (+1.2 +2.5 +7.0) |  -0.5 (+1.4 +4.4 -7.3)
+shared pooled     -0.9 (-1.3 -1.6 +0.2) | - | -
+shared rloo       +9.3 (+7.5 +9.2 +11.2) | - | -
+shared grpo       +8.9 (+5.8 +14.3 +6.5) |  +7.2 (+6.1 +8.0 +7.4) | +10.8 (+6.0 +18.7 +7.9)
+shared gspo       +4.8 (+2.7 +4.1 +7.7) | - | -
+shared rtg       +11.5 (+8.5 +11.4 +14.6) | +13.4 (+11.5 +14.6 +14.2) | +12.2 (+8.7 +14.1 +13.8)
+shared path      +21.0 (+18.2 +22.2 +22.8) | +21.5 (+20.4 +20.9 +23.2) | +22.0 (+21.3 +22.0 +22.7)
+shared path_mean +21.5 (+19.3 +21.9 +23.2) | +22.6 (+21.7 +22.7 +23.5) | +23.0 (+22.1 +22.7 +24.0)
+== medium, new data
+mlp    ppo        -1.6 (-3.5 -1.3 -0.0)
+mlp    pooled     -2.5 (-2.0 -2.1 -3.5)
+mlp    rloo       -0.9 (-1.0 -1.1 -0.5)
+mlp    grpo       -1.0 (-1.0 -2.7 +0.8)
+mlp    gspo       -1.5 (-0.2 -3.3 -0.9)
+mlp    rtg        -0.4 (-0.7 -0.7 +0.3)
+mlp    path       -0.3 (-3.1 +0.2 +1.8)
+mlp    path_mean  +0.2 (-2.9 +0.0 +3.5)
+shared ppo        -0.1 (+0.3 +0.5 -1.2)
+shared pooled     -4.0 (-7.4 -2.2 -2.5)
+shared rloo       +1.7 (+0.4 +1.3 +3.3)
+shared grpo       +0.8 (+0.2 +0.8 +1.3)
+shared gspo       +0.7 (-0.1 +0.3 +1.9)
+shared rtg        +1.3 (-0.2 +2.3 +1.9)
+shared path       +3.2 (+1.8 +5.1 +2.5)
+shared path_mean  +4.1 (-1.6 +7.0 +6.7)
+== no signal: training | new data
+mlp    ppo        +1.3 (+3.0 +0.4 +0.6) |  -1.4 (-2.6 -0.8 -0.9)
+mlp    pooled     -1.4 (-0.8 -1.7 -1.7) |  -2.9 (-2.7 -2.9 -3.2)
+mlp    rloo       +1.9 (+1.8 +2.0 +1.8) |  -1.1 (-0.9 -1.5 -0.9)
+mlp    grpo       +1.1 (+2.4 +0.4 +0.4) |  -2.0 (-3.0 -2.6 -0.4)
+mlp    gspo       +1.1 (+1.9 +2.0 -0.5) |  -1.3 (-1.3 -1.3 -1.4)
+mlp    rtg        +4.0 (+7.4 +4.4 +0.3) |  -0.9 (-1.2 -1.0 -0.6)
+mlp    path      +37.9 (+43.3 +39.5 +30.9) |  -2.4 (-5.8 -1.7 +0.2)
+mlp    path_mean +50.5 (+49.0 +52.8 +49.7) |  -2.5 (-5.0 -2.2 -0.3)
+shared ppo        -0.9 (+1.1 -2.4 -1.3) |  -2.1 (-1.4 -1.9 -3.0)
+shared pooled     -2.0 (-0.1 -1.7 -4.1) |  -2.7 (-1.3 -2.4 -4.4)
+shared rloo       -2.4 (-1.0 -6.4 +0.2) |  -1.1 (-1.0 -1.5 -0.8)
+shared grpo       -0.3 (-0.2 -0.7 +0.2) |  -0.9 (-1.7 -0.6 -0.3)
+shared gspo       -1.2 (-0.0 -1.6 -2.0) |  -1.5 (-0.2 -2.9 -1.5)
+shared rtg        -0.7 (-1.1 -0.4 -0.5) |  -1.1 (-1.4 -1.4 -0.5)
+shared path       +8.2 (+12.9 +3.0 +8.7) |  -1.3 (-2.4 -1.6 +0.3)
+shared path_mean +15.7 (+15.7 +21.4 +9.9) |  -2.4 (-4.6 -2.1 -0.6)
+== ten times the samples, seed 0: training 200k -> 2M | new data 200k -> 2M
+mlp 0.0 ppo +3.0 -> +8.6 | -2.6 -> -1.5 32s
+mlp 0.0 grpo +2.4 -> +18.2 | -3.0 -> -3.0 20s
+mlp 0.0 rtg +7.4 -> +35.1 | -1.2 -> -5.0 21s
+mlp 0.1 ppo +1.6 -> +6.3 | -1.9 -> -1.5 32s
+mlp 0.1 grpo +1.8 -> +28.5 | -1.2 -> +6.2 21s
+mlp 0.1 rtg +10.1 -> +49.4 | +0.1 -> +3.4 21s
+shared 0.0 ppo +1.1 -> +2.7 | -1.4 -> -0.1 127s
+shared 0.0 grpo -0.2 -> +2.3 | -1.7 -> -0.1 108s
+shared 0.0 rtg -1.1 -> +7.0 | -1.4 -> -2.3 108s
+shared 0.1 ppo +2.6 -> +5.9 | +0.4 -> +5.7 120s
+shared 0.1 grpo +4.0 -> +14.2 | +5.8 -> +10.8 108s
+shared 0.1 rtg +8.8 -> +20.2 | +8.5 -> +15.1 99s
+== shipped PPO, strong signal
+[(4025, 0, -0.3, 19), (4025, 2, 1.0, 70), (4025, 1, -1.0, 21), (16000, 0, -0.7, 19), (16000, 1, -0.8, 19), (16000, 2, -0.4, 18)]
+== contrasts, strong signal, 4,025 sessions: mean difference and spread over 3 seeds
+mlp grpo - ppo +0.7 sd 0.3
+mlp rloo - pooled +1.3 sd 0.2
+mlp gspo - grpo +1.2 sd 1.4
+mlp path - ppo +8.6 sd 2.7
+mlp path - grpo +7.9 sd 2.5
+mlp grpo - rloo -0.3 sd 0.4
+shared grpo - ppo +4.5 sd 4.9
+shared rloo - pooled +10.2 sd 1.3
+shared gspo - grpo -4.0 sd 5.7
+shared path - ppo +16.6 sd 1.1
+shared path - grpo +12.2 sd 4.2
+shared grpo - rloo -0.4 sd 5.0
+20 seeds detect (two-sided 5%, 80%): 0.1 to 3.6, median 1.2; first Holm step of ten: 0.1 to 4.7
+40 seeds detect (two-sided 5%, 80%): 0.1 to 2.5, median 0.9; first Holm step of ten: 0.1 to 3.3
+seconds {('mlp', 'rl'): 4.2, ('mlp', 'exact'): 3.2, ('shared', 'rl'): 15.3, ('shared', 'exact'): 6.5} ten times {'mlp': 24, 'shared': 112} shipped 43.5
+  planted 8 arms: 2 primary cells x 40 seeds, 10 other cells x 20  2240 5.3
+  slow signal 8x2x20                                        320 0.8
+  placebo 2x20                                               40 0.1
+  tuning planted 8x9x2x5                                    720 1.7
+  ten times 3x2x2x10                                        120 2.3
+  shipped 3x2x10                                             60 0.7
+  industry tuning 8x9x2x5                                   720 2.3
+  industry walk-forward 8x13x10                            1040 5.1
+  ranked and v2 window 8x4x5                                160 0.8
+fits 5420 CPU-hours 18.9 plus Q1 1.0

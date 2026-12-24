@@ -1,0 +1,267 @@
+{
+ "us-sectors": {
+  "train": [
+   "1999-01-04",
+   "2014-12-31"
+  ],
+  "sessions": 4025,
+  "account_error": 6.74807432154978e-16,
+  "market_share": {
+   "1": 0.8963,
+   "21": 0.8716,
+   "63": 0.856,
+   "252": 0.8774
+  }
+ },
+ "us-multi-asset": {
+  "train": [
+   "2005-01-03",
+   "2014-12-31"
+  ],
+  "sessions": 2517,
+  "account_error": 8.89913143176102e-16,
+  "market_share": {
+   "1": 0.8171,
+   "21": 0.8014,
+   "63": 0.7969,
+   "252": 0.7984
+  }
+ },
+ "planted_account_error": 6.654832934716026e-16,
+ "gradients": {
+  "us-sectors|T=1|initial": {
+   "critic_explained_variance": 0.444,
+   "reference_cos_check": 0.889,
+   "raw": {
+    "cos": 0.005,
+    "noise_to_signal": 112000.0,
+    "cos_of_mean": 0.044
+   },
+   "pooled": {
+    "cos": 0.004,
+    "noise_to_signal": 193000.0,
+    "cos_of_mean": 0.032
+   },
+   "gae": {
+    "cos": 0.007,
+    "noise_to_signal": 8690.0,
+    "cos_of_mean": 0.139
+   },
+   "loo": {
+    "cos": 0.037,
+    "noise_to_signal": 1080.0,
+    "cos_of_mean": 0.433
+   },
+   "zscore": {
+    "cos": 0.035,
+    "noise_to_signal": 780.0,
+    "cos_of_mean": 0.423
+   },
+   "rtg": {
+    "cos": 0.037,
+    "noise_to_signal": 1080.0,
+    "cos_of_mean": 0.433
+   },
+   "pathwise": {
+    "cos": 0.076,
+    "noise_to_signal": 176.0,
+    "cos_of_mean": 0.76
+   }
+  },
+  "us-sectors|T=1|trained": {
+   "critic_explained_variance": 0.631,
+   "reference_cos_check": 0.904,
+   "raw": {
+    "cos": 0.022,
+    "noise_to_signal": 1440.0,
+    "cos_of_mean": 0.343
+   },
+   "pooled": {
+    "cos": 0.026,
+    "noise_to_signal": 1160.0,
+    "cos_of_mean": 0.385
+   },
+   "gae": {
+    "cos": 0.027,
+    "noise_to_signal": 1470.0,
+    "cos_of_mean": 0.394
+   },
+   "loo": {
+    "cos": 0.059,
+    "noise_to_signal": 777.0,
+    "cos_of_mean": 0.475
+   },
+   "zscore": {
+    "cos": 0.055,
+    "noise_to_signal": 466.0,
+    "cos_of_mean": 0.566
+   },
+   "rtg": {
+    "cos": 0.059,
+    "noise_to_signal": 777.0,
+    "cos_of_mean": 0.475
+   },
+   "pathwise": {
+    "cos": 0.059,
+    "noise_to_signal": 515.0,
+    "cos_of_mean": 0.547
+   }
+  },
+  "us-sectors|T=21|initial": {
+   "critic_explained_variance": 0.258,
+   "reference_cos_check": 0.9889,
+   "raw": {
+    "cos": -0.008,
+    "noise_to_signal": 14500.0,
+    "cos_of_mean": -0.134
+   },
+   "pooled": {
+    "cos": -0.007,
+    "noise_to_signal": 18700.0,
+    "cos_of_mean": -0.12
+   },
+   "gae": {
+    "cos": 0.014,
+    "noise_to_signal": 10800.0,
+    "cos_of_mean": 0.148
+   },
+   "loo": {
+    "cos": 0.018,
+    "noise_to_signal": 3320.0,
+    "cos_of_mean": 0.267
+   },
+   "zscore": {
+    "cos": 0.018,
+    "noise_to_signal": 2740.0,
+    "cos_of_mean": 0.256
+   },
+   "rtg": {
+    "cos": 0.022,
+    "noise_to_signal": 3890.0,
+    "cos_of_mean": 0.281
+   },
+   "pathwise": {
+    "cos": 0.308,
+    "noise_to_signal": 9.97,
+    "cos_of_mean": 0.976
+   }
+  },
+  "us-sectors|T=21|trained": {
+   "critic_explained_variance": 0.464,
+   "reference_cos_check": 0.9976,
+   "raw": {
+    "cos": -0.031,
+    "noise_to_signal": 790.0,
+    "cos_of_mean": -0.205
+   },
+   "pooled": {
+    "cos": -0.003,
+    "noise_to_signal": 23700.0,
+    "cos_of_mean": -0.046
+   },
+   "gae": {
+    "cos": 0.004,
+    "noise_to_signal": 73800.0,
+    "cos_of_mean": 0.043
+   },
+   "loo": {
+    "cos": 0.012,
+    "noise_to_signal": 565.0,
+    "cos_of_mean": 0.577
+   },
+   "zscore": {
+    "cos": 0.008,
+    "noise_to_signal": 12800.0,
+    "cos_of_mean": 0.168
+   },
+   "rtg": {
+    "cos": 0.045,
+    "noise_to_signal": 152.0,
+    "cos_of_mean": 0.819
+   },
+   "pathwise": {
+    "cos": 0.368,
+    "noise_to_signal": 5.08,
+    "cos_of_mean": 0.993
+   }
+  },
+  "us-sectors|T=63|initial": {
+   "critic_explained_variance": 0.269,
+   "reference_cos_check": 0.997,
+   "raw": {
+    "cos": 0.011,
+    "noise_to_signal": 73500.0,
+    "cos_of_mean": 0.056
+   },
+   "pooled": {
+    "cos": 0.013,
+    "noise_to_signal": 11100.0,
+    "cos_of_mean": 0.14
+   },
+   "gae": {
+    "cos": 0.014,
+    "noise_to_signal": 4700.0,
+    "cos_of_mean": 0.219
+   },
+   "loo": {
+    "cos": 0.01,
+    "noise_to_signal": 2960.0,
+    "cos_of_mean": 0.255
+   },
+   "zscore": {
+    "cos": 0.008,
+    "noise_to_signal": 9370.0,
+    "cos_of_mean": 0.151
+   },
+   "rtg": {
+    "cos": 0.016,
+    "noise_to_signal": 2040.0,
+    "cos_of_mean": 0.312
+   },
+   "pathwise": {
+    "cos": 0.487,
+    "noise_to_signal": 3.3,
+    "cos_of_mean": 0.992
+   }
+  },
+  "us-sectors|T=63|trained": {
+   "critic_explained_variance": 0.489,
+   "reference_cos_check": 0.9976,
+   "raw": {
+    "cos": -0.022,
+    "noise_to_signal": 5700.0,
+    "cos_of_mean": -0.043
+   },
+   "pooled": {
+    "cos": 0.036,
+    "noise_to_signal": 443.0,
+    "cos_of_mean": 0.129
+   },
+   "gae": {
+    "cos": 0.005,
+    "noise_to_signal": 5400.0,
+    "cos_of_mean": 0.086
+   },
+   "loo": {
+    "cos": 0.027,
+    "noise_to_signal": 262.0,
+    "cos_of_mean": 0.655
+   },
+   "zscore": {
+    "cos": 0.016,
+    "noise_to_signal": 1900.0,
+    "cos_of_mean": 0.266
+   },
+   "rtg": {
+    "cos": 0.039,
+    "noise_to_signal": 99.3,
+    "cos_of_mean": 0.766
+   },
+   "pathwise": {
+    "cos": 0.352,
+    "noise_to_signal": 4.89,
+    "cos_of_mean": 0.993
+   }
+  }
+ }
+}
