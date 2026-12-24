@@ -33,7 +33,7 @@ redistributed.
 | `power/power_q3.py`, `q3.json` | Smallest differences of the Q3 contrasts | registration §9 |
 | `power/power_q4.py`, `q4.json`, `q4_1946.json` | Error rate and power of the Q4 test with blocks of 126 sessions; the second file has the error rate on returns from 1946 to 1962 | registration §8.4, §9 |
 | `power/q4_63.json`, `q4_63_1946.json` | The same with blocks of 63 sessions, tried first | registration §8.4 |
-| `power/size_q4.py`, `size_q4.log`, `power_q4_auto.py` | Error rate by block length without the bootstrap, and why the automatic length is not used | registration §8.4 |
+| `power/size_q4.py`, `size_q4.out`, `power_q4_auto.py` | Error rate by block length without the bootstrap, and why the automatic length is not used | registration §8.4 |
 | `checks/agreement.py`, `agreement_flat.json`, `agreement_shared.json` | The second agreement gate with other random streams: the planning code passes it, with a largest deviation of 2.1 standard errors | registration §8.6 |
 | `checks/industry_panel.py`, `industry_panel.json` | Timing of orders, features and speed on the industry panel to 1954; no result of a policy is printed or stored | registration §5.2, §11 |
 | `first-pass/` | The pass that a review found faults in: seeds shared one test market, the signal was scaled by each draw, and weights below 1e-12 were lifted | disclosed, not used |
