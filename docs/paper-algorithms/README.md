@@ -33,8 +33,9 @@ files.
 ## Venues
 
 Read on the venues' own pages on 2026-12-23. The proposed schedule has results on
-2027-02-12, if whiteboard rows 26 to 29 are settled and the registration has
-merged by mid-January.
+2027-02-12, if the registration merges by mid-January. The owner chose the
+Reinforcement Learning Journal, with TMLR as the fallback
+([`decisions.md`](../../.plan/decisions.md), 2026-12-24).
 
 | Venue | Dates | Fit |
 | --- | --- | --- |
@@ -49,8 +50,6 @@ before there are results.
 
 ## Left to the owner
 
-- Report slot, author list, data and compute, and venue
-  ([`WHITEBOARD.md`](../../WHITEBOARD.md) rows 26 to 29).
-- An author's reading of the whole text. RLJ and TMLR hold the authors
+- Both authors' reading of the whole text. RLJ and TMLR hold the authors
   responsible for every claim.
 - The disclosures the venue asks for, and an anonymous copy for review.

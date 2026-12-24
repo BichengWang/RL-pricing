@@ -13,7 +13,7 @@ report, and a site that makes the reports easy to share.
 | P2.6 | arXiv v2 of Wang & Zhang 2609.31870 with the R0 findings; plan in [paper-v2.md](paper-v2.md). Its analysis-only re-reading of committed records (A0) is report R7, `r7-wang-zhang-retest` | owner | P0.3 | v2 posted |
 | P2.7 | ai-hedge-fund as a live ledger entrant (not a report); only if the API budget allows | agent | P0.4 | Ledger entries daily; appears in the live table |
 | P2.8 | Monthly live reports for December, January and February | CI | P0.8 | Committed on 2 January, 2 February and 2 March |
-| P2.9 | **Proposed**: new RL algorithms (GRPO, GSPO) and the computed gradient against v2's PPO; plan in [new-rl-algorithms.md](new-rl-algorithms.md) | agent | Whiteboard rows 26 to 29 | Registration merged before the study's code and runs, with the planning scripts and outputs disclosed; Q1 to Q4 answered under the registered rules, in Phase 3's April slot if row 26 says so |
+| P2.9 | **Proposed**: new RL algorithms (GRPO, GSPO) and the computed gradient against v2's PPO; plan in [new-rl-algorithms.md](new-rl-algorithms.md); settings decided 2026-12-24 ([decisions.md](decisions.md)) | agent | Registration ([#184](https://github.com/BichengWang/RL-pricing/pull/184)) | Registration merged before the study's code and runs, with the planning scripts and outputs disclosed; Q1 to Q4 answered under the registered rules and published as report R8 on 2027-04-15 |
 
 ## Exit criteria
 
