@@ -1,16 +1,19 @@
 # R8 pre-registration: sampled and computed policy gradients in portfolio backtests
 
-> **DRAFT FOR COMMENTS, 2026-12-23. Not registered.** It becomes the
-> registration when its pull request merges, not before 2027-01-08. Until then no
-> code of the study is committed and no study run starts. It assumes the
-> recommended answers to [`WHITEBOARD.md`](../../WHITEBOARD.md) rows 26 (report id
-> R8) and 28 (industry data, 30 CPU-hours); row 27 names the authors. After the
-> merge, changes are dated addenda.
+> **DRAFT FOR COMMENTS, 2026-12-24. Not registered.** It becomes the
+> registration when its pull request merges, not before 2027-01-08. The merge also
+> waits for the industry data (§5.2) and the cap of 30 CPU-hours (§11), which are
+> not approved yet ([#186](https://github.com/BichengWang/RL-pricing/issues/186)).
+> Until the merge no code of the study is committed and no study run starts. After
+> it, changes are dated addenda.
+
+Authors: Bicheng Wang and Yue Wu.
 
 The plan is [`new-rl-algorithms.md`](../../.plan/new-rl-algorithms.md). The paper
-is drafted in [`docs/paper-algorithms/`](../../docs/paper-algorithms/README.md) and
-defines the symbols. Where they differ from this file, this file holds; §12 lists
-the differences.
+is drafted in
+[financial-agent](https://github.com/BichengWang/financial-agent/tree/main/docs/paper)
+and defines the symbols. Where they differ from this file, this file holds; §12
+lists the differences.
 
 **Reference code.** Where this file leaves a detail open, the planning code in
 [`prereg-observations/`](prereg-observations/README.md) is the definition:
@@ -115,6 +118,10 @@ deviation (*n* − 1) over the 16 × 21 entries.
   *Shared*: one such network applied to each asset (its features, their
   cross-sectional means, its weight, cash), and one for cash.
 - **Placebo:** `grpo` with the eight advantages of each group shuffled once a batch.
+- **Not an arm:** groups of actions drawn at one state and scored on the next day
+  alone, as in the code of [2505.06408](https://arxiv.org/abs/2505.06408). They learn
+  a different target, because they ignore that today's weights set tomorrow's fees.
+  Every arm here learns from the growth of the whole window.
 - **References, not arms.** 1/N: equal weights in the risky assets, bought once and
   left to drift. On planted markets also the rule that knows the signal, tuned for
   each strength on a market with seed 7000 as in `runs.py`, and the shipped `ppo`
@@ -519,18 +526,22 @@ edited, because their bytes are in the hashes of existing entrants.
 The industry file stays out of the repository: its licence allows summary
 statistics and figures only.
 
-## 14. Schedule and authors
+## 14. Schedule
 
 | Dates | Step |
 | --- | --- |
-| To 2027-01-08 | Comments; whiteboard rows 26 to 29 |
-| 01-11 to 01-15 | Literature search repeated, authors named here, merge |
+| To 2027-01-08 | Comments |
+| 01-11 to 01-15 | [#186](https://github.com/BichengWang/RL-pricing/issues/186) settled, literature search repeated, merge |
 | 01-18 to 01-29 | Code and gates |
 | 02-01 to 02-12 | Runs, in the order of §11 |
-| 02-15 to 03-01 | Paper finished and submitted, if row 29 says so |
+| 02-15 to 03-01 | Paper with the results |
 | 04-15 | Report |
 
-Dates are proposals. The authors of FRPO get the draft seven days before the
-report or the paper is first public, arXiv included. If the new search finds a
-study that already answers these questions, this one becomes a replication and says
-so in its title.
+Dates are proposals, and those of the study move if #186 takes longer. An ICLR
+workshop paper is planned for 2027-02-01
+([#188](https://github.com/BichengWang/RL-pricing/issues/188)). It has the theory and
+the planning runs, and no result of this study.
+
+The authors of FRPO get the draft seven days before any result that bears on their
+claim is public, arXiv included. If the new search finds a study that already
+answers these questions, this one becomes a replication and says so in its title.

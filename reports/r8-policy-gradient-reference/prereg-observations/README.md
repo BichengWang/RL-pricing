@@ -3,12 +3,12 @@
 Scripts and outputs that existed before the registration, byte for byte. They are
 the evidence behind the planning numbers in the registration, the
 [plan](../../../.plan/new-rl-algorithms.md) and the
-[paper draft](../../../docs/paper-algorithms/README.md). They are not the study's
-code, and no study result comes from them.
+[paper draft](https://github.com/BichengWang/financial-agent/tree/main/docs/paper).
+They are not the study's code, and no study result comes from them.
 
 Check them with `shasum -a 256 -c SHA256SUMS` in this folder. The same hashes are
-in [`pilots.json`](../../../docs/paper-algorithms/pilots.json), which the paper's
-numbers come from.
+in [`pilots.json`](https://github.com/BichengWang/financial-agent/blob/main/docs/paper/pilots.json),
+which the paper's numbers come from.
 
 They ran on the repository at `efabee1`, float64, one thread, on an Apple M5. The
 scripts expect three folders beside them that are not here: `repo/`, a clone at
