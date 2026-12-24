@@ -3,17 +3,15 @@
 Status: proposed 2026-12-22, **on hold since 2026-12-24**. No study run has
 started. None starts before the industry data and the compute cap are approved
 ([#186](https://github.com/BichengWang/RL-pricing/issues/186)) and the
-[registration](../reports/r8-policy-gradient-reference/preregistration.md) has
-merged. The registration fixes the design; where it differs from this plan, it
-holds.
+[draft registration](../reports/r8-policy-gradient-reference/preregistration.md) is
+final. It fixes the design; where it differs from this plan, it holds.
 
 It is report R8 and a paper of its own by Bicheng Wang and Yue Wu
 ([`decisions.md`](decisions.md), 2026-12-23 and 12-24). The paper is drafted in
 [financial-agent](https://github.com/BichengWang/financial-agent/tree/main/docs/paper)
 and goes to an ICLR workshop first
 ([#188](https://github.com/BichengWang/RL-pricing/issues/188)). Comments on the
-registration go on [#184](https://github.com/BichengWang/RL-pricing/pull/184).
-Owner: Bicheng Wang.
+registration go on #186. Owner: Bicheng Wang.
 
 Changed on 2026-12-23, while writing the draft: the noise of the sampled learning
 signals now has a formula, exact for a simple policy with linear rewards and
@@ -291,8 +289,8 @@ the laptop is also done with R5's L2 runs.
 | --- | --- |
 | To 2027-01-08 | Comments on this plan, the draft and the registration draft |
 | To 02-01 | The ICLR 2027 workshop version of the paper, from the theory and the planning runs ([#188](https://github.com/BichengWang/RL-pricing/issues/188)) |
-| 01-11 → 01-15 | Registration in its own pull request, with every planning script and output hashed in `prereg-observations/`; the literature search repeated |
-| 01-18 → 01-29 | Code and tests, after the registration merges |
+| 01-11 → 01-15 | The literature search repeated, and the draft registration made final in its own pull request |
+| 01-18 → 01-29 | Code and tests, after the registration is final |
 | 02-01 → 02-12 | All runs, in the order of the registration; GRPO and the computed gradient frozen for the live track |
 | 02-15 → 03-01 | Full paper with the results; a journal comes after ICLR ([#189](https://github.com/BichengWang/RL-pricing/issues/189)) |
 | 04-08 | Draft report to FRPO's authors |
