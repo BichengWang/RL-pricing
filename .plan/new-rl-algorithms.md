@@ -1,21 +1,22 @@
 # P2.9: new RL algorithms on top of arXiv v2
 
-Status: proposed 2026-12-22. It becomes a paper of its own
-([`decisions.md`](decisions.md), 2026-12-23), drafted in
-[`docs/paper-algorithms/`](../docs/paper-algorithms/README.md). Nothing is
-registered, and no study run has started. The four open choices were settled on
-2026-12-24 ([`decisions.md`](decisions.md)): report R8, authors Bicheng Wang and
-Yue Wu, the industry data with a cap of 30 CPU-hours, and the Reinforcement
-Learning Journal by 2027-03-01. The registration is drafted in
-[#184](https://github.com/BichengWang/RL-pricing/pull/184); comments go there.
-Owner: Bicheng Wang.
+Status: proposed 2026-12-22, **on hold since 2026-12-24**. Nothing is registered,
+and no study run has started. None starts before the industry data and the compute
+cap are approved ([#186](https://github.com/BichengWang/RL-pricing/issues/186)).
+
+It is report R8 and a paper of its own by Bicheng Wang and Yue Wu
+([`decisions.md`](decisions.md), 2026-12-23 and 12-24). The paper is drafted in
+[financial-agent](https://github.com/BichengWang/financial-agent/tree/main/docs/paper)
+and goes to an ICLR workshop first
+([#188](https://github.com/BichengWang/RL-pricing/issues/188)). The registration is
+drafted in [#184](https://github.com/BichengWang/RL-pricing/pull/184); comments go
+there. Owner: Bicheng Wang.
 
 Changed on 2026-12-23, while writing the draft: the noise of the sampled learning
 signals now has a formula, exact for a simple policy with linear rewards and
 approximate for networks. The planning runs match it without a fitted constant, so
 Q1 tests it too. It suggests an order for the training gains, which joins
-Q2 as a hypothesis. The write-up moves forward to meet the Reinforcement Learning
-Journal.
+Q2 as a hypothesis.
 
 ## The question
 
@@ -46,7 +47,7 @@ Read in the primary sources on 2026-12-22.
 | --- | --- | --- |
 | Groups that share one price path beat groups on independent windows: 56.06% against 46.45% cumulative return on the DJIA 30, 2019-01 to 2021-08, means of ten seeds, with the method's auxiliary parts switched off | FRPO, [2611.07750](https://arxiv.org/abs/2611.07750), Table 4 | No interval on the difference, no computed-gradient arm, no 1/N arm; code announced, not yet linked |
 | GRPO and GSPO beat PPO on limit-order-book data | [2605.25527](https://arxiv.org/abs/2605.25527) | One hour of one day; a group is an update batch, not a shared path; the authors note that they report no repeated-seed uncertainty |
-| A GRPO variant with DAPO's clipping trades the Nasdaq-100 on news scores | [2505.06408](https://arxiv.org/abs/2505.06408) | One value per metric |
+| A GRPO variant with DAPO's clipping trades the Nasdaq-100 on news scores | [2505.06408](https://arxiv.org/abs/2505.06408) | One value per metric; in its code a group is ten actions drawn at one state and scored on the next day, not a shared path |
 | Without a critic, GRPO trails PPO in classical control except on CartPole; with returns-to-go it is close to PPO on two of three robot tasks | [2511.03527](https://arxiv.org/abs/2511.03527), [2609.19850](https://arxiv.org/abs/2609.19850) | No market whose moves ignore the agent |
 | A baseline may depend on an outside input without biasing the policy gradient, if the input ignores the actions | Mao et al., [1807.02264](https://arxiv.org/abs/1807.02264), Theorem 1 | Explains why a shared path can help; not applied to portfolios |
 | Computed gradients need 50 to 1,000 times fewer samples in queueing control, and beat PPO in option hedging | [2409.03740](https://arxiv.org/abs/2409.03740), [2504.05521](https://arxiv.org/abs/2504.05521) | Simulated paths or recorded inputs of other systems. A portfolio has one price history |
@@ -151,6 +152,11 @@ DAPO and SAPO are left out. They change how the likelihood ratio is clipped and
 which groups count, and the noise in the learning signal stays; the clip range
 is tuned instead. Training a language model is out of scope
 ([`decisions.md`](decisions.md), 2026-11-01).
+
+Groups of actions drawn at one state and scored on the next day alone, as in the
+code of 2505.06408, are left out too. They learn a different target: they ignore
+that today's weights set tomorrow's fees. Every arm here learns from the growth of
+the whole window.
 
 ### Data windows
 
@@ -281,25 +287,29 @@ API spend or purchase.
 | Q4: industry walk-forward, 13 blocks, ten seeds | 1,040 | 5.1 |
 | Q4: ranked tasks and v2's window, five seeds | 160 | 0.8 |
 
-Proposed cap: 30 CPU-hours.
+The registration draft counts again and gets 22 CPU-hours. Proposed cap: 30
+CPU-hours, not approved yet
+([#186](https://github.com/BichengWang/RL-pricing/issues/186)).
 
 ## Order and dates
 
-Dates are proposals. The laptop holds R5's L2 runs until 2027-01-15.
+Dates are proposals. Those of the study hold if #186 is settled by 2027-01-15, when
+the laptop is also done with R5's L2 runs.
 
 | Dates | Step |
 | --- | --- |
 | To 2027-01-08 | Comments on this plan, the draft and the registration draft |
+| To 02-01 | The ICLR 2027 workshop version of the paper, from the theory and the planning runs ([#188](https://github.com/BichengWang/RL-pricing/issues/188)) |
 | 01-11 → 01-15 | Registration in its own pull request, with every planning script and output hashed in `prereg-observations/`; the literature search repeated |
 | 01-18 → 01-29 | Code and tests, after the registration merges |
 | 02-01 → 02-05 | Q1 to Q3 |
 | 02-08 → 02-12 | Q4 in one pass; GRPO and the computed gradient frozen for the live track |
-| 02-15 → 03-01 | Paper finished and submitted to the Reinforcement Learning Journal, if row 29 says so |
+| 02-15 → 03-01 | Full paper with the results; a journal comes after ICLR ([#189](https://github.com/BichengWang/RL-pricing/issues/189)) |
 | 04-08 | Draft report to FRPO's authors |
 | 04-15 | Report and arXiv version published |
 
 Venues and their dates are in the paper's
-[`README.md`](../docs/paper-algorithms/README.md).
+[`README.md`](https://github.com/BichengWang/financial-agent/blob/main/docs/paper/README.md).
 
 ## Relation to v2 and the lab paper
 
