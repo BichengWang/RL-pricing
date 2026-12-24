@@ -54,14 +54,16 @@ Row 23 is open and is needed before the arXiv inquiry.
 
 Planning choices from the P2.9 proposal
 ([`.plan/new-rl-algorithms.md`](.plan/new-rl-algorithms.md)). Needed by
-2027-01-08, before the registration.
+2027-01-08, before the registration. Row 25 was decided on 2026-12-23
+([`.plan/decisions.md`](.plan/decisions.md)): a separate paper, drafted in
+[`docs/paper-algorithms/`](docs/paper-algorithms/README.md).
 
 | # | Question | What was found | Options |
 | --- | --- | --- | --- |
-| 25 | **Form.** A new paper that builds on v2, or a v3 of arXiv:2609.31870? | The 2026-11-29 decision says v2 has no runs and no v3. v2 is a correction of one paper and still waits for arXiv's answer on its byline; this study is new runs on a new question | (a) a separate paper that cites v2; (b) v3, which reopens that decision. Recommended: (a) |
 | 26 | **Report id and slot.** Does it take R8? | P3.3 holds R8 and R9 (2027-04-15 and 05-15) for scored nominations. The one outside claim it re-tests, FRPO's shared price path, scores about 3.1 on the [`targets.md`](.plan/targets.md) rubric, below both R4 candidates (3.55 and 3.45), so it would not win a slot as a target alone | (a) R8 on 2027-04-15, and the nominations become R9 and R10; (b) a paper with its own registration folder, outside the monthly reports. Recommended: (a) |
 | 27 | **Authors of the new paper.** | v2 is proposed with a sole author; [`CITATION.cff`](CITATION.cff) lists three for the package | Settle before the registration: it and the draft to FRPO's authors both carry a byline |
 | 28 | **Data and compute.** Approve the Ken French industry series and a cap of 30 CPU-hours on the laptop? | The library allows summary statistics, charts and figures and forbids redistribution "in any form". It is free and starts in 1926, so it needs no purchase. The estimate is 20 CPU-hours | (a) approve both; (b) approve the compute and drop the industry panel, which leaves the real-return test on windows already scored by 45 learned entries. Recommended: (a) |
+| 29 | **Venue of the new paper.** | The [Reinforcement Learning Journal](https://rlj.org/submit) reviews whether claims match evidence, and papers it accepts by 2027-05-01 can be presented at RLC 2027. Its target for a decision is eight weeks. ICML and KDD close in January, before there are results. Other dates are in the paper's [`README.md`](docs/paper-algorithms/README.md) | (a) RLJ by 2027-03-01, with TMLR as the fallback; (b) TMLR, no date to meet; (c) arXiv and the report only. Recommended: (a) |
 
 ## Smaller notes
 

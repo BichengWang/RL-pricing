@@ -1,9 +1,18 @@
 # P2.9: new RL algorithms on top of arXiv v2
 
-Status: proposed 2026-12-22. Nothing is decided or registered, and no study run
-has started. Four owner decisions are on the whiteboard
-([rows 25 to 28](../WHITEBOARD.md)); comments go on the pull request or there.
-Owner: Bicheng Wang.
+Status: proposed 2026-12-22. It becomes a paper of its own
+([`decisions.md`](decisions.md), 2026-12-23), drafted in
+[`docs/paper-algorithms/`](../docs/paper-algorithms/README.md). Nothing is
+registered, and no study run has started. Four owner decisions are on the
+whiteboard ([rows 26 to 29](../WHITEBOARD.md)); comments go on the pull request or
+there. Owner: Bicheng Wang.
+
+Changed on 2026-12-23, while writing the draft: the noise of the sampled learning
+signals now has a formula, exact for a simple policy with linear rewards and
+approximate for networks. The planning runs match it without a fitted constant, so
+Q1 tests it too. It suggests an order for the training gains, which joins
+Q2 as a hypothesis. The write-up moves forward to meet the Reinforcement Learning
+Journal.
 
 ## The question
 
@@ -15,8 +24,8 @@ language-model training, GRPO and GSPO, and asks:
 > Do the new algorithms beat PPO in a portfolio backtest, and is the algorithm
 > what holds the result back?
 
-The second half can be answered because of something every daily backtest already
-assumes: our trades do not move prices. The reward is then a known function of
+The second half can be answered because of something our backtest, like most daily
+ones, already assumes: our trades do not move prices. The reward is then a known function of
 the weights, and its gradient along a given price path can be computed by
 back-propagating through the account. PPO, GRPO and GSPO work from noisy
 estimates made from the rewards of sampled actions. The computed gradient is the
@@ -32,12 +41,12 @@ Read in the primary sources on 2026-12-22.
 
 | Finding | Source | What it leaves open |
 | --- | --- | --- |
-| Groups that share one price path beat groups on independent windows: 56.06% against 46.45% cumulative return on the DJIA 30, 2019-01 to 2021-08, means of ten seeds | FRPO, [2611.07750](https://arxiv.org/abs/2611.07750), Table 4 | No interval on the difference, no computed-gradient arm, no 1/N arm; code announced, not yet linked |
+| Groups that share one price path beat groups on independent windows: 56.06% against 46.45% cumulative return on the DJIA 30, 2019-01 to 2021-08, means of ten seeds, with the method's auxiliary parts switched off | FRPO, [2611.07750](https://arxiv.org/abs/2611.07750), Table 4 | No interval on the difference, no computed-gradient arm, no 1/N arm; code announced, not yet linked |
 | GRPO and GSPO beat PPO on limit-order-book data | [2605.25527](https://arxiv.org/abs/2605.25527) | One hour of one day; a group is an update batch, not a shared path; the authors note that they report no repeated-seed uncertainty |
 | A GRPO variant with DAPO's clipping trades the Nasdaq-100 on news scores | [2505.06408](https://arxiv.org/abs/2505.06408) | One value per metric |
 | Without a critic, GRPO trails PPO in classical control except on CartPole; with returns-to-go it is close to PPO on two of three robot tasks | [2511.03527](https://arxiv.org/abs/2511.03527), [2609.19850](https://arxiv.org/abs/2609.19850) | No market whose moves ignore the agent |
 | A baseline may depend on an outside input without biasing the policy gradient, if the input ignores the actions | Mao et al., [1807.02264](https://arxiv.org/abs/1807.02264), Theorem 1 | Explains why a shared path can help; not applied to portfolios |
-| Computed gradients need 50 to 1,000 times fewer samples in queueing control, and beat PPO in option hedging | [2409.03740](https://arxiv.org/abs/2409.03740), [2504.05521](https://arxiv.org/abs/2504.05521) | Simulated dynamics, where new samples are free. A price history is fixed |
+| Computed gradients need 50 to 1,000 times fewer samples in queueing control, and beat PPO in option hedging | [2409.03740](https://arxiv.org/abs/2409.03740), [2504.05521](https://arxiv.org/abs/2504.05521) | Simulated paths or recorded inputs of other systems. A portfolio has one price history |
 | Training a trader directly on its return is old | [Moody and Saffell 1998](http://papers.neurips.cc/paper/1551-reinforcement-learning-for-trading.pdf), Jiang et al. [1706.10059](https://arxiv.org/abs/1706.10059), Zhang et al. [2005.13665](https://arxiv.org/abs/2005.13665) | Compared with Q-learning or with rules, not with policy-gradient RL |
 
 We found no study that trains PPO, GRPO, GSPO and the computed gradient with one
@@ -52,7 +61,7 @@ and planted markets only: no arm was scored on a validation or test window of
 real data. Three seeds a cell, so read the sizes and not the digits. A first
 pass was corrected after review; the registration commits both, with hashes.
 
-**The computed gradient is right.** The batched account matches `PortfolioEnv`
+**The code agrees with itself.** The batched account matches `PortfolioEnv`
 to 1e-15, and the average of 120,000 same-path rollouts agrees with the computed
 gradient (cosine 0.91 to 0.99, projection 0.95 to 1.06).
 
@@ -75,8 +84,8 @@ GRPO also divides by the group's standard deviation. That divisor follows the
 market (correlation 0.87 to 0.96 with the window's cross-sectional volatility), so
 GRPO tends to give calm windows more weight than RLOO does.
 
-**On a market with a strong planted signal, the computed gradient learns more
-than any RL arm.** A rule that knows the signal earns 27.2 points a
+**On a market with a strong planted signal, the computed gradient had the highest
+mean on new data.** A rule that knows the signal earns 27.2 points a
 year of log growth over 1/N buy and hold after 5 bp fees, scored in stretches of
 400 sessions that start in cash. The arms, on new data, after 200,000 steps at one
 learning rate, by sessions of training history:
@@ -90,8 +99,8 @@ learning rate, by sessions of training history:
 
 - GRPO's lead over PPO is not settled: it is behind in one of the three seeds.
   RLOO beats independent windows on both networks in every seed.
-- The network matters as much as the algorithm. The planted signal is the same
-  function of every asset, which favours the shared scorer.
+- The two networks differ by as much as many of the arms do. The planted signal is
+  the same function of every asset, which favours the shared scorer.
 - Longer history does little for the RL arms. More samples do: with ten times as
   many (one seed), GRPO goes from +5.8 to +10.8 and returns-to-go from +8.5 to
   +15.1 on the shared scorer.
@@ -118,7 +127,7 @@ None of this says that real returns hold a signal. That is Q4.
 | Independent windows | Window return minus the batch mean |
 | RLOO | Window return minus the mean of the other rollouts on the same price path |
 | GRPO | Window return minus the group mean, divided by the group's standard deviation; same path |
-| GSPO | GRPO's signal, with one likelihood ratio per window instead of one per day |
+| GSPO | GRPO's signal, with one clipped ratio per window, the geometric mean of the daily ones |
 | Same-path returns-to-go | RLOO day by day |
 | **Computed gradient** | Back-propagation through sampled actions: the RL arms' objective |
 | Computed gradient, mean action | Back-propagation without sampling |
@@ -172,8 +181,8 @@ hash, because CRSP revisions change past returns.
 
 | | Question | Measure |
 | --- | --- | --- |
-| Q1 | How noisy is each learning signal? | Squared error of a batch gradient against the computed gradient over all training windows, at the same fixed policy; three training stages on every panel |
-| Q2 | How large is the training gap? | Log growth over 1/N on the arm's own training sessions; PPO, GRPO and returns-to-go also with ten times the samples |
+| Q1 | How noisy is each learning signal, and is the noise what the paper's formulas say? | Squared error of a batch gradient against the computed gradient over all training windows, at the same fixed policy; three training stages on every panel |
+| Q2 | How large is the training gap, and is it ordered by passes over the history divided by noise? | Log growth over 1/N on the arm's own training sessions; PPO, GRPO and returns-to-go also with ten times the samples |
 | Q3 | Does it find a signal that exists? | Annualised log growth over 1/N on the seed's own test market, with no, a medium and a strong signal; 40 seeds in the primary cells, 20 elsewhere |
 | Q4 | Does it pay on real returns? | Sharpe difference on the industry panel, 1963–2026, returns averaged over ten seeds |
 
@@ -214,11 +223,11 @@ leaderboard, and the ranked tasks reuse the industry settings.
 
 | What the intervals show | What we would write |
 | --- | --- |
-| GRPO beats PPO on planted markets and on real returns | The new algorithms improve on v2's PPO; contrast 5 says how far they are from the computed gradient |
-| GRPO beats PPO on planted markets only | The algorithm matters when there is a signal to learn. These returns do not reward it at a size we can detect |
-| The computed gradient beats every RL arm on real returns | A portfolio backtest does not need a sampled policy gradient |
-| The computed gradient wins in training and not on new data | Its extra fit does not carry over. The ten-times runs show whether RL does the same with enough samples |
-| Nothing can be told apart, planted or real | At this data length and network size the choice of algorithm is not testable |
+| GRPO beats PPO on planted markets and on real returns | The new algorithm improves on v2's PPO at these budgets; contrast 5 says how far it is from the computed gradient |
+| GRPO beats PPO on planted markets, and the interval on real returns is wide | The algorithm matters when there is a signal to learn; whether the gain transfers stays open |
+| The computed gradient beats PPO and GRPO on real returns | At these budgets a sampled policy gradient cost this backtest something |
+| The computed gradient wins in training and not on new data | Its extra fit did not carry over here. The ten-times runs show whether RL does the same with more samples |
+| Nothing can be told apart, planted or real | No difference where the interval is inside the margin, and inconclusive where it is wider |
 
 We publish whichever rows come out.
 
@@ -277,16 +286,17 @@ Dates are proposals. The laptop holds R5's L2 runs until 2027-01-15.
 
 | Dates | Step |
 | --- | --- |
-| To 2027-01-08 | Comments on this plan; rows 25 to 28 decided |
+| To 2027-01-08 | Comments on this plan and the draft; rows 26 to 29 decided |
 | 01-11 → 01-15 | Registration in its own pull request, with every planning script and output hashed in `prereg-observations/`; the literature search repeated |
 | 01-18 → 01-29 | Code and tests, after the registration merges |
 | 02-01 → 02-05 | Q1 to Q3 |
 | 02-08 → 02-12 | Q4 in one pass; GRPO and the computed gradient frozen for the live track |
-| 03-16 → 04-08 | Write-up; draft to FRPO's authors on 04-08 |
-| 04-15 | Published |
+| 02-15 → 03-01 | Paper finished and submitted to the Reinforcement Learning Journal, if row 29 says so |
+| 04-08 | Draft report to FRPO's authors |
+| 04-15 | Report and arXiv version published |
 
-We found no call for NeurIPS 2027 or ICAIF 2027 on 2026-12-22; venues are checked
-again in March.
+Venues and their dates are in the paper's
+[`README.md`](../docs/paper-algorithms/README.md).
 
 ## Relation to v2 and the lab paper
 
