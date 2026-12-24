@@ -1,0 +1,211 @@
+{
+ "T": 16065,
+ "source": "19260701",
+ "source_sessions": 10295,
+ "block": 126,
+ "bootstrap": 2000,
+ "simulations_null": 6000,
+ "simulations": 1000,
+ "cells": [
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.95,
+   "delta": 0.0,
+   "se": 0.0423,
+   "half_interval": 0.085,
+   "reject_0.05": 0.0502,
+   "reject_0.01": 0.0077,
+   "reject_0.00625": 0.004
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.95,
+   "delta": 0.05,
+   "se": 0.0424,
+   "half_interval": 0.085,
+   "reject_0.05": 0.225,
+   "reject_0.01": 0.101,
+   "reject_0.00625": 0.074
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.95,
+   "delta": 0.1,
+   "se": 0.0428,
+   "half_interval": 0.086,
+   "reject_0.05": 0.623,
+   "reject_0.01": 0.385,
+   "reject_0.00625": 0.309
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.95,
+   "delta": 0.15,
+   "se": 0.0429,
+   "half_interval": 0.086,
+   "reject_0.05": 0.932,
+   "reject_0.01": 0.798,
+   "reject_0.00625": 0.74
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.95,
+   "delta": 0.2,
+   "se": 0.0439,
+   "half_interval": 0.088,
+   "reject_0.05": 0.992,
+   "reject_0.01": 0.962,
+   "reject_0.00625": 0.944
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.99,
+   "delta": 0.0,
+   "se": 0.0189,
+   "half_interval": 0.038,
+   "reject_0.05": 0.0467,
+   "reject_0.01": 0.0103,
+   "reject_0.00625": 0.0058
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.99,
+   "delta": 0.05,
+   "se": 0.0191,
+   "half_interval": 0.038,
+   "reject_0.05": 0.748,
+   "reject_0.01": 0.485,
+   "reject_0.00625": 0.407
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.99,
+   "delta": 0.1,
+   "se": 0.0198,
+   "half_interval": 0.04,
+   "reject_0.05": 0.998,
+   "reject_0.01": 0.989,
+   "reject_0.00625": 0.983
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.99,
+   "delta": 0.15,
+   "se": 0.0207,
+   "half_interval": 0.042,
+   "reject_0.05": 1.0,
+   "reject_0.01": 1.0,
+   "reject_0.00625": 1.0
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.99,
+   "delta": 0.2,
+   "se": 0.0219,
+   "half_interval": 0.044,
+   "reject_0.05": 1.0,
+   "reject_0.01": 1.0,
+   "reject_0.00625": 1.0
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.95,
+   "delta": 0.0,
+   "se": 0.0424,
+   "half_interval": 0.085,
+   "reject_0.05": 0.0508,
+   "reject_0.01": 0.0102,
+   "reject_0.00625": 0.0053
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.95,
+   "delta": 0.05,
+   "se": 0.0423,
+   "half_interval": 0.085,
+   "reject_0.05": 0.316,
+   "reject_0.01": 0.136,
+   "reject_0.00625": 0.097
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.95,
+   "delta": 0.1,
+   "se": 0.0427,
+   "half_interval": 0.086,
+   "reject_0.05": 0.735,
+   "reject_0.01": 0.474,
+   "reject_0.00625": 0.4
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.95,
+   "delta": 0.15,
+   "se": 0.0429,
+   "half_interval": 0.086,
+   "reject_0.05": 0.971,
+   "reject_0.01": 0.876,
+   "reject_0.00625": 0.826
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.95,
+   "delta": 0.2,
+   "se": 0.0437,
+   "half_interval": 0.088,
+   "reject_0.05": 0.995,
+   "reject_0.01": 0.984,
+   "reject_0.00625": 0.97
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.99,
+   "delta": 0.0,
+   "se": 0.0189,
+   "half_interval": 0.038,
+   "reject_0.05": 0.0495,
+   "reject_0.01": 0.0102,
+   "reject_0.00625": 0.0065
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.99,
+   "delta": 0.05,
+   "se": 0.0191,
+   "half_interval": 0.038,
+   "reject_0.05": 0.819,
+   "reject_0.01": 0.57,
+   "reject_0.00625": 0.493
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.99,
+   "delta": 0.1,
+   "se": 0.0196,
+   "half_interval": 0.039,
+   "reject_0.05": 1.0,
+   "reject_0.01": 0.994,
+   "reject_0.00625": 0.992
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.99,
+   "delta": 0.15,
+   "se": 0.0206,
+   "half_interval": 0.041,
+   "reject_0.05": 1.0,
+   "reject_0.01": 1.0,
+   "reject_0.00625": 1.0
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.99,
+   "delta": 0.2,
+   "se": 0.0219,
+   "half_interval": 0.044,
+   "reject_0.05": 1.0,
+   "reject_0.01": 1.0,
+   "reject_0.00625": 1.0
+  }
+ ]
+}

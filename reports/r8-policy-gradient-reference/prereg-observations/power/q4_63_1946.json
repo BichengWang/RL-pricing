@@ -1,0 +1,51 @@
+{
+ "T": 16065,
+ "source": "19460101",
+ "source_sessions": 4481,
+ "block": 63,
+ "bootstrap": 2000,
+ "simulations_null": 6000,
+ "simulations": 0,
+ "cells": [
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.95,
+   "delta": 0.0,
+   "se": 0.0473,
+   "half_interval": 0.093,
+   "reject_0.05": 0.0573,
+   "reject_0.01": 0.011,
+   "reject_0.00625": 0.0057
+  },
+  {
+   "test": "contrast, two-sided",
+   "rho": 0.99,
+   "delta": 0.0,
+   "se": 0.0212,
+   "half_interval": 0.042,
+   "reject_0.05": 0.0592,
+   "reject_0.01": 0.0128,
+   "reject_0.00625": 0.0077
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.95,
+   "delta": 0.0,
+   "se": 0.0476,
+   "half_interval": 0.094,
+   "reject_0.05": 0.0637,
+   "reject_0.01": 0.0145,
+   "reject_0.00625": 0.0088
+  },
+  {
+   "test": "against 1/N, one-sided",
+   "rho": 0.99,
+   "delta": 0.0,
+   "se": 0.0212,
+   "half_interval": 0.042,
+   "reject_0.05": 0.0608,
+   "reject_0.01": 0.0107,
+   "reject_0.00625": 0.0067
+  }
+ ]
+}

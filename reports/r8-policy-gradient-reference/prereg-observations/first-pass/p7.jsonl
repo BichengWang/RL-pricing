@@ -1,0 +1,6 @@
+{"arm": "sb3-ppo", "ic": 0.1, "seed": 0, "sessions": 4025, "seconds": 58, "best_step": 20000, "train_excess": -0.005557700386864293, "test_excess": -0.004557213889805547, "turnover": 18.431484457601574}
+{"arm": "sb3-ppo", "ic": 0.1, "seed": 0, "sessions": 16000, "seconds": 52, "best_step": 20000, "train_excess": -0.006667930714879523, "test_excess": -0.008261844498909775, "turnover": 19.834770330398484}
+{"arm": "sb3-ppo", "ic": 0.1, "seed": 1, "sessions": 4025, "seconds": 50, "best_step": 20000, "train_excess": -0.007969725375470109, "test_excess": -0.008165735722135813, "turnover": 21.090692202708595}
+{"arm": "sb3-ppo", "ic": 0.0, "seed": 0, "sessions": 4025, "seconds": 49, "best_step": 40000, "train_excess": -0.00449468986107911, "test_excess": -0.008383386477083029, "turnover": 25.07714575211514}
+{"arm": "sb3-ppo", "ic": 0.1, "seed": 1, "sessions": 16000, "seconds": 50, "best_step": 20000, "train_excess": -0.008370187636458583, "test_excess": -0.008850959347057083, "turnover": 18.919517180485006}
+{"arm": "sb3-ppo", "ic": 0.0, "seed": 0, "sessions": 16000, "seconds": 50, "best_step": 20000, "train_excess": -0.004376155449851694, "test_excess": -0.006307199958258969, "turnover": 19.684076860397905}

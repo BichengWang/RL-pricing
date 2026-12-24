@@ -1,0 +1,24 @@
+{
+ "independent": {
+  "batches": 500,
+  "mean": -0.1866,
+  "se": 0.0896,
+  "passes": true,
+  "cpu_seconds": 784
+ },
+ "rloo": {
+  "batches": 500,
+  "mean": -0.0039,
+  "se": 0.0352,
+  "passes": true,
+  "cpu_seconds": 626
+ },
+ "rtg": {
+  "batches": 500,
+  "mean": -0.0124,
+  "se": 0.0258,
+  "passes": true,
+  "cpu_seconds": 596
+ },
+ "finite difference, relative error": 9.4e-06
+}

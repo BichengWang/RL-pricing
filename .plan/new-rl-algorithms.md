@@ -1,16 +1,19 @@
 # P2.9: new RL algorithms on top of arXiv v2
 
-Status: proposed 2026-12-22, **on hold since 2026-12-24**. Nothing is registered,
-and no study run has started. None starts before the industry data and the compute
-cap are approved ([#186](https://github.com/BichengWang/RL-pricing/issues/186)).
+Status: proposed 2026-12-22, **on hold since 2026-12-24**. No study run has
+started. None starts before the industry data and the compute cap are approved
+([#186](https://github.com/BichengWang/RL-pricing/issues/186)) and the
+[registration](../reports/r8-policy-gradient-reference/preregistration.md) has
+merged. The registration fixes the design; where it differs from this plan, it
+holds.
 
 It is report R8 and a paper of its own by Bicheng Wang and Yue Wu
 ([`decisions.md`](decisions.md), 2026-12-23 and 12-24). The paper is drafted in
 [financial-agent](https://github.com/BichengWang/financial-agent/tree/main/docs/paper)
 and goes to an ICLR workshop first
-([#188](https://github.com/BichengWang/RL-pricing/issues/188)). The registration is
-drafted in [#184](https://github.com/BichengWang/RL-pricing/pull/184); comments go
-there. Owner: Bicheng Wang.
+([#188](https://github.com/BichengWang/RL-pricing/issues/188)). Comments on the
+registration go on [#184](https://github.com/BichengWang/RL-pricing/pull/184).
+Owner: Bicheng Wang.
 
 Changed on 2026-12-23, while writing the draft: the noise of the sampled learning
 signals now has a formula, exact for a simple policy with linear rewards and
@@ -162,11 +165,11 @@ the whole window.
 
 | Panel | Train | Validation | Test | Role |
 | --- | --- | --- | --- | --- |
-| Planted markets (below) | 4,025 or 26,000 drawn sessions | 756 | 20,000 | The signal is known and new data are unlimited |
+| Planted markets (below) | 4,025 or 26,000 drawn sessions | 1,456 | 20,000 | The signal is known and new data are unlimited |
 | 12 US industry portfolios, [Ken French library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html), daily | From 1926-07-01, growing | The 3 years before each test block, to pick the checkpoint | 1963-01-01 to 2026-10-30 in 13 blocks of 5 years (the last is shorter), 16,065 sessions | Primary test on real returns |
-| `us-sectors`, `us-multi-asset`, `crypto-majors` | As on the leaderboard | 2015–2017; crypto 2022 | 2018–2025; crypto 2023–2025 | Secondary: 45 learned entries were already scored on these windows |
+| `us-sectors`, `us-multi-asset` | As on the leaderboard | 2015–2017 | 2018–2025 | Secondary: 45 learned entries were already scored on these windows. `crypto-majors` is left out: its coins list and delist during the sample, which the batched account does not support |
 | `paper-2021`, v2's setup C | 2000–2016 | 2017–2018 | 2019–2020 | Adds rows to v2's setup C table; descriptive |
-| Live track | To the freeze | – | Sessions after publication | Forward check |
+| Live track | To the freeze | – | Sessions after publication | Forward check, outside the registration |
 
 **Planted markets** resample the daily moves of `us-sectors` before 2015 in
 blocks, keep each day's co-movement and give every day a random sign, so past
@@ -191,7 +194,7 @@ hash, because CRSP revisions change past returns.
 | | Question | Measure |
 | --- | --- | --- |
 | Q1 | How noisy is each learning signal, and is the noise what the paper's formulas say? | Squared error of a batch gradient against the computed gradient over all training windows, at the same fixed policy; three training stages on every panel |
-| Q2 | How large is the training gap, and is it ordered by passes over the history divided by noise? | Log growth over 1/N on the arm's own training sessions; PPO, GRPO and returns-to-go also with ten times the samples |
+| Q2 | How large is the training gap, and do arms with a noisier learning signal gain less in training at the same number of samples? | Log growth over 1/N on the arm's own training sessions; PPO, GRPO and returns-to-go also with ten times the samples |
 | Q3 | Does it find a signal that exists? | Annualised log growth over 1/N on the seed's own test market, with no, a medium and a strong signal; 40 seeds in the primary cells, 20 elsewhere |
 | Q4 | Does it pay on real returns? | Sharpe difference on the industry panel, 1963–2026, returns averaged over ten seeds |
 
@@ -212,11 +215,12 @@ Five contrasts, two-sided:
   only.
 - **Q4 has two Holm families:** the five contrasts, and the eight arms against
   1/N. The test is the studentised block bootstrap registered for R7, in place of
-  the protocol's stationary bootstrap.
-- **"No difference"** means a 95% interval inside ±3 points a year (Q3) or ±0.15
-  Sharpe (Q4). At 16% volatility the second is about 2.4 points a year. A wider
-  interval that holds zero is inconclusive, and is called that. These statements
-  are per contrast and not adjusted.
+  the protocol's stationary bootstrap, at a fixed block of 126 sessions: on these
+  series R7's automatic length rejects a true null too often.
+- **"Small"** means a 95% interval inside ±3 points a year (Q3) or ±0.15 Sharpe
+  (Q4). At 16% volatility the second is about 2.4 points a year. A difference can
+  be significant and small. A wider interval that holds zero is inconclusive, and
+  is called that. These statements are per contrast and not adjusted.
 
 Contrast 2 also bears on FRPO's published claim. It tests the direction on other
 data, under its own rule in the registration, and gives no verdict on the size
@@ -236,14 +240,13 @@ leaderboard, and the ranked tasks reuse the industry settings.
 | GRPO beats PPO on planted markets, and the interval on real returns is wide | The algorithm matters when there is a signal to learn; whether the gain transfers stays open |
 | The computed gradient beats PPO and GRPO on real returns | At these budgets a sampled policy gradient cost this backtest something |
 | The computed gradient wins in training and not on new data | Its extra fit did not carry over here. The ten-times runs show whether RL does the same with more samples |
-| Nothing can be told apart, planted or real | No difference where the interval is inside the margin, and inconclusive where it is wider |
+| Nothing can be told apart, planted or real | At most a small difference where the interval is inside the margin, and inconclusive where it is wider |
 
 We publish whichever rows come out.
 
 ### Smallest effects
 
-Planning approximations; the registration replaces them with power simulated under
-its own tests, Holm included.
+Planning approximations. The registration (§9) has power under its own tests.
 
 - **Q3.** Over three pilot seeds the contrasts spread by 0.2 to 5.7 points a year.
   Forty seeds then detect 0.1 to 2.5 points (two-sided 5%, 80% power), and up to
@@ -273,22 +276,10 @@ its own tests, Holm included.
 
 ## Compute
 
-About 5,400 fits and 20 CPU-hours at the pilots' speed (3 to 15 seconds for a
-200,000-step fit on one M5 core), or seven hours on three processes. No GPU,
-API spend or purchase.
-
-| Part | Fits | CPU-hours |
-| --- | ---: | ---: |
-| Q1: gradient noise | – | 1.0 |
-| Q2 and Q3: planted markets, slow signal, placebo | 2,600 | 6.2 |
-| Q2: ten times the samples, for PPO, GRPO and returns-to-go | 120 | 2.3 |
-| Shipped PPO on the planted markets | 60 | 0.7 |
-| Tuning, planted and industry before 1963 | 1,440 | 4.0 |
-| Q4: industry walk-forward, 13 blocks, ten seeds | 1,040 | 5.1 |
-| Q4: ranked tasks and v2's window, five seeds | 160 | 0.8 |
-
-The registration draft counts again and gets 22 CPU-hours. Proposed cap: 30
-CPU-hours, not approved yet
+About 5,800 fits and 22 CPU-hours at the pilots' speed (3 to 17 seconds for a
+200,000-step fit on one M5 core), or eight hours on three processes. No GPU,
+API spend or purchase. The parts and their order are in the registration (§11).
+Proposed cap: 30 CPU-hours, not approved yet
 ([#186](https://github.com/BichengWang/RL-pricing/issues/186)).
 
 ## Order and dates
@@ -302,8 +293,7 @@ the laptop is also done with R5's L2 runs.
 | To 02-01 | The ICLR 2027 workshop version of the paper, from the theory and the planning runs ([#188](https://github.com/BichengWang/RL-pricing/issues/188)) |
 | 01-11 → 01-15 | Registration in its own pull request, with every planning script and output hashed in `prereg-observations/`; the literature search repeated |
 | 01-18 → 01-29 | Code and tests, after the registration merges |
-| 02-01 → 02-05 | Q1 to Q3 |
-| 02-08 → 02-12 | Q4 in one pass; GRPO and the computed gradient frozen for the live track |
+| 02-01 → 02-12 | All runs, in the order of the registration; GRPO and the computed gradient frozen for the live track |
 | 02-15 → 03-01 | Full paper with the results; a journal comes after ICLR ([#189](https://github.com/BichengWang/RL-pricing/issues/189)) |
 | 04-08 | Draft report to FRPO's authors |
 | 04-15 | Report and arXiv version published |
