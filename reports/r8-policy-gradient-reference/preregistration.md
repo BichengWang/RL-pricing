@@ -1,11 +1,13 @@
 # R8 pre-registration: sampled and computed policy gradients in portfolio backtests
 
-> **DRAFT FOR COMMENTS, 2026-12-24. Not registered.** It becomes the
-> registration when its pull request merges, not before 2027-01-08. The merge also
-> waits for the industry data (§5.2) and the cap of 30 CPU-hours (§11), which are
-> not approved yet ([#186](https://github.com/BichengWang/RL-pricing/issues/186)).
-> Until the merge no code of the study is committed and no study run starts. After
-> it, changes are dated addenda.
+> **DRAFT FOR COMMENTS. Not registered.** It has been on `main` since 2026-12-24 so
+> that it can be read and changed there. Comments go on
+> [#186](https://github.com/BichengWang/RL-pricing/issues/186). It becomes the
+> registration when a later pull request removes this note, which is what "the
+> merge" means in this file. That is not before 2027-01-08, and not before the
+> industry data (§5.2) and the cap of 30 CPU-hours (§11) are approved on the same
+> ticket. Until then no code of the study is committed and no study run starts.
+> After it, changes are dated addenda.
 
 Authors: Bicheng Wang and Yue Wu.
 
@@ -512,10 +514,10 @@ brought in line with this file:
 | `tests/test_group_pg.py` | the agreement gates; the second runs in full as a script |
 | `reports/r8-policy-gradient-reference/evidence/` | market generator, industry loader, runners, results of every seed, manifest |
 
-The code merges after this file and before any run. Its pull request holds the full
-job list, the library versions and the hash of every input; a new download with
-another hash is not used. `rl/bench/tasks.py`, `gym_env.py` and `offline.py` are not
-edited, because their bytes are in the hashes of existing entrants.
+The code merges after this file is final and before any run. Its pull request holds
+the full job list, the library versions and the hash of every input; a new download
+with another hash is not used. `rl/bench/tasks.py`, `gym_env.py` and `offline.py`
+are not edited, because their bytes are in the hashes of existing entrants.
 
 | Input | SHA-256 |
 | --- | --- |
@@ -531,7 +533,7 @@ statistics and figures only.
 | Dates | Step |
 | --- | --- |
 | To 2027-01-08 | Comments |
-| 01-11 to 01-15 | [#186](https://github.com/BichengWang/RL-pricing/issues/186) settled, literature search repeated, merge |
+| 01-11 to 01-15 | [#186](https://github.com/BichengWang/RL-pricing/issues/186) settled, literature search repeated, draft note removed |
 | 01-18 to 01-29 | Code and gates |
 | 02-01 to 02-12 | Runs, in the order of §11 |
 | 02-15 to 03-01 | Paper with the results |
