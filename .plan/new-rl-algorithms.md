@@ -3,9 +3,12 @@
 Status: proposed 2026-12-22. It becomes a paper of its own
 ([`decisions.md`](decisions.md), 2026-12-23), drafted in
 [`docs/paper-algorithms/`](../docs/paper-algorithms/README.md). Nothing is
-registered, and no study run has started. Four owner decisions are on the
-whiteboard ([rows 26 to 29](../WHITEBOARD.md)); comments go on the pull request or
-there. Owner: Bicheng Wang.
+registered, and no study run has started. The four open choices were settled on
+2026-12-24 ([`decisions.md`](decisions.md)): report R8, authors Bicheng Wang and
+Yue Wu, the industry data with a cap of 30 CPU-hours, and the Reinforcement
+Learning Journal by 2027-03-01. The registration is drafted in
+[#184](https://github.com/BichengWang/RL-pricing/pull/184); comments go there.
+Owner: Bicheng Wang.
 
 Changed on 2026-12-23, while writing the draft: the noise of the sampled learning
 signals now has a formula, exact for a simple policy with linear rewards and
@@ -286,7 +289,7 @@ Dates are proposals. The laptop holds R5's L2 runs until 2027-01-15.
 
 | Dates | Step |
 | --- | --- |
-| To 2027-01-08 | Comments on this plan and the draft; rows 26 to 29 decided |
+| To 2027-01-08 | Comments on this plan, the draft and the registration draft |
 | 01-11 → 01-15 | Registration in its own pull request, with every planning script and output hashed in `prereg-observations/`; the literature search repeated |
 | 01-18 → 01-29 | Code and tests, after the registration merges |
 | 02-01 → 02-05 | Q1 to Q3 |
