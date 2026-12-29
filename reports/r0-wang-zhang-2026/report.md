@@ -507,3 +507,5 @@ Finance and can differ from the hashed inputs; compare the SHA-256 values above.
 
 A separate [DDPG sensitivity run on refreshed Yahoo data](addendum-2026-12-02-ddpg-reconstruction.md)
 uses the archived same-close setup with new seeds and an Apple Silicon runtime.
+A [paired rerun](addendum-2026-12-29-ddpg-fill-timing.md) changes only the fill, from
+the signal close to the next open.
