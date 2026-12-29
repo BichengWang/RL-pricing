@@ -27,7 +27,7 @@ Updated 23:30 UTC.
 | P1.5 | ✅ | – |
 | P1.6 | ✅ done by M1 (#117) | Records carry `protocol_version: "2"` (schema 1 still read); a submission with a `retired` date leaves the ranking and its records are listed apart (`rl/bench/leaderboard.py`) |
 | P1.7 | not started | Due 12-15 |
-| P1.8 | ◐ | "Submit a policy" template added 11-07; labels `nomination` and `submission` created 11-07 (the nomination template's label had not existed, so earlier issues carry none). No nomination yet |
+| P1.8 | ✅ | "Submit a policy" template added 11-07; labels `nomination` and `submission` created 11-07 (the nomination template's label had not existed, so earlier issues carry none). First nomination ([#185](https://github.com/BichengWang/RL-pricing/issues/185)) scored 3.45 on 12-29 |
 
 **Protocol correction (#138).** The rule of thumb for the standard error of
 a Sharpe ratio in [`lab-protocol.md`](lab-protocol.md) put the annual Sharpe

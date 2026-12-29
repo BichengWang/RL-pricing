@@ -22,6 +22,7 @@ is how targets are scored and which ones were chosen.
 | TradingAgents (backtest) | 2024-01-01 → 2024-03-29: cumulative return 23–27%, Sharpe 5.60–8.21 on AAPL, GOOGL, AMZN | 3 | 4 | 5 | 4 | 3 | **3.80** | **R2** |
 | AlphaMix+, PRUDEX-Compass, TMLR 2023 | Risk-aware mixture-of-experts RL; best Sharpe (1.64) with lower seed variance | 4 | 3 | 3 | 4 | 4 | 3.55 | R4 candidate |
 | RD-Agent(Q), Microsoft, NeurIPS 2025 | CSI 300 test 2017–2020: IC 0.0532, annual return 14.21%, IR 1.74 | 5 | 2 | 4 | 3 | 2 | 3.45 | R4 candidate |
+| DAPO stock agent, Zha & Liu, IEEE IDS 2025, arXiv 2505.06408 ([#185](https://github.com/BichengWang/RL-pricing/issues/185), scored 2026-12-29) | Nasdaq-100, 2020–2023: cumulative return 230.49%, information ratio 0.37, against about 215% and 0.0078 for CPPO-DeepSeek | 3 | 4 | 2 | 5 | 4 | 3.45 | Candidate for R9 or R10 |
 | ai-hedge-fund (64k stars) | No formal performance claims; README says educational | 1 | 3 | 5 | 3 | 3 | 2.80 | Live ledger entrant only |
 | FinRL-DeepSeek, Benhenda, arXiv 2502.07393 (contest 2025 task 1) | PPO / CPPO-DeepSeek beat Nasdaq-100 in two runs; LLM infusion hurts PPO and helps CPPO | 2 | 3 | 3 | 2 | 3 | 2.55 | **R5** (v2.0.0, decided 2026-11-01); the one prior re-test is a two-seed reimplementation, not the authors' code |
 
@@ -51,6 +52,12 @@ re-tests.
   qualitative and rest on two stochastic runs, so the test is seeds, next-open
   fills and a recall probe for the LLMs that scored the news
   ([pre-registration](../reports/r5-finrl-deepseek/preregistration.md)).
+- **DAPO stock agent (first nomination).** It reuses R5's data and baseline, so
+  most of the test exists. The claim is one run, the paper states no seeds or
+  fees, and it compares its reward weights on the test window it reports. The
+  repository has no licence: we can run it, not redistribute it. It ties
+  RD-Agent(Q) and sits just below AlphaMix+; the slot is decided when R9 is
+  scheduled.
 
 ## Sources
 
@@ -58,6 +65,7 @@ re-tests.
 - TradingAgents: arXiv 2412.20138 v7 (2025-06-03), Table 1; QuantHarness, arXiv 2509.09995.
 - ai-hedge-fund: README; issue #720 (recall measured 2026-09-24); PR #721.
 - FinRL-DeepSeek: arXiv 2502.07393 v1; code `benstaf/FinRL_DeepSeek`; "FinRL-DeepSeek Revisited" (Cambridge Open Engage, 2026-09-15; two seeds, own reimplementation).
+- DAPO stock agent: arXiv 2505.06408 v2, Tables 1 and 2, Figs. 1 and 2; code `Ruijian-Zha/FinRL-DAPO-SR` (68 stars, last push 2025-05-23), read 2026-12-29.
 - AlphaMix+: PRUDEX-Compass, TMLR 2023, arXiv 2302.00586.
 - RD-Agent(Q): NeurIPS 2025; critique in AutoScientist-Quant, arXiv 2608.28632.
 - Star counts: GitHub API, 2026-10-14.
