@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark run row",
+  "description": "One row of rl-pricing bench runs; annual return and drawdown are fractions, turnover is annualised, undefined metrics are null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "setup", "task", "submission", "seed", "sharpe", "annual_return", "max_drawdown", "turnover", "benchmark_sharpe"],
+  "properties": {
+    "source": {"type": "string", "enum": ["historical", "r0"], "description": "Historical leaderboard record or R0 share-environment evidence."},
+    "setup": {"type": ["string", "null"], "enum": ["A", "B", "C", null], "description": "R0: A turbulence rule on, B off, C historical paper-2021; null on other tasks."},
+    "task": {"type": "string"},
+    "submission": {"type": "string"},
+    "seed": {"type": "integer"},
+    "sharpe": {"type": ["number", "null"]},
+    "annual_return": {"type": ["number", "null"], "description": "Compound annual growth rate as a fraction."},
+    "max_drawdown": {"type": ["number", "null"], "description": "Signed drawdown as a fraction."},
+    "turnover": {"type": ["number", "null"], "description": "Mean session traded notional / pre-trade equity, times periods per year; null when unrecorded."},
+    "benchmark_sharpe": {"type": ["number", "null"], "description": "Sharpe of this run's own stored 1/N benchmark."}
+  }
+}

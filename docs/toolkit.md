@@ -6,6 +6,17 @@ predates it: FinRL-style share trading, portfolio allocation, the LSTM
 forecaster and the rolling ensemble, driven by `python main.py --mode ...`
 (or the installed `rl-pricing` command).
 
+`rl-pricing bench fees` regenerates [fee sensitivity](../leaderboard/FEES.md),
+including how many single runs beat 1/N at each fee and the median ΔSharpe.
+
+`rl-pricing bench runs --task paper-2021 --submission ddpg --format json`
+prints one row per stored run (CSV by default): every historical record, and
+R0's 50 share-environment runs when `reports/` is present. `setup` is R0's A
+(turbulence rule on), B (off) or C (the `paper-2021` records). Metrics are
+computed from the stored equity curves at the recorded fee; anything
+unrecorded or undefined is null. Fields and units are in the
+[JSON Schema](schemas/bench-run.schema.json).
+
 ## Quick start (offline)
 
 The synthetic data source generates correlated random-walk prices, so this
