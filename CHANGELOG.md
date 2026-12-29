@@ -19,6 +19,14 @@ A major release is needed to break any of these:
 Other modules, including the share-trading toolkit's Python functions, may
 change in minor releases.
 
+## Unreleased
+
+- Fee sensitivity adds per-entry single-run counts and headline run totals,
+  runs ahead of 1/N and median entry-task ΔSharpe, retaining schema 1 and
+  existing values.
+- `rl-pricing bench runs` queries typed per-run historical and R0 metrics as
+  CSV or JSON, with task/submission filters and a documented JSON Schema.
+
 ## 2.0.0 (2026-11-02)
 
 Modern policies on stronger instruments ([`.plan/v2.md`](.plan/v2.md)):

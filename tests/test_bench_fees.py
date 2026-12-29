@@ -7,7 +7,7 @@ import pytest
 
 from rl.bench.data import load_task_data
 from rl.bench.engine import simulate
-from rl.bench.fees import _crossings, break_even_fee, build, render_markdown, write_fees
+from rl.bench.fees import _counts, _crossings, break_even_fee, build, render_markdown, write_fees
 from rl.bench.policies.baselines import Momentum
 from rl.bench.scoring import annualised_sharpe, reprice
 from rl.bench.tasks import TASKS, get_task
@@ -119,6 +119,7 @@ def test_build_finds_the_break_even_fee_and_crossings_of_each_entry(fee_root):
     # Ahead of 1/N through 10 bp, behind from 25 bp: one sign change.
     assert [d > 0 for d in entries["a2c"]["delta_sharpe"]] == [True] * 5 + [False] * 2
     assert _crossings(entries["a2c"]) == 1
+    assert entries["a2c"]["runs_ahead"] == [1] * 5 + [0] * 2
     assert entries["trailer"]["break_even_bp"] is None and all(d < 0 for d in entries["trailer"]["delta_sharpe"])
     assert entries["leader"]["break_even_bp"] is None and all(d > 0 for d in entries["leader"]["delta_sharpe"])
     assert not math.isfinite(entries["cash"]["sharpe"][0]) and entries["cash"]["break_even_bp"] is None
@@ -137,7 +138,49 @@ def test_build_counts_entries_ahead_of_one_over_n_per_group_and_fee(fee_root):
         assert (rows[fee]["SB3 RL and LSTM"]["entries"], rows[fee]["SB3 RL and LSTM"]["ahead"]) == (1, ahead)
     # Always ahead, never ahead; cash (no Sharpe) is not counted.
     assert all(row["Other learned"]["ahead"] == 1 for row in rows.values())
-    assert all(row["Rule-based"] == {"entries": 1, "ahead": 0, "significant": 0} for row in rows.values())
+    for row in rows.values():
+        count = row["Rule-based"]
+        assert {k: count[k] for k in ("entries", "ahead", "significant")} == {
+            "entries": 1, "ahead": 0, "significant": 0}
+        assert (count["runs"], count["runs_ahead"]) == (1, 0)
+        assert count["median_delta_sharpe"] < 0
+
+
+def test_runs_are_repriced_alone_against_the_entries_own_benchmark(fee_root):
+    record = _record("a2c", "A2C", "rl", 0.0)
+    record["benchmark"]["equity"] = _equity((1 + BENCH_RETURNS) * 1.002 - 1)
+    record["runs"] = [
+        {**_record("a2c", "A2C", "rl", edge)["runs"][0], "seed": seed}
+        for seed, edge in enumerate((0.003, 0.0005))
+    ] + [
+        {"seed": 2, "equity": [1.0] * (SESSIONS + 1), "turnover": [0.0] * SESSIONS},
+        {"seed": 3, "equity": record["benchmark"]["equity"], "turnover": [0.0] * SESSIONS},  # tie
+    ]
+    _write(fee_root, record)
+    summary = build(fee_root)
+    section = summary["sections"][0]
+    entry = next(e for e in section["entries"] if e["id"] == "a2c")
+    own = (record["benchmark"]["equity"], [0.0] * SESSIONS)
+    for at, bp in enumerate(section["fees_bp"]):
+        benchmark = annualised_sharpe(reprice(*own, CHARGED, bp * 1e-4), 252)
+        gaps = [annualised_sharpe(reprice(r["equity"], r["turnover"], CHARGED, bp * 1e-4), 252) - benchmark
+                for r in record["runs"]]
+        assert entry["runs_ahead"][at] == sum(math.isfinite(gap) and gap > 0 for gap in gaps) == 1
+    count = summary["headline"]["ranked"]["rows"][0]["groups"]["SB3 RL and LSTM"]
+    assert (count["ahead"], count["runs_ahead"], count["runs"]) == (0, 1, 4)
+
+
+def test_counts_skip_non_finite_entries_and_take_median_over_all_counted_entries():
+    entries = [
+        {"group": "SB3 RL and LSTM", "delta_sharpe": [delta], "p_value": [0.5],
+         "seeds": 5, "runs_ahead": [ahead]}
+        for delta, ahead in ((-3.0, 0), (-1.0, 2), (2.0, 4), (math.nan, 5), (math.inf, 5))
+    ]
+    counts = _counts([{"fees_bp": [0.0], "entries": entries}], 0.0)
+    assert counts["SB3 RL and LSTM"] == {
+        "entries": 3, "ahead": 1, "significant": 0, "runs": 15, "runs_ahead": 6, "median_delta_sharpe": -1.0}
+    assert counts["Other learned"]["runs"] == 0
+    assert math.isnan(counts["Other learned"]["median_delta_sharpe"])
 
 
 def test_build_leaves_out_retired_demo_and_non_historical_records_and_tasks_without_one_over_n(fee_root):
@@ -166,6 +209,7 @@ def test_write_fees_writes_the_json_and_markdown_that_leaderboard_publishes(fee_
     assert entries["a2c"]["break_even_bp"] == 20.0  # rounded to 4 decimals
     # Undefined floats are written as null, not NaN.
     assert entries["cash"]["sharpe"][0] is None and entries["cash"]["delta_sharpe"][0] is None
+    assert entries["cash"]["runs_ahead"] == [0] * 7
     assert (fee_root / "FEES.md").read_text() == render_markdown(summary)
 
 
@@ -182,6 +226,10 @@ def test_markdown_renders_each_break_even_case_and_the_headline_table(fee_root, 
     assert ("Groups: *SB3 RL and LSTM*: A2C; *Other learned*: Leader; *Rule-based*: Trailer. "
             "Constant-return entries (cash) have no Sharpe ratio and are left out.") in text
     assert "(no entry's ΔSharpe changes sign more than once on the fee grid)" in text
+    assert "## Single runs ahead of 1/N and median ΔSharpe" in text
+    assert "Runs share price paths, so these counts are not success probabilities." in text
+    count = build(fee_root)["headline"]["ranked"]["rows"][0]["groups"]["SB3 RL and LSTM"]
+    assert "| as charged (10 bp) | 1 / 1; {:+.2f} |".format(count["median_delta_sharpe"]) in text
     assert "### {} — `us-sectors`".format(TASKS["us-sectors"].title) in lines
     assert "2020-01-02 to 2020-03-25 (60 sessions) · fee charged 10 bp per side" in lines
     row = {line.split(" | ")[0]: line for line in lines if line.startswith("| ")}

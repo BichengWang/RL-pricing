@@ -40,6 +40,36 @@ Pairs with a higher Sharpe ratio than 1/N at each fee, out of all pairs in the g
 
 Groups: *SB3 RL and LSTM*: A2C, CVaR-PPO, DDPG, LSTM forecast, PPO, PPO (tuned), SAC, SAC (tuned), TD3; *Other learned*: Behaviour cloning, Breadth Budget, CQL, Decision Transformer, IQL; *Rule-based*: 1/N monthly rebalance, Inverse volatility, Minimum variance, Momentum (top 3), Trend following (200d SMA). Constant-return entries (cash) have no Sharpe ratio and are left out.
 
+## Single runs ahead of 1/N and median ΔSharpe
+
+Each cell gives runs ahead / total runs in the counted entries, then the median entry-task ΔSharpe (from seed-averaged returns, including entries behind 1/N). Each run is re-priced alone against its entry's own benchmark; undefined Sharpe differences do not count as ahead. Runs share price paths, so these counts are not success probabilities.
+
+**Ranked tasks**: `crypto-majors`, `us-multi-asset`, `us-sectors`
+
+| Fee per side | SB3 RL and LSTM | Other learned | Rule-based |
+| --- | --- | --- | --- |
+| as charged (5 bp or 10 bp) | 5 / 135; -0.14 | 22 / 62; -0.02 | 4 / 15; -0.04 |
+| 0 bp | 63 / 135; +0.01 | 28 / 62; +0.02 | 5 / 15; -0.04 |
+| 1 bp | 48 / 135; -0.01 | 28 / 62; +0.01 | 5 / 15; -0.04 |
+| 2 bp | 34 / 135; -0.05 | 26 / 62; +0.01 | 4 / 15; -0.04 |
+| 5 bp | 15 / 135; -0.10 | 23 / 62; -0.02 | 4 / 15; -0.04 |
+| 10 bp | 4 / 135; -0.22 | 20 / 62; -0.06 | 4 / 15; -0.04 |
+| 25 bp | 0 / 135; -0.56 | 12 / 62; -0.13 | 4 / 15; -0.07 |
+| 50 bp | 0 / 135; -1.16 | 12 / 62; -0.22 | 3 / 15; -0.12 |
+
+**Re-evaluations (survivorship-biased, not ranked)**: `paper-2021`
+
+| Fee per side | SB3 RL and LSTM | Rule-based |
+| --- | --- | --- |
+| as charged (10 bp) | 0 / 30; -0.34 | 1 / 5; -0.10 |
+| 0 bp | 10 / 30; -0.01 | 1 / 5; -0.10 |
+| 1 bp | 9 / 30; -0.04 | 1 / 5; -0.10 |
+| 2 bp | 7 / 30; -0.06 | 1 / 5; -0.10 |
+| 5 bp | 3 / 30; -0.15 | 1 / 5; -0.10 |
+| 10 bp | 0 / 30; -0.34 | 1 / 5; -0.10 |
+| 25 bp | 0 / 30; -0.87 | 1 / 5; -0.11 |
+| 50 bp | 0 / 30; -1.77 | 1 / 5; -0.12 |
+
 ## By task
 
 Fee columns give ΔSharpe vs 1/N (one-sided p) at that fee; the ◆ row gives 1/N's own Sharpe, so an entry's Sharpe is the ◆ value plus its ΔSharpe. Rows follow the Sharpe ratio at the charged fee.

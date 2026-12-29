@@ -104,13 +104,19 @@ def _section(task_id: str, records: list[dict]) -> dict | None:
             continue
         runs = [(run["equity"], run["turnover"]) for run in record["runs"]]
         own = (record["benchmark"]["equity"], bench_turnover)
-        sharpe, delta, p_value = [], [], []
+        sharpe, delta, p_value, runs_ahead = [], [], [], []
         for bp in fees_bp:
             averaged = _averaged(runs, charged, bp * _BP)
             sharpe.append(scoring.annualised_sharpe(averaged, ppy))
             d, p = scoring.sharpe_difference(averaged, scoring.reprice(*own, charged, bp * _BP), ppy)
             delta.append(d)
             p_value.append(p)
+            benchmark_sharpe = scoring.annualised_sharpe(scoring.reprice(*own, charged, bp * _BP), ppy)
+            gaps = [
+                scoring.annualised_sharpe(scoring.reprice(*run, charged, bp * _BP), ppy) - benchmark_sharpe
+                for run in runs
+            ]
+            runs_ahead.append(sum(math.isfinite(gap) and gap > 0 for gap in gaps))
         even = break_even_fee(runs, own, charged, ppy)
         entries.append(
             {
@@ -123,6 +129,7 @@ def _section(task_id: str, records: list[dict]) -> dict | None:
                 "sharpe": sharpe,
                 "delta_sharpe": delta,
                 "p_value": p_value,
+                "runs_ahead": runs_ahead,
                 "break_even_bp": None if even is None else even / _BP,
             }
         )
@@ -150,8 +157,15 @@ def _section(task_id: str, records: list[dict]) -> dict | None:
 
 
 def _counts(sections: list[dict], fee) -> dict:
-    """Entry-task pairs per group, and how many lead 1/N (and with p < 0.05), at ``fee`` bp or "charged"."""
-    counts = {group: {"entries": 0, "ahead": 0, "significant": 0} for group in GROUPS}
+    """Entry/run totals and median entry ΔSharpe per group, at ``fee`` bp or "charged".
+
+    Entries with undefined ΔSharpe are excluded, along with their runs.
+    """
+    counts = {
+        group: {"entries": 0, "ahead": 0, "significant": 0, "runs": 0, "runs_ahead": 0}
+        for group in GROUPS
+    }
+    deltas = {group: [] for group in GROUPS}
     for section in sections:
         at = section["fees_bp"].index(section["charged_bp"] if fee == "charged" else fee)
         for entry in section["entries"]:
@@ -161,6 +175,11 @@ def _counts(sections: list[dict], fee) -> dict:
             count["entries"] += 1
             count["ahead"] += entry["delta_sharpe"][at] > 0
             count["significant"] += entry["p_value"][at] < 0.05
+            count["runs"] += entry["seeds"]
+            count["runs_ahead"] += entry["runs_ahead"][at]
+            deltas[entry["group"]].append(entry["delta_sharpe"][at])
+    for group, count in counts.items():
+        count["median_delta_sharpe"] = float(np.median(deltas[group])) if deltas[group] else float("nan")
     return counts
 
 
@@ -294,6 +313,33 @@ def render_markdown(summary: dict) -> str:
             "; ".join("*{}*: {}".format(group, ", ".join(sorted(members[group]))) for group in GROUPS if members[group])
         ),
         "",
+        "## Single runs ahead of 1/N and median ΔSharpe",
+        "",
+        "Each cell gives runs ahead / total runs in the counted entries, then the median entry-task ΔSharpe "
+        "(from seed-averaged returns, including entries behind 1/N). Each run is re-priced alone against its "
+        "entry's own benchmark; undefined Sharpe differences do not count as ahead. Runs share price paths, "
+        "so these counts are not success probabilities.",
+        "",
+    ]
+    for role, headline in summary["headline"].items():
+        shown = [g for g in GROUPS if headline["rows"][0]["groups"][g]["entries"]]
+        rows = []
+        for row in headline["rows"]:
+            label = (
+                "as charged ({})".format(" or ".join(_bp(c) for c in charged[role]))
+                if row["fee_bp"] == "charged" else _bp(row["fee_bp"])
+            )
+            rows.append([label] + [
+                "{} / {}; {}".format(c["runs_ahead"], c["runs"], leaderboard._fmt(c["median_delta_sharpe"], "{:+.2f}"))
+                for c in (row["groups"][g] for g in shown)
+            ])
+        lines += [
+            "**{}**: {}".format(_ROLES[role], ", ".join("`{}`".format(t) for t in headline["tasks"])),
+            "",
+            *leaderboard._table(["Fee per side", *shown], rows),
+            "",
+        ]
+    lines += [
         "## By task",
         "",
         "Fee columns give ΔSharpe vs 1/N (one-sided p) at that fee; the ◆ row gives 1/N's own Sharpe, so an "
