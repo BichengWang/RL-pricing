@@ -3,6 +3,12 @@
 Protocol for 55 runs, merged before any of them. It extends the
 [fill-timing protocol](../ddpg-fill-timing/protocol.md) and changes no R0 or R7 verdict.
 
+**Note, 2026-12-29, before any full-length run.** The first dispatch (workflow run
+52649998187) is void: a mistake in the workflow left the smoke flag on, so all 55 runs
+trained one episode (4,779 steps) instead of 100,000 steps. The step counts showed it, and
+no return, Sharpe ratio or drawdown from that attempt was read. The design below is
+unchanged. The workflow now fails if a run stops short of 100,000 steps.
+
 ## Question
 
 R0's setups differ from the archived DDPG code in the fill, the fee base and the
