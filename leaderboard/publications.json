@@ -55,6 +55,10 @@
     "published_at": "2026-11-02T20:00:58+00:00",
     "freeze_sha256": "61f02d641e0201bb803f7e1d523bc2d1f772d26ab93fc4deeb9a2e5aaf8ae929"
   },
+  "crra-window/us-multi-asset": {
+    "published_at": "2026-12-30T00:41:40+00:00",
+    "freeze_sha256": "522c4a82800714a5d164ddce164089b521b9a150282b9cb9748207312f9c5910"
+  },
   "cvar-ppo/crypto-majors": {
     "published_at": "2026-11-02T20:00:58+00:00",
     "freeze_sha256": "79f9825f4df50b7575731abce4f2f49927f3276f34134a2155c294c9d05328a1"

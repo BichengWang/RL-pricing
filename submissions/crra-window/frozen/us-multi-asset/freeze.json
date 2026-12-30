@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "protocol_version": "2",
+  "code": {
+    "package_version": "2.0.0",
+    "git_commit": "414b5866be2ebad14532f6a2158fe614630986c6",
+    "code_sha256": "3ea16c33e4b7c47e3b7b477721943f1447de30a17305fe3cbfc9e8f79531becd"
+  },
+  "cohort": 1,
+  "submission_sha256": "144ab4a3396adcbbda399e8a9204bf2cb3ce70f3389916ef9482943572b870b4",
+  "task": "us-multi-asset",
+  "submission": "crra-window",
+  "policy": "policy.py:WindowUtility",
+  "params": {
+    "months": 60,
+    "gamma": 8
+  },
+  "fitted_through": "2026-12-29",
+  "validation_start": "2023-12-29",
+  "frozen_at": "2026-12-30T00:41:39+00:00",
+  "seeds": [
+    0
+  ],
+  "data_sha256": "8609d2e9794363c7c301be4f8a73068ce3c4154d4b1c97054124dc5f942e1526",
+  "commit": "414b5866be2ebad14532f6a2158fe614630986c6",
+  "artifacts": {}
+}

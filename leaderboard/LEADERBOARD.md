@@ -39,27 +39,28 @@ Fixed public split: fit before the test window, then trade it.
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Breadth Budget](../submissions/breadth-budget/) | other | 0.74 | 64.8% | 6.5% | -19.2% | 2.5× | 0.65 | 0.6% (t=0.6) | +0.01 (p=0.462) | 0.98 | 1 |
-| 2 | **1/N buy and hold** ◆ | baseline | 0.73 | 96.8% | 8.9% | -26.6% | 0.1× | 1.00 | 0.0% | – | 0.98 | – |
-| 3 | [Momentum (top 3)](../submissions/momentum/) | baseline | 0.72 | 112.1% | 9.9% | -23.7% | 5.0× | 0.87 | 2.4% (t=0.7) | -0.01 (p=0.506) | 0.98 | 1 |
-| 4 | [1/N monthly rebalance](../submissions/equal-weight-monthly/) | baseline | 0.69 | 84.7% | 8.0% | -25.8% | 0.4× | 0.95 | -0.4% (t=-0.8) | -0.04 (p=0.827) | 0.97 | 1 |
-| 5 | [IQL](../submissions/iql/) | rl | 0.68 ± 0.07 | 69.8% | 6.8% | -23.3% | 12.3× | 0.79 | -0.2% (t=-0.2) | -0.04 (p=0.714) | 0.77 | 5 |
-| 6 | [A2C](../submissions/a2c/) | rl | 0.66 ± 0.02 | 72.8% | 7.1% | -23.8% | 7.2× | 0.87 | -0.6% (t=-1.2) | -0.06 (p=0.940) | 0.97 | 5 |
-| 7 | [Inverse volatility](../submissions/inverse-volatility/) | baseline | 0.66 | 59.4% | 6.0% | -24.2% | 1.1× | 0.72 | -0.4% (t=-0.4) | -0.07 (p=0.777) | 0.97 | 1 |
-| 8 | [Behaviour cloning](../submissions/bc/) | rl | 0.61 ± 0.18 | 71.3% | 6.7% | -24.9% | 15.3× | 0.77 | 0.0% (t=0.0) | -0.02 (p=0.600) | 0.79 | 5 |
-| 9 | [LSTM forecast](../submissions/lstm-forecast/) | forecast | 0.60 ± 0.08 | 90.4% | 8.4% | -30.7% | 34.9× | 1.09 | -1.0% (t=-0.6) | -0.10 (p=0.868) | 0.96 | 5 |
-| 10 | [PPO](../submissions/ppo/) | rl | 0.60 ± 0.01 | 64.9% | 6.5% | -24.2% | 24.1× | 0.89 | -1.3% (t=-2.3) | -0.12 (p=0.999) | 0.95 | 5 |
-| 11 | [CVaR-PPO](../submissions/cvar-ppo/) | rl | 0.59 ± 0.02 | 61.3% | 6.2% | -24.0% | 23.8× | 0.87 | -1.5% (t=-2.7) | -0.14 (p=0.999) | 0.68 | 5 |
-| 12 | [SAC (tuned)](../submissions/sac-tuned/) | rl | 0.58 ± 0.06 | 62.5% | 6.3% | -25.2% | 22.7× | 0.88 | -1.4% (t=-1.9) | -0.14 (p=0.995) | 0.58 | 5 |
-| 13 | [PPO (tuned)](../submissions/ppo-tuned/) | rl | 0.58 ± 0.01 | 60.5% | 6.1% | -24.4% | 23.6× | 0.88 | -1.6% (t=-2.9) | -0.15 (p=1.000) | 0.57 | 5 |
-| 14 | [Trend following (200d SMA)](../submissions/trend-following/) | baseline | 0.57 | 39.1% | 4.2% | -15.6% | 2.4× | 0.49 | -0.1% (t=-0.1) | -0.16 (p=0.774) | 0.94 | 1 |
-| 15 | [Minimum variance](../submissions/minimum-variance/) | baseline | 0.54 | 29.9% | 3.3% | -21.4% | 1.0× | 0.34 | 0.3% (t=0.2) | -0.19 (p=0.771) | 0.93 | 1 |
-| 16 | [Decision Transformer](../submissions/decision-transformer/) | rl | 0.52 ± 0.32 | 75.8% | 6.3% | -29.9% | 6.3× | 0.81 | -0.4% (t=-0.2) | -0.07 (p=0.803) | 0.75 | 5 |
-| 17 | [SAC](../submissions/sac/) | rl | 0.52 ± 0.15 | 54.2% | 5.5% | -27.2% | 45.9× | 0.88 | -2.1% (t=-2.1) | -0.20 (p=1.000) | 0.93 | 5 |
-| 18 | [CQL](../submissions/cql/) | rl | 0.48 ± 0.19 | 35.3% | 3.7% | -22.1% | 6.9× | 0.40 | 0.2% (t=0.1) | -0.18 (p=0.773) | 0.64 | 5 |
-| 19 | [TD3](../submissions/td3/) | rl | 0.27 ± 0.06 | 24.5% | 2.8% | -30.2% | 148.9× | 0.89 | -4.6% (t=-2.0) | -0.43 (p=1.000) | 0.80 | 5 |
-| 20 | [DDPG](../submissions/ddpg/) | rl | 0.21 ± 0.19 | 19.3% | 2.0% | -32.1% | 155.4× | 0.92 | -5.6% (t=-2.8) | -0.50 (p=1.000) | 0.74 | 5 |
-| 21 | [Cash](../submissions/cash/) | baseline | – | 0.0% | 0.0% | 0.0% | 0.0× | 0.00 | 0.0% | – | – | 1 |
+| 1 | [Window Utility](../submissions/crra-window/) | other | 0.85 | 118.8% | 10.3% | -26.6% | 1.0× | 0.90 | 2.2% (t=1.4) | +0.12 (p=0.179) | 0.75 | 1 |
+| 2 | [Breadth Budget](../submissions/breadth-budget/) | other | 0.74 | 64.8% | 6.5% | -19.2% | 2.5× | 0.65 | 0.6% (t=0.6) | +0.01 (p=0.462) | 0.98 | 1 |
+| 3 | **1/N buy and hold** ◆ | baseline | 0.73 | 96.8% | 8.9% | -26.6% | 0.1× | 1.00 | 0.0% | – | 0.98 | – |
+| 4 | [Momentum (top 3)](../submissions/momentum/) | baseline | 0.72 | 112.1% | 9.9% | -23.7% | 5.0× | 0.87 | 2.4% (t=0.7) | -0.01 (p=0.506) | 0.98 | 1 |
+| 5 | [1/N monthly rebalance](../submissions/equal-weight-monthly/) | baseline | 0.69 | 84.7% | 8.0% | -25.8% | 0.4× | 0.95 | -0.4% (t=-0.8) | -0.04 (p=0.827) | 0.97 | 1 |
+| 6 | [IQL](../submissions/iql/) | rl | 0.68 ± 0.07 | 69.8% | 6.8% | -23.3% | 12.3× | 0.79 | -0.2% (t=-0.2) | -0.04 (p=0.714) | 0.77 | 5 |
+| 7 | [A2C](../submissions/a2c/) | rl | 0.66 ± 0.02 | 72.8% | 7.1% | -23.8% | 7.2× | 0.87 | -0.6% (t=-1.2) | -0.06 (p=0.940) | 0.97 | 5 |
+| 8 | [Inverse volatility](../submissions/inverse-volatility/) | baseline | 0.66 | 59.4% | 6.0% | -24.2% | 1.1× | 0.72 | -0.4% (t=-0.4) | -0.07 (p=0.777) | 0.97 | 1 |
+| 9 | [Behaviour cloning](../submissions/bc/) | rl | 0.61 ± 0.18 | 71.3% | 6.7% | -24.9% | 15.3× | 0.77 | 0.0% (t=0.0) | -0.02 (p=0.600) | 0.79 | 5 |
+| 10 | [LSTM forecast](../submissions/lstm-forecast/) | forecast | 0.60 ± 0.08 | 90.4% | 8.4% | -30.7% | 34.9× | 1.09 | -1.0% (t=-0.6) | -0.10 (p=0.868) | 0.96 | 5 |
+| 11 | [PPO](../submissions/ppo/) | rl | 0.60 ± 0.01 | 64.9% | 6.5% | -24.2% | 24.1× | 0.89 | -1.3% (t=-2.3) | -0.12 (p=0.999) | 0.95 | 5 |
+| 12 | [CVaR-PPO](../submissions/cvar-ppo/) | rl | 0.59 ± 0.02 | 61.3% | 6.2% | -24.0% | 23.8× | 0.87 | -1.5% (t=-2.7) | -0.14 (p=0.999) | 0.68 | 5 |
+| 13 | [SAC (tuned)](../submissions/sac-tuned/) | rl | 0.58 ± 0.06 | 62.5% | 6.3% | -25.2% | 22.7× | 0.88 | -1.4% (t=-1.9) | -0.14 (p=0.995) | 0.58 | 5 |
+| 14 | [PPO (tuned)](../submissions/ppo-tuned/) | rl | 0.58 ± 0.01 | 60.5% | 6.1% | -24.4% | 23.6× | 0.88 | -1.6% (t=-2.9) | -0.15 (p=1.000) | 0.57 | 5 |
+| 15 | [Trend following (200d SMA)](../submissions/trend-following/) | baseline | 0.57 | 39.1% | 4.2% | -15.6% | 2.4× | 0.49 | -0.1% (t=-0.1) | -0.16 (p=0.774) | 0.94 | 1 |
+| 16 | [Minimum variance](../submissions/minimum-variance/) | baseline | 0.54 | 29.9% | 3.3% | -21.4% | 1.0× | 0.34 | 0.3% (t=0.2) | -0.19 (p=0.771) | 0.93 | 1 |
+| 17 | [Decision Transformer](../submissions/decision-transformer/) | rl | 0.52 ± 0.32 | 75.8% | 6.3% | -29.9% | 6.3× | 0.81 | -0.4% (t=-0.2) | -0.07 (p=0.803) | 0.75 | 5 |
+| 18 | [SAC](../submissions/sac/) | rl | 0.52 ± 0.15 | 54.2% | 5.5% | -27.2% | 45.9× | 0.88 | -2.1% (t=-2.1) | -0.20 (p=1.000) | 0.93 | 5 |
+| 19 | [CQL](../submissions/cql/) | rl | 0.48 ± 0.19 | 35.3% | 3.7% | -22.1% | 6.9× | 0.40 | 0.2% (t=0.1) | -0.18 (p=0.773) | 0.64 | 5 |
+| 20 | [TD3](../submissions/td3/) | rl | 0.27 ± 0.06 | 24.5% | 2.8% | -30.2% | 148.9× | 0.89 | -4.6% (t=-2.0) | -0.43 (p=1.000) | 0.80 | 5 |
+| 21 | [DDPG](../submissions/ddpg/) | rl | 0.21 ± 0.19 | 19.3% | 2.0% | -32.1% | 155.4× | 0.92 | -5.6% (t=-2.8) | -0.50 (p=1.000) | 0.74 | 5 |
+| 22 | [Cash](../submissions/cash/) | baseline | – | 0.0% | 0.0% | 0.0% | 0.0× | 0.00 | 0.0% | – | – | 1 |
 
 ### US sector rotation — `us-sectors`
 

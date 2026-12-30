@@ -29,12 +29,12 @@
        "median_delta_sharpe": -0.1388
       },
       "Other learned": {
-       "entries": 14,
-       "ahead": 5,
+       "entries": 15,
+       "ahead": 6,
        "significant": 2,
-       "runs": 62,
-       "runs_ahead": 22,
-       "median_delta_sharpe": -0.0243
+       "runs": 63,
+       "runs_ahead": 23,
+       "median_delta_sharpe": -0.0222
       },
       "Rule-based": {
        "entries": 15,
@@ -58,12 +58,12 @@
        "median_delta_sharpe": 0.0104
       },
       "Other learned": {
-       "entries": 14,
-       "ahead": 9,
+       "entries": 15,
+       "ahead": 10,
        "significant": 3,
-       "runs": 62,
-       "runs_ahead": 28,
-       "median_delta_sharpe": 0.0209
+       "runs": 63,
+       "runs_ahead": 29,
+       "median_delta_sharpe": 0.0222
       },
       "Rule-based": {
        "entries": 15,
@@ -87,12 +87,12 @@
        "median_delta_sharpe": -0.0065
       },
       "Other learned": {
-       "entries": 14,
-       "ahead": 9,
+       "entries": 15,
+       "ahead": 10,
        "significant": 2,
-       "runs": 62,
-       "runs_ahead": 28,
-       "median_delta_sharpe": 0.014
+       "runs": 63,
+       "runs_ahead": 29,
+       "median_delta_sharpe": 0.0175
       },
       "Rule-based": {
        "entries": 15,
@@ -116,12 +116,12 @@
        "median_delta_sharpe": -0.0455
       },
       "Other learned": {
-       "entries": 14,
-       "ahead": 7,
+       "entries": 15,
+       "ahead": 8,
        "significant": 2,
-       "runs": 62,
-       "runs_ahead": 26,
-       "median_delta_sharpe": 0.0071
+       "runs": 63,
+       "runs_ahead": 27,
+       "median_delta_sharpe": 0.0154
       },
       "Rule-based": {
        "entries": 15,
@@ -145,12 +145,12 @@
        "median_delta_sharpe": -0.1017
       },
       "Other learned": {
-       "entries": 14,
-       "ahead": 5,
+       "entries": 15,
+       "ahead": 6,
        "significant": 2,
-       "runs": 62,
-       "runs_ahead": 23,
-       "median_delta_sharpe": -0.0243
+       "runs": 63,
+       "runs_ahead": 24,
+       "median_delta_sharpe": -0.0222
       },
       "Rule-based": {
        "entries": 15,
@@ -174,12 +174,12 @@
        "median_delta_sharpe": -0.2206
       },
       "Other learned": {
-       "entries": 14,
-       "ahead": 3,
+       "entries": 15,
+       "ahead": 4,
        "significant": 2,
-       "runs": 62,
-       "runs_ahead": 20,
-       "median_delta_sharpe": -0.0596
+       "runs": 63,
+       "runs_ahead": 21,
+       "median_delta_sharpe": -0.0539
       },
       "Rule-based": {
        "entries": 15,
@@ -203,12 +203,12 @@
        "median_delta_sharpe": -0.5607
       },
       "Other learned": {
-       "entries": 14,
-       "ahead": 3,
+       "entries": 15,
+       "ahead": 4,
        "significant": 2,
-       "runs": 62,
-       "runs_ahead": 12,
-       "median_delta_sharpe": -0.1343
+       "runs": 63,
+       "runs_ahead": 13,
+       "median_delta_sharpe": -0.1109
       },
       "Rule-based": {
        "entries": 15,
@@ -232,12 +232,12 @@
        "median_delta_sharpe": -1.1583
       },
       "Other learned": {
-       "entries": 14,
-       "ahead": 2,
+       "entries": 15,
+       "ahead": 3,
        "significant": 1,
-       "runs": 62,
-       "runs_ahead": 12,
-       "median_delta_sharpe": -0.2239
+       "runs": 63,
+       "runs_ahead": 13,
+       "median_delta_sharpe": -0.1802
       },
       "Rule-based": {
        "entries": 15,
@@ -1415,6 +1415,51 @@
     ]
    },
    "entries": [
+    {
+     "id": "crra-window",
+     "name": "Window Utility",
+     "kind": "other",
+     "group": "Other learned",
+     "seeds": 1,
+     "turnover": 1.0233,
+     "sharpe": [
+      0.8539,
+      0.8531,
+      0.8523,
+      0.8499,
+      0.8458,
+      0.8338,
+      0.8135
+     ],
+     "delta_sharpe": [
+      0.1245,
+      0.1238,
+      0.1231,
+      0.121,
+      0.1175,
+      0.1069,
+      0.0891
+     ],
+     "p_value": [
+      0.1704,
+      0.1714,
+      0.1744,
+      0.1789,
+      0.1869,
+      0.2094,
+      0.2514
+     ],
+     "runs_ahead": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "break_even_bp": null
+    },
     {
      "id": "breadth-budget",
      "name": "Breadth Budget",

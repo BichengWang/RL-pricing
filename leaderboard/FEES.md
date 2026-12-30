@@ -16,14 +16,14 @@ Pairs with a higher Sharpe ratio than 1/N at each fee, out of all pairs in the g
 
 | Fee per side | SB3 RL and LSTM | Other learned | Rule-based |
 | --- | --- | --- | --- |
-| as charged (5 bp or 10 bp) | 0 of 27 (0) | 5 of 14 (2) | 4 of 15 (1) |
-| 0 bp | 17 of 27 (3) | 9 of 14 (3) | 5 of 15 (1) |
-| 1 bp | 11 of 27 (1) | 9 of 14 (2) | 5 of 15 (1) |
-| 2 bp | 6 of 27 (0) | 7 of 14 (2) | 4 of 15 (1) |
-| 5 bp | 4 of 27 (0) | 5 of 14 (2) | 4 of 15 (1) |
-| 10 bp | 0 of 27 (0) | 3 of 14 (2) | 4 of 15 (1) |
-| 25 bp | 0 of 27 (0) | 3 of 14 (2) | 4 of 15 (1) |
-| 50 bp | 0 of 27 (0) | 2 of 14 (1) | 3 of 15 (1) |
+| as charged (5 bp or 10 bp) | 0 of 27 (0) | 6 of 15 (2) | 4 of 15 (1) |
+| 0 bp | 17 of 27 (3) | 10 of 15 (3) | 5 of 15 (1) |
+| 1 bp | 11 of 27 (1) | 10 of 15 (2) | 5 of 15 (1) |
+| 2 bp | 6 of 27 (0) | 8 of 15 (2) | 4 of 15 (1) |
+| 5 bp | 4 of 27 (0) | 6 of 15 (2) | 4 of 15 (1) |
+| 10 bp | 0 of 27 (0) | 4 of 15 (2) | 4 of 15 (1) |
+| 25 bp | 0 of 27 (0) | 4 of 15 (2) | 4 of 15 (1) |
+| 50 bp | 0 of 27 (0) | 3 of 15 (1) | 3 of 15 (1) |
 
 **Re-evaluations (survivorship-biased, not ranked)**: `paper-2021`
 
@@ -38,7 +38,7 @@ Pairs with a higher Sharpe ratio than 1/N at each fee, out of all pairs in the g
 | 25 bp | 0 of 6 (0) | 1 of 5 (0) |
 | 50 bp | 0 of 6 (0) | 1 of 5 (0) |
 
-Groups: *SB3 RL and LSTM*: A2C, CVaR-PPO, DDPG, LSTM forecast, PPO, PPO (tuned), SAC, SAC (tuned), TD3; *Other learned*: Behaviour cloning, Breadth Budget, CQL, Decision Transformer, IQL; *Rule-based*: 1/N monthly rebalance, Inverse volatility, Minimum variance, Momentum (top 3), Trend following (200d SMA). Constant-return entries (cash) have no Sharpe ratio and are left out.
+Groups: *SB3 RL and LSTM*: A2C, CVaR-PPO, DDPG, LSTM forecast, PPO, PPO (tuned), SAC, SAC (tuned), TD3; *Other learned*: Behaviour cloning, Breadth Budget, CQL, Decision Transformer, IQL, Window Utility; *Rule-based*: 1/N monthly rebalance, Inverse volatility, Minimum variance, Momentum (top 3), Trend following (200d SMA). Constant-return entries (cash) have no Sharpe ratio and are left out.
 
 ## Single runs ahead of 1/N and median ΔSharpe
 
@@ -48,14 +48,14 @@ Each cell gives runs ahead / total runs in the counted entries, then the median 
 
 | Fee per side | SB3 RL and LSTM | Other learned | Rule-based |
 | --- | --- | --- | --- |
-| as charged (5 bp or 10 bp) | 5 / 135; -0.14 | 22 / 62; -0.02 | 4 / 15; -0.04 |
-| 0 bp | 63 / 135; +0.01 | 28 / 62; +0.02 | 5 / 15; -0.04 |
-| 1 bp | 48 / 135; -0.01 | 28 / 62; +0.01 | 5 / 15; -0.04 |
-| 2 bp | 34 / 135; -0.05 | 26 / 62; +0.01 | 4 / 15; -0.04 |
-| 5 bp | 15 / 135; -0.10 | 23 / 62; -0.02 | 4 / 15; -0.04 |
-| 10 bp | 4 / 135; -0.22 | 20 / 62; -0.06 | 4 / 15; -0.04 |
-| 25 bp | 0 / 135; -0.56 | 12 / 62; -0.13 | 4 / 15; -0.07 |
-| 50 bp | 0 / 135; -1.16 | 12 / 62; -0.22 | 3 / 15; -0.12 |
+| as charged (5 bp or 10 bp) | 5 / 135; -0.14 | 23 / 63; -0.02 | 4 / 15; -0.04 |
+| 0 bp | 63 / 135; +0.01 | 29 / 63; +0.02 | 5 / 15; -0.04 |
+| 1 bp | 48 / 135; -0.01 | 29 / 63; +0.02 | 5 / 15; -0.04 |
+| 2 bp | 34 / 135; -0.05 | 27 / 63; +0.02 | 4 / 15; -0.04 |
+| 5 bp | 15 / 135; -0.10 | 24 / 63; -0.02 | 4 / 15; -0.04 |
+| 10 bp | 4 / 135; -0.22 | 21 / 63; -0.05 | 4 / 15; -0.04 |
+| 25 bp | 0 / 135; -0.56 | 13 / 63; -0.11 | 4 / 15; -0.07 |
+| 50 bp | 0 / 135; -1.16 | 13 / 63; -0.18 | 3 / 15; -0.12 |
 
 **Re-evaluations (survivorship-biased, not ranked)**: `paper-2021`
 
@@ -108,6 +108,7 @@ Fee columns give ΔSharpe vs 1/N (one-sided p) at that fee; the ◆ row gives 1/
 | Strategy | Kind | Turnover/yr | 0 bp | 1 bp | 2 bp | 5 bp (charged) | 10 bp | 25 bp | 50 bp | Break-even |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **1/N buy and hold** ◆ | baseline | 0.1× | 0.73 | 0.73 | 0.73 | 0.73 | 0.73 | 0.73 | 0.72 | – |
+| Window Utility | other | 1.0× | +0.12 (p=0.170) | +0.12 (p=0.171) | +0.12 (p=0.174) | +0.12 (p=0.179) | +0.12 (p=0.187) | +0.11 (p=0.209) | +0.09 (p=0.251) | > 50 bp |
 | Breadth Budget | other | 2.5× | +0.02 (p=0.415) | +0.02 (p=0.421) | +0.02 (p=0.430) | +0.01 (p=0.462) | -0.00 (p=0.512) | -0.05 (p=0.645) | -0.11 (p=0.836) | 8.3 bp |
 | Momentum (top 3) | baseline | 5.0× | +0.00 (p=0.483) | +0.00 (p=0.488) | -0.00 (p=0.495) | -0.01 (p=0.506) | -0.03 (p=0.526) | -0.08 (p=0.606) | -0.16 (p=0.725) | 1.4 bp |
 | Behaviour cloning | rl | 15.3× | +0.05 (p=0.262) | +0.04 (p=0.322) | +0.02 (p=0.388) | -0.02 (p=0.600) | -0.10 (p=0.859) | -0.32 (p=1.000) | -0.70 (p=1.000) | 3.5 bp |
