@@ -1,0 +1,17 @@
+{
+  "name": "Window Utility",
+  "kind": "other",
+  "policy": "policy.py:WindowUtility",
+  "params": {
+    "months": 60,
+    "gamma": 8
+  },
+  "tasks": [
+    "us-multi-asset"
+  ],
+  "trials": 13,
+  "authors": [
+    "RadarAI"
+  ],
+  "description": "AI-authored deterministic NumPy policy. Every 21 sessions, optimize power utility over completed monthly blocks with symmetric regularization. Twelve configurations ranked by 2015–2017 validation Sharpe, plus one prior discarded policy. No model calls."
+}
