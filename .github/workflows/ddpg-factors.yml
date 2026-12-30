@@ -58,7 +58,7 @@ jobs:
   train:
     needs: prepare
     runs-on: ubuntu-22.04
-    timeout-minutes: 180
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
@@ -82,13 +82,22 @@ jobs:
         env:
           CELL: ${{ matrix.cell }}
           SEEDS: ${{ github.event_name == 'workflow_dispatch' && matrix.seeds || '0' }}
-          SMOKE: ${{ github.event_name == 'workflow_dispatch' && '' || '--smoke' }}
+          SMOKE: ${{ github.event_name != 'workflow_dispatch' && '--smoke' || '' }}
         run: |
           export PYTHONPATH="$HOME/study/archive" LOGS="$RUNNER_TEMP/logs"
           mkdir -p "$LOGS"
           echo $SEEDS | tr ' ' '\n' | xargs -P 4 -I{} sh -c '
             "$HOME/study/venv/bin/python" "$EVIDENCE/ddpg-factors/run.py" "$HOME/study/work" train "$CELL" {} $SMOKE > "$LOGS/{}.log" 2>&1 \
               && echo "seed {} done" || { echo "seed {} failed"; tail -20 "$LOGS/{}.log"; exit 1; }'
+      - name: Check that every run trained in full
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CELL: ${{ matrix.cell }}
+          SEEDS: ${{ matrix.seeds }}
+        run: |
+          for seed in $SEEDS; do
+            jq -e '.actual_timesteps >= 100000' "$HOME/study/work/$CELL/seed-$seed/metrics.json" > /dev/null || { echo "::error::$CELL seed $seed did not train in full"; exit 1; }
+          done
       - name: Collect metrics and equity curves
         if: github.event_name == 'workflow_dispatch' && !cancelled()
         env:
