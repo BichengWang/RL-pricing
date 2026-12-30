@@ -81,7 +81,7 @@ def interval(values):
     """95% prediction interval for one more run."""
     from scipy.stats import t
 
-    mean, half = statistics.mean(values), t.ppf(0.975, len(values) - 1) * statistics.stdev(values) * math.sqrt(1 + 1 / len(values))
+    mean, half = statistics.mean(values), float(t.ppf(0.975, len(values) - 1)) * statistics.stdev(values) * math.sqrt(1 + 1 / len(values))
     return [mean - half, mean + half]
 
 
