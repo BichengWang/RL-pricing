@@ -1,0 +1,107 @@
+name: R0 DDPG factors
+
+# reports/r0-wang-zhang-2026/evidence/ddpg-factors/protocol.md
+# Pull requests touching the study train one episode per cell and keep nothing.
+# `workflow_dispatch` runs the 55 registered runs and uploads their metrics and
+# equity curves. Vendor prices stay in the Actions cache, never in an artifact.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/ddpg-factors.yml"
+      - "reports/r0-wang-zhang-2026/evidence/ddpg-factors/run.py"
+
+permissions:
+  contents: read
+
+env:
+  EVIDENCE: reports/r0-wang-zhang-2026/evidence
+  ARCHIVE_COMMIT: 848a6114a10cc603167e780646dc793eaffd3bbe
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONHASHSEED: "0"
+  PYTHONWARNINGS: ignore
+
+jobs:
+  prepare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Build the December runtime
+        run: |
+          python -m venv "$HOME/study/venv"
+          pip="$HOME/study/venv/bin/python -m pip"
+          $pip install -q pip==24.0 setuptools==65.7.0 wheel==0.38.4
+          $pip install -q --no-deps torch==1.13.1+cpu --index-url https://download.pytorch.org/whl/cpu
+          grep -vE '^(torch|gym|pip|setuptools|wheel)==' "$EVIDENCE/ddpg-2021-reconstruction/runtime.txt" > "$RUNNER_TEMP/runtime.txt"
+          $pip install -q --no-deps --no-build-isolation -r "$RUNNER_TEMP/runtime.txt"
+          # gym 0.18.0's metadata has `opencv-python>=3.`, which current tools reject.
+          curl -sSfL https://files.pythonhosted.org/packages/source/g/gym/gym-0.18.0.tar.gz | tar -xz -C "$RUNNER_TEMP"
+          sed -i 's/opencv-python>=3\.\([^0-9]\)/opencv-python>=3\1/' "$RUNNER_TEMP/gym-0.18.0/setup.py"
+          $pip install -q --no-deps --no-build-isolation "$RUNNER_TEMP/gym-0.18.0"
+          mkdir "$HOME/study/archive"
+          git archive "$ARCHIVE_COMMIT" rl | tar -x -C "$HOME/study/archive"
+      - name: Download and prepare the prices
+        run: PYTHONPATH="$HOME/study/archive" "$HOME/study/venv/bin/python" "$EVIDENCE/ddpg-factors/run.py" "$HOME/study/work" prepare
+      - uses: actions/cache/save@v4
+        with:
+          path: ~/study
+          key: ddpg-factors-${{ github.run_id }}
+
+  train:
+    needs: prepare
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [close-fee-tuned, close-fee-default, close-free-tuned, close-free-default, open-fee-tuned, open-fee-default, open-free-tuned, open-free-default]
+        seeds: ["0 1 2 3 4"]
+        include:
+          - {cell: close-fee-tuned, seeds: "5 6 7 8 9"}
+          - {cell: close-fee-tuned, seeds: "10 11 12 13 14"}
+          - {cell: close-fee-tuned, seeds: "15 16 17 18 19"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/study
+          key: ddpg-factors-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - name: Train
+        env:
+          CELL: ${{ matrix.cell }}
+          SEEDS: ${{ github.event_name == 'workflow_dispatch' && matrix.seeds || '0' }}
+          SMOKE: ${{ github.event_name == 'workflow_dispatch' && '' || '--smoke' }}
+        run: |
+          export PYTHONPATH="$HOME/study/archive" LOGS="$RUNNER_TEMP/logs"
+          mkdir -p "$LOGS"
+          echo $SEEDS | tr ' ' '\n' | xargs -P 4 -I{} sh -c '
+            "$HOME/study/venv/bin/python" "$EVIDENCE/ddpg-factors/run.py" "$HOME/study/work" train "$CELL" {} $SMOKE > "$LOGS/{}.log" 2>&1 \
+              && echo "seed {} done" || { echo "seed {} failed"; tail -20 "$LOGS/{}.log"; exit 1; }'
+      - name: Collect metrics and equity curves
+        if: github.event_name == 'workflow_dispatch' && !cancelled()
+        env:
+          CELL: ${{ matrix.cell }}
+        run: |
+          mkdir -p "out/panel"
+          cp "$HOME/study/work/panel/manifest.json" out/panel/
+          cd "$HOME/study/work"
+          find "$CELL" \( -name metrics.json -o -name equity.csv -o -name platform.json \) -exec cp --parents {} "$GITHUB_WORKSPACE/out" \;
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && !cancelled()
+        with:
+          name: ddpg-factors-${{ matrix.cell }}-${{ strategy.job-index }}
+          path: out
+          retention-days: 90
+          if-no-files-found: error
