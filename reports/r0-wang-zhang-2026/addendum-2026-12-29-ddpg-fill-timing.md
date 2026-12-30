@@ -5,6 +5,10 @@ with one change: orders fill at the next session's open instead of the close tha
 produced the signal. The [protocol](evidence/ddpg-fill-timing/protocol.md) merged in
 #193 before any run. R0's verdicts don't change.
 
+**Later the same day:** a [55-run study](addendum-2026-12-29-ddpg-factors.md) on another
+download found the same direction on four of five seeds in this setup, and a smaller effect
+(2.3 points) averaged over two fees and two sets of hyperparameters. The consistent sign below did not repeat.
+
 ## Results
 
 All ten runs completed 100,359 steps. Differences are next open minus signal close.
