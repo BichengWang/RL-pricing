@@ -11,7 +11,7 @@
   ],
   "trials": 13,
   "authors": [
-    "RadarAI"
+    "ZeeLin Gopt"
   ],
   "description": "AI-authored deterministic NumPy policy. Every 21 sessions, optimize power utility over completed monthly blocks with symmetric regularization. Twelve configurations ranked by 2015–2017 validation Sharpe, plus one prior discarded policy. No model calls."
 }
