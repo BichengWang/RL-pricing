@@ -1,0 +1,20 @@
+{
+  "name": "Block Stability",
+  "kind": "other",
+  "policy": "policy.py:BlockStability",
+  "params": {
+    "years": 9,
+    "tilt": 4,
+    "budget": 0.16
+  },
+  "tasks": [
+    "synthetic",
+    "us-sectors",
+    "us-multi-asset"
+  ],
+  "trials": 36,
+  "authors": [
+    "Yihao WANG"
+  ],
+  "description": "Weekly pooled-downside allocation with a two-horizon realized portfolio risk limit. Chose one specification for both US tasks by mean 2015-2017 validation Sharpe over a 3 x 4 x 3 grid. Deterministic NumPy only."
+}
