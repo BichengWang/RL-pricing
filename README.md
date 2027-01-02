@@ -201,45 +201,53 @@ how many you tried.
 | historical | `paper-2021` (re-evaluation) | – | **1/N buy and hold** ◆ | 1.11 | 68.9% | 29.9% | -29.4% | – | 0.94 |
 | historical | `paper-2021` (re-evaluation) | – | 1/N monthly rebalance | 1.04 | 60.6% | 26.7% | -29.5% | -0.07 (p=0.777) | 0.93 |
 | historical | `paper-2021` (re-evaluation) | – | A2C | 1.03 ± 0.01 | 56.7% | 25.1% | -28.2% | -0.08 (p=0.825) | 0.92 |
-| live | `crypto-majors` (published 2026-10-14, 49 scored sessions) | 1 | LSTM forecast | -3.74 ± 0.39 | -19.0% | -78.8% | -24.5% | +1.73 (p=0.132) | 0.04 |
-| live | `crypto-majors` (published 2026-10-14, 49 scored sessions) | 2 | Minimum variance | -5.15 | -26.2% | -89.6% | -29.1% | +0.45 (p=0.350) | 0.01 |
-| live | `crypto-majors` (published 2026-10-14, 49 scored sessions) | 3 | Trend following (200d SMA) | -5.17 | -16.4% | -73.7% | -18.7% | +0.43 (p=0.266) | 0.01 |
-| live | `crypto-majors` (published 2026-10-14, 49 scored sessions) | 9 | **1/N buy and hold** ◆ | -5.60 | -31.8% | -94.2% | -33.3% | – | 0.01 |
-| live | `crypto-majors` (published 2026-10-16, 47 scored sessions) | 1 | PPO (tuned) | -5.36 ± 0.35 | -27.3% | -91.5% | -28.7% | +0.16 (p=0.241) | 0.00 |
-| live | `crypto-majors` (published 2026-10-16, 47 scored sessions) | 2 | SAC (tuned) | -5.37 ± 0.33 | -29.2% | -93.1% | -31.6% | +0.09 (p=0.393) | 0.00 |
-| live | `crypto-majors` (published 2026-10-16, 47 scored sessions) | 3 | **1/N buy and hold** ◆ | -5.60 | -31.3% | -94.6% | -33.4% | – | – |
-| live | `crypto-majors` (published 2026-11-02, 30 scored sessions) | 1 | Decision Transformer | -5.36 ± 0.45 | -10.3% | -62.9% | -12.3% | -0.16 (p=0.738) | 0.00 |
-| live | `crypto-majors` (published 2026-11-02, 30 scored sessions) | 2 | **1/N buy and hold** ◆ | -5.69 | -23.6% | -96.2% | -27.6% | – | – |
-| live | `crypto-majors` (published 2026-11-02, 30 scored sessions) | 3 | IQL | -5.79 ± 0.11 | -22.8% | -95.7% | -26.4% | -0.11 (p=0.907) | 0.00 |
-| live | `us-multi-asset` (published 2026-10-14, 34 scored sessions) | 1 | Minimum variance | -0.02 | -0.1% | -0.4% | -1.9% | +0.97 (p=0.400) | 0.50 |
-| live | `us-multi-asset` (published 2026-10-14, 34 scored sessions) | 2 | Momentum (top 3) | -0.60 | -3.4% | -22.7% | -13.4% | +0.40 (p=0.343) | 0.41 |
-| live | `us-multi-asset` (published 2026-10-14, 34 scored sessions) | 3 | TD3 | -0.60 ± 1.19 | -1.0% | -6.5% | -6.7% | +0.58 (p=0.216) | 0.44 |
-| live | `us-multi-asset` (published 2026-10-14, 34 scored sessions) | 7 | **1/N buy and hold** ◆ | -1.00 | -2.4% | -16.2% | -7.3% | – | 0.36 |
-| live | `us-multi-asset` (published 2026-10-16, 32 scored sessions) | 1 | **1/N buy and hold** ◆ | -1.08 | -2.4% | -17.7% | -7.3% | – | – |
-| live | `us-multi-asset` (published 2026-10-16, 32 scored sessions) | 2 | PPO (tuned) | -1.12 ± 0.11 | -2.3% | -17.0% | -6.8% | -0.04 (p=0.617) | 0.04 |
-| live | `us-multi-asset` (published 2026-10-16, 32 scored sessions) | 3 | SAC (tuned) | -1.22 ± 0.10 | -2.5% | -18.0% | -6.7% | -0.13 (p=0.921) | 0.03 |
-| live | `us-multi-asset` (published 2026-11-02, 21 scored sessions) | 1 | Decision Transformer | -0.96 ± 0.24 | -1.4% | -15.4% | -5.5% | +0.11 (p=0.376) | 0.08 |
-| live | `us-multi-asset` (published 2026-11-02, 21 scored sessions) | 2 | IQL | -1.05 ± 0.05 | -1.8% | -19.8% | -6.9% | +0.07 (p=0.425) | 0.07 |
-| live | `us-multi-asset` (published 2026-11-02, 21 scored sessions) | 3 | Behaviour cloning | -1.09 ± 0.20 | -1.6% | -17.8% | -5.9% | +0.03 (p=0.470) | 0.07 |
-| live | `us-multi-asset` (published 2026-11-02, 21 scored sessions) | 4 | **1/N buy and hold** ◆ | -1.11 | -2.0% | -21.8% | -7.4% | – | – |
-| live | `us-sectors` (published 2026-10-14, 34 scored sessions) | 1 | Inverse volatility | 1.04 | 2.3% | 18.0% | -7.0% | +0.32 (p=0.084) | 0.65 |
-| live | `us-sectors` (published 2026-10-14, 34 scored sessions) | 2 | DDPG | 0.86 ± 0.61 | 2.2% | 18.3% | -8.6% | +0.23 (p=0.367) | 0.64 |
-| live | `us-sectors` (published 2026-10-14, 34 scored sessions) | 3 | **1/N buy and hold** ◆ | 0.72 | 1.5% | 11.6% | -7.1% | – | 0.60 |
-| live | `us-sectors` (published 2026-10-16, 32 scored sessions) | 1 | **1/N buy and hold** ◆ | 0.58 | 1.1% | 9.2% | -7.1% | – | – |
-| live | `us-sectors` (published 2026-10-16, 32 scored sessions) | 2 | SAC (tuned) | 0.57 ± 0.17 | 1.0% | 8.1% | -6.5% | -0.02 (p=0.581) | 0.11 |
-| live | `us-sectors` (published 2026-10-16, 32 scored sessions) | 3 | PPO (tuned) | 0.45 ± 0.05 | 0.8% | 6.1% | -6.5% | -0.13 (p=0.841) | 0.10 |
-| live | `us-sectors` (published 2026-11-02, 21 scored sessions) | 1 | IQL | -0.15 ± 0.49 | -0.4% | -4.5% | -5.9% | +0.23 (p=0.263) | 0.11 |
-| live | `us-sectors` (published 2026-11-02, 21 scored sessions) | 2 | CVaR-PPO | -0.28 ± 0.10 | -0.6% | -6.7% | -6.4% | +0.14 (p=0.194) | 0.11 |
-| live | `us-sectors` (published 2026-11-02, 21 scored sessions) | 3 | CQL | -0.37 ± 0.80 | -0.8% | -8.7% | -5.0% | -0.05 (p=0.543) | 0.10 |
-| live | `us-sectors` (published 2026-11-02, 21 scored sessions) | 5 | **1/N buy and hold** ◆ | -0.41 | -0.9% | -10.4% | -7.2% | – | – |
-| ledger | `us-aapl` (decisions from 2026-10-23, 27 scored sessions) | 1 | **1/N buy and hold** ◆ | 0.87 | 2.1% | 21.1% | -4.9% | – | – |
-| ledger | `us-aapl` (decisions from 2026-10-23, 27 scored sessions) | 1 | Ledger canary (1/N) | 0.87 | 2.1% | 21.1% | -4.9% | +0.00 (p=1.000) | 0.61 |
-| ledger | `us-aapl` (decisions from 2026-10-28, 24 scored sessions) | 1 | **1/N buy and hold** ◆ | 0.47 | 0.9% | 9.6% | -4.9% | – | – |
-| ledger | `us-aapl` (decisions from 2026-10-28, 24 scored sessions) | 1 | TradingAgents | 0.47 | 0.9% | 9.6% | -4.9% | +0.00 (p=1.000) | 0.56 |
-| ledger | `us-amzn` (decisions from 2026-10-28, 24 scored sessions) | 1 | **1/N buy and hold** ◆ | 1.68 | 6.2% | 88.7% | -9.8% | – | – |
-| ledger | `us-amzn` (decisions from 2026-10-28, 24 scored sessions) | 2 | TradingAgents | -2.16 | -8.6% | -60.9% | -14.8% | -3.84 (p=0.953) | 0.25 |
-| ledger | `us-googl` (decisions from 2026-10-28, 24 scored sessions) | 1 | **1/N buy and hold** ◆ | 0.59 | 1.6% | 18.2% | -11.2% | – | – |
-| ledger | `us-googl` (decisions from 2026-10-28, 24 scored sessions) | 2 | TradingAgents | -0.99 | -1.5% | -15.1% | -3.1% | -1.57 (p=0.674) | 0.39 |
+| live | `crypto-majors` (published 2026-10-14, 79 scored sessions) | 1 | LSTM forecast | -2.85 ± 0.26 | -28.4% | -78.5% | -34.9% | +1.05 (p=0.146) | 0.05 |
+| live | `crypto-majors` (published 2026-10-14, 79 scored sessions) | 2 | Minimum variance | -3.62 | -40.0% | -90.6% | -46.3% | +0.34 (p=0.306) | 0.03 |
+| live | `crypto-majors` (published 2026-10-14, 79 scored sessions) | 3 | SAC | -3.77 ± 0.38 | -36.4% | -87.6% | -40.8% | -0.05 (p=0.531) | 0.02 |
+| live | `crypto-majors` (published 2026-10-14, 79 scored sessions) | 6 | **1/N buy and hold** ◆ | -3.96 | -41.9% | -91.9% | -46.7% | – | 0.02 |
+| live | `crypto-majors` (published 2026-10-16, 77 scored sessions) | 1 | PPO (tuned) | -3.79 ± 0.38 | -37.0% | -88.7% | -42.1% | +0.13 (p=0.164) | 0.00 |
+| live | `crypto-majors` (published 2026-10-16, 77 scored sessions) | 2 | **1/N buy and hold** ◆ | -3.95 | -41.5% | -92.1% | -46.7% | – | – |
+| live | `crypto-majors` (published 2026-10-16, 77 scored sessions) | 3 | SAC (tuned) | -3.98 ± 0.36 | -40.6% | -91.3% | -44.7% | -0.11 (p=0.598) | 0.00 |
+| live | `crypto-majors` (published 2026-11-02, 60 scored sessions) | 1 | Decision Transformer | -3.36 ± 0.39 | -15.4% | -53.5% | -19.3% | +0.15 (p=0.393) | 0.00 |
+| live | `crypto-majors` (published 2026-11-02, 60 scored sessions) | 2 | **1/N buy and hold** ◆ | -3.73 | -34.9% | -92.7% | -42.0% | – | – |
+| live | `crypto-majors` (published 2026-11-02, 60 scored sessions) | 3 | CVaR-PPO | -3.77 ± 0.03 | -32.1% | -90.5% | -38.6% | -0.04 (p=0.673) | 0.00 |
+| live | `us-multi-asset` (published 2026-10-14, 54 scored sessions) | 1 | Minimum variance | -0.26 | -0.4% | -1.7% | -1.9% | +1.05 (p=0.382) | 0.45 |
+| live | `us-multi-asset` (published 2026-10-14, 54 scored sessions) | 2 | Trend following (200d SMA) | -0.87 | -1.8% | -8.3% | -5.0% | +0.44 (p=0.288) | 0.34 |
+| live | `us-multi-asset` (published 2026-10-14, 54 scored sessions) | 3 | TD3 | -0.94 ± 0.59 | -2.9% | -12.9% | -7.1% | +0.38 (p=0.246) | 0.34 |
+| live | `us-multi-asset` (published 2026-10-14, 54 scored sessions) | 9 | **1/N buy and hold** ◆ | -1.31 | -4.2% | -18.3% | -7.3% | – | 0.28 |
+| live | `us-multi-asset` (published 2026-10-16, 52 scored sessions) | 1 | **1/N buy and hold** ◆ | -1.37 | -4.3% | -19.3% | -7.3% | – | – |
+| live | `us-multi-asset` (published 2026-10-16, 52 scored sessions) | 2 | PPO (tuned) | -1.38 ± 0.09 | -4.0% | -18.1% | -6.8% | -0.01 (p=0.514) | 0.02 |
+| live | `us-multi-asset` (published 2026-10-16, 52 scored sessions) | 3 | SAC (tuned) | -1.52 ± 0.16 | -4.3% | -19.3% | -6.7% | -0.14 (p=0.989) | 0.02 |
+| live | `us-multi-asset` (published 2026-11-02, 41 scored sessions) | 1 | Decision Transformer | -1.17 ± 0.28 | -2.6% | -15.0% | -5.5% | +0.20 (p=0.270) | 0.05 |
+| live | `us-multi-asset` (published 2026-11-02, 41 scored sessions) | 2 | CQL | -1.31 ± 0.14 | -4.1% | -22.6% | -8.0% | +0.10 (p=0.349) | 0.05 |
+| live | `us-multi-asset` (published 2026-11-02, 41 scored sessions) | 3 | IQL | -1.40 ± 0.12 | -3.7% | -20.5% | -6.9% | +0.01 (p=0.492) | 0.04 |
+| live | `us-multi-asset` (published 2026-11-02, 41 scored sessions) | 4 | **1/N buy and hold** ◆ | -1.41 | -3.9% | -21.7% | -7.4% | – | – |
+| live | `us-multi-asset` (published 2026-12-23, 5 scored sessions) | 1 | Breadth Budget | – | -1.5% | – | -1.7% | – | – |
+| live | `us-multi-asset` (published 2026-12-23, 5 scored sessions) | 2 | **1/N buy and hold** ◆ | – | -1.9% | – | -2.1% | – | – |
+| live | `us-multi-asset` (published 2026-12-30, 1 scored sessions) | 1 | Window Utility | – | -0.6% | – | -0.6% | – | – |
+| live | `us-multi-asset` (published 2026-12-30, 1 scored sessions) | 2 | **1/N buy and hold** ◆ | – | -0.6% | – | -0.6% | – | – |
+| live | `us-sectors` (published 2026-10-14, 54 scored sessions) | 1 | DDPG | 0.17 ± 0.59 | 0.4% | 2.3% | -8.6% | +0.49 (p=0.213) | 0.54 |
+| live | `us-sectors` (published 2026-10-14, 54 scored sessions) | 2 | Inverse volatility | -0.11 | -0.7% | -3.2% | -8.0% | +0.17 (p=0.186) | 0.48 |
+| live | `us-sectors` (published 2026-10-14, 54 scored sessions) | 3 | SAC | -0.17 ± 0.67 | -0.7% | -2.8% | -6.9% | +0.15 (p=0.348) | 0.48 |
+| live | `us-sectors` (published 2026-10-14, 54 scored sessions) | 4 | **1/N buy and hold** ◆ | -0.28 | -1.3% | -5.9% | -8.2% | – | 0.45 |
+| live | `us-sectors` (published 2026-10-16, 52 scored sessions) | 1 | SAC (tuned) | -0.36 ± 0.07 | -1.4% | -6.5% | -7.3% | +0.03 (p=0.352) | 0.05 |
+| live | `us-sectors` (published 2026-10-16, 52 scored sessions) | 2 | **1/N buy and hold** ◆ | -0.39 | -1.7% | -7.8% | -8.2% | – | – |
+| live | `us-sectors` (published 2026-10-16, 52 scored sessions) | 3 | PPO (tuned) | -0.44 ± 0.03 | -1.6% | -7.6% | -7.5% | -0.04 (p=0.676) | 0.05 |
+| live | `us-sectors` (published 2026-11-02, 41 scored sessions) | 1 | IQL | -1.06 ± 0.12 | -3.0% | -16.8% | -7.3% | +0.03 (p=0.451) | 0.05 |
+| live | `us-sectors` (published 2026-11-02, 41 scored sessions) | 2 | CVaR-PPO | -1.08 ± 0.06 | -3.1% | -17.7% | -7.3% | +0.03 (p=0.402) | 0.05 |
+| live | `us-sectors` (published 2026-11-02, 41 scored sessions) | 3 | **1/N buy and hold** ◆ | -1.11 | -3.6% | -20.1% | -8.3% | – | – |
+| live | `us-sectors` (published 2026-12-23, 5 scored sessions) | 1 | Breadth Budget | – | -0.8% | – | -1.5% | – | – |
+| live | `us-sectors` (published 2026-12-23, 5 scored sessions) | 2 | **1/N buy and hold** ◆ | – | -1.2% | – | -1.7% | – | – |
+| ledger | `us-aapl` (decisions from 2026-10-23, 47 scored sessions) | 1 | **1/N buy and hold** ◆ | -0.32 | -1.9% | -9.7% | -8.9% | – | – |
+| ledger | `us-aapl` (decisions from 2026-10-23, 47 scored sessions) | 1 | Ledger canary (1/N) | -0.32 | -1.9% | -9.7% | -8.9% | +0.00 (p=1.000) | 0.45 |
+| ledger | `us-aapl` (decisions from 2026-10-28, 44 scored sessions) | 1 | **1/N buy and hold** ◆ | -0.63 | -3.0% | -16.2% | -8.9% | – | – |
+| ledger | `us-aapl` (decisions from 2026-10-28, 44 scored sessions) | 1 | TradingAgents | -0.63 | -3.0% | -16.2% | -8.9% | +0.00 (p=1.000) | 0.40 |
+| ledger | `us-amzn` (decisions from 2026-10-28, 44 scored sessions) | 1 | **1/N buy and hold** ◆ | 1.62 | 9.3% | 66.3% | -9.8% | – | – |
+| ledger | `us-amzn` (decisions from 2026-10-28, 44 scored sessions) | 2 | TradingAgents | -0.89 | -5.9% | -29.5% | -14.8% | -2.50 (p=0.950) | 0.36 |
+| ledger | `us-googl` (decisions from 2026-10-28, 44 scored sessions) | 1 | **1/N buy and hold** ◆ | -0.11 | -1.9% | -10.6% | -12.4% | – | – |
+| ledger | `us-googl` (decisions from 2026-10-28, 44 scored sessions) | 2 | TradingAgents | -0.74 | -1.5% | -8.5% | -3.1% | -0.63 (p=0.575) | 0.38 |
+
+Windows of fewer than 20 sessions are ranked by return and show no Sharpe, CAGR, ΔSharpe or DSR yet.
 
 Full tables: [leaderboard/LEADERBOARD.md](leaderboard/LEADERBOARD.md).
 <!-- leaderboard:end -->

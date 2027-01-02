@@ -118,132 +118,165 @@ Policies frozen, then published at the date shown and scored on the sessions aft
 
 ### Crypto majors (published 2026-10-14) — `crypto-majors`
 
-2026-10-15 to 2026-12-02 (49 sessions) · fee 0.1% per side · BTCUSDT, ETHUSDT, BNBUSDT, EOSUSDT, BCCUSDT, NEOUSDT, ADAUSDT, LTCUSDT, XRPUSDT, ONTUSDT
+2026-10-15 to 2027-01-01 (79 sessions) · fee 0.1% per side · BTCUSDT, ETHUSDT, BNBUSDT, EOSUSDT, BCCUSDT, NEOUSDT, ADAUSDT, LTCUSDT, XRPUSDT, ONTUSDT
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [LSTM forecast](../submissions/lstm-forecast/) | forecast | -3.74 ± 0.39 | -19.0% | -78.8% | -24.5% | 311.6× | 0.56 | 4.6% (t=0.1) | +1.73 (p=0.132) | 0.04 | 3 |
-| 2 | [Minimum variance](../submissions/minimum-variance/) | baseline | -5.15 | -26.2% | -89.6% | -29.1% | 10.6× | 0.82 | 5.4% (t=0.1) | +0.45 (p=0.350) | 0.01 | 1 |
-| 3 | [Trend following (200d SMA)](../submissions/trend-following/) | baseline | -5.17 | -16.4% | -73.7% | -18.7% | 10.6× | 0.49 | 3.9% (t=0.3) | +0.43 (p=0.266) | 0.01 | 1 |
-| 4 | [SAC](../submissions/sac/) | rl | -5.31 ± 0.80 | -26.0% | -89.2% | -27.1% | 179.7× | 0.77 | -6.0% (t=-0.2) | +0.02 (p=0.449) | 0.01 | 3 |
-| 5 | [Momentum (top 3)](../submissions/momentum/) | baseline | -5.43 | -29.6% | -92.7% | -31.8% | 20.0× | 0.92 | 0.2% (t=0.0) | +0.16 (p=0.432) | 0.01 | 1 |
-| 6 | [Inverse volatility](../submissions/inverse-volatility/) | baseline | -5.55 | -30.8% | -93.6% | -32.6% | 9.4× | 0.97 | 1.9% (t=0.2) | +0.05 (p=0.420) | 0.01 | 1 |
-| 7 | [A2C](../submissions/a2c/) | rl | -5.56 ± 0.10 | -28.0% | -91.3% | -29.4% | 23.1× | 0.87 | 1.2% (t=0.0) | +0.03 (p=0.340) | 0.01 | 3 |
-| 8 | [1/N monthly rebalance](../submissions/equal-weight-monthly/) | baseline | -5.57 | -31.8% | -94.2% | -33.3% | 8.0× | 1.00 | 1.2% (t=0.9) | +0.02 (p=0.194) | 0.01 | 1 |
-| 9 | **1/N buy and hold** ◆ | baseline | -5.60 | -31.8% | -94.2% | -33.3% | 7.4× | 1.00 | 0.0% | – | 0.01 | – |
-| 10 | [PPO](../submissions/ppo/) | rl | -5.62 ± 0.10 | -28.7% | -91.9% | -29.6% | 60.7× | 0.88 | -1.6% (t=-0.4) | -0.03 (p=0.574) | 0.01 | 3 |
-| 11 | [TD3](../submissions/td3/) | rl | -5.98 ± 0.44 | -29.4% | -92.3% | -30.5% | 157.4× | 0.84 | -20.5% (t=-1.0) | -0.46 (p=0.930) | 0.00 | 3 |
-| 12 | [DDPG](../submissions/ddpg/) | rl | -6.54 ± 0.93 | -31.5% | -93.9% | -32.0% | 185.7× | 0.83 | -46.5% (t=-1.7) | -1.02 (p=0.967) | 0.00 | 3 |
+| 1 | [LSTM forecast](../submissions/lstm-forecast/) | forecast | -2.85 ± 0.26 | -28.4% | -78.5% | -34.9% | 275.0× | 0.67 | 14.7% (t=0.3) | +1.05 (p=0.146) | 0.05 | 3 |
+| 2 | [Minimum variance](../submissions/minimum-variance/) | baseline | -3.62 | -40.0% | -90.6% | -46.3% | 6.6× | 0.97 | 7.9% (t=0.2) | +0.34 (p=0.306) | 0.03 | 1 |
+| 3 | [SAC](../submissions/sac/) | rl | -3.77 ± 0.38 | -36.4% | -87.6% | -40.8% | 173.2× | 0.80 | -8.5% (t=-0.2) | -0.05 (p=0.531) | 0.02 | 3 |
+| 4 | [Inverse volatility](../submissions/inverse-volatility/) | baseline | -3.91 | -41.3% | -91.5% | -46.5% | 5.8× | 0.99 | 2.6% (t=0.4) | +0.05 (p=0.308) | 0.02 | 1 |
+| 5 | [1/N monthly rebalance](../submissions/equal-weight-monthly/) | baseline | -3.95 | -41.9% | -91.8% | -46.6% | 5.0× | 1.00 | 0.6% (t=0.4) | +0.01 (p=0.345) | 0.02 | 1 |
+| 6 | **1/N buy and hold** ◆ | baseline | -3.96 | -41.9% | -91.9% | -46.7% | 4.6× | 1.00 | 0.0% | – | 0.02 | – |
+| 7 | [A2C](../submissions/a2c/) | rl | -3.96 ± 0.09 | -36.8% | -87.9% | -41.3% | 19.6× | 0.85 | -0.6% (t=-0.1) | -0.01 (p=0.571) | 0.02 | 3 |
+| 8 | [PPO](../submissions/ppo/) | rl | -3.97 ± 0.09 | -38.9% | -89.7% | -43.1% | 62.1× | 0.91 | -1.2% (t=-0.3) | -0.02 (p=0.567) | 0.02 | 3 |
+| 9 | [Trend following (200d SMA)](../submissions/trend-following/) | baseline | -4.03 | -16.4% | -56.3% | -18.7% | 6.6× | 0.21 | -31.9% (t=-1.4) | -0.07 (p=0.515) | 0.01 | 1 |
+| 10 | [TD3](../submissions/td3/) | rl | -4.20 ± 0.20 | -40.8% | -91.0% | -44.8% | 163.5× | 0.90 | -16.6% (t=-0.9) | -0.29 (p=0.900) | 0.01 | 3 |
+| 11 | [DDPG](../submissions/ddpg/) | rl | -4.41 ± 0.74 | -42.9% | -92.2% | -46.3% | 178.2× | 0.91 | -32.2% (t=-1.1) | -0.54 (p=0.905) | 0.01 | 3 |
+| 12 | [Momentum (top 3)](../submissions/momentum/) | baseline | -4.46 | -38.7% | -89.6% | -42.8% | 12.4× | 0.78 | -32.4% (t=-1.1) | -0.50 (p=0.780) | 0.01 | 1 |
 | 13 | [Cash](../submissions/cash/) | baseline | – | 0.0% | 0.0% | 0.0% | 0.0× | 0.00 | 0.0% | – | – | 1 |
 
 ### Crypto majors (published 2026-10-16) — `crypto-majors`
 
-2026-10-17 to 2026-12-02 (47 sessions) · fee 0.1% per side · BTCUSDT, ETHUSDT, BNBUSDT, EOSUSDT, BCCUSDT, NEOUSDT, ADAUSDT, LTCUSDT, XRPUSDT, ONTUSDT
+2026-10-17 to 2027-01-01 (77 sessions) · fee 0.1% per side · BTCUSDT, ETHUSDT, BNBUSDT, EOSUSDT, BCCUSDT, NEOUSDT, ADAUSDT, LTCUSDT, XRPUSDT, ONTUSDT
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [PPO (tuned)](../submissions/ppo-tuned/) | rl | -5.36 ± 0.35 | -27.3% | -91.5% | -28.7% | 74.8× | 0.88 | 5.4% (t=0.3) | +0.16 (p=0.241) | 0.00 | 3 |
-| 2 | [SAC (tuned)](../submissions/sac-tuned/) | rl | -5.37 ± 0.33 | -29.2% | -93.1% | -31.6% | 245.2× | 0.92 | -0.3% (t=-0.1) | +0.09 (p=0.393) | 0.00 | 3 |
-| 3 | **1/N buy and hold** ◆ | benchmark | -5.60 | -31.3% | -94.6% | -33.4% | – | – | – | – | – | – |
+| 1 | [PPO (tuned)](../submissions/ppo-tuned/) | rl | -3.79 ± 0.38 | -37.0% | -88.7% | -42.1% | 75.6× | 0.89 | 6.3% (t=-0.1) | +0.13 (p=0.164) | 0.00 | 3 |
+| 2 | **1/N buy and hold** ◆ | benchmark | -3.95 | -41.5% | -92.1% | -46.7% | – | – | – | – | – | – |
+| 3 | [SAC (tuned)](../submissions/sac-tuned/) | rl | -3.98 ± 0.36 | -40.6% | -91.3% | -44.7% | 247.1× | 0.93 | -10.2% (t=-0.2) | -0.11 (p=0.598) | 0.00 | 3 |
 
 ### Crypto majors (published 2026-11-02) — `crypto-majors`
 
-2026-11-03 to 2026-12-02 (30 sessions) · fee 0.1% per side · BTCUSDT, ETHUSDT, BNBUSDT, EOSUSDT, BCCUSDT, NEOUSDT, ADAUSDT, LTCUSDT, XRPUSDT, ONTUSDT
+2026-11-03 to 2027-01-01 (60 sessions) · fee 0.1% per side · BTCUSDT, ETHUSDT, BNBUSDT, EOSUSDT, BCCUSDT, NEOUSDT, ADAUSDT, LTCUSDT, XRPUSDT, ONTUSDT
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Decision Transformer](../submissions/decision-transformer/) | rl | -5.36 ± 0.45 | -10.3% | -62.9% | -12.3% | 16.6× | 0.41 | -4.2% (t=-0.2) | -0.16 (p=0.738) | 0.00 | 3 |
-| 2 | **1/N buy and hold** ◆ | benchmark | -5.69 | -23.6% | -96.2% | -27.6% | – | – | – | – | – | – |
-| 3 | [IQL](../submissions/iql/) | rl | -5.79 ± 0.11 | -22.8% | -95.7% | -26.4% | 28.5× | 0.94 | -5.9% (t=-0.6) | -0.11 (p=0.907) | 0.00 | 3 |
-| 4 | [CVaR-PPO](../submissions/cvar-ppo/) | rl | -5.79 ± 0.15 | -21.6% | -94.8% | -25.2% | 63.4× | 0.89 | -5.7% (t=-0.5) | -0.11 (p=0.896) | 0.00 | 3 |
-| 5 | [Behaviour cloning](../submissions/bc/) | rl | -6.05 ± 0.23 | -19.9% | -93.1% | -22.5% | 31.6× | 0.76 | -24.7% (t=-1.2) | -0.54 (p=0.934) | 0.00 | 3 |
-| 6 | [CQL](../submissions/cql/) | rl | -6.95 ± 0.02 | -23.1% | -95.9% | -26.6% | 14.9× | 0.74 | -78.1% (t=-1.3) | -1.27 (p=0.802) | 0.00 | 3 |
+| 1 | [Decision Transformer](../submissions/decision-transformer/) | rl | -3.36 ± 0.39 | -15.4% | -53.5% | -19.3% | 13.6× | 0.43 | 1.9% (t=0.4) | +0.15 (p=0.393) | 0.00 | 3 |
+| 2 | **1/N buy and hold** ◆ | benchmark | -3.73 | -34.9% | -92.7% | -42.0% | – | – | – | – | – | – |
+| 3 | [CVaR-PPO](../submissions/cvar-ppo/) | rl | -3.77 ± 0.03 | -32.1% | -90.5% | -38.6% | 58.6× | 0.90 | -2.6% (t=-0.5) | -0.04 (p=0.673) | 0.00 | 3 |
+| 4 | [IQL](../submissions/iql/) | rl | -3.78 ± 0.15 | -34.3% | -92.2% | -41.0% | 25.4× | 0.97 | -3.9% (t=0.1) | -0.06 (p=0.669) | 0.00 | 3 |
+| 5 | [CQL](../submissions/cql/) | rl | -3.85 ± 0.02 | -37.8% | -94.4% | -45.8% | 8.7× | 0.97 | -30.8% (t=-0.5) | -0.12 (p=0.536) | 0.00 | 3 |
+| 6 | [Behaviour cloning](../submissions/bc/) | rl | -4.40 ± 0.69 | -30.8% | -88.3% | -34.5% | 27.7× | 0.72 | -39.4% (t=-1.6) | -0.78 (p=0.978) | 0.00 | 3 |
 
 ### US multi-asset allocation (published 2026-10-14) — `us-multi-asset`
 
-2026-10-15 to 2026-12-02 (34 sessions) · fee 0.05% per side · SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, VNQ
+2026-10-15 to 2026-12-31 (54 sessions) · fee 0.05% per side · SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, VNQ
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Minimum variance](../submissions/minimum-variance/) | baseline | -0.02 | -0.1% | -0.4% | -1.9% | 8.5× | -0.00 | -0.2% (t=-0.0) | +0.97 (p=0.400) | 0.50 | 1 |
-| 2 | [Momentum (top 3)](../submissions/momentum/) | baseline | -0.60 | -3.4% | -22.7% | -13.4% | 12.6× | 1.94 | 11.5% (t=0.4) | +0.40 (p=0.343) | 0.41 | 1 |
-| 3 | [TD3](../submissions/td3/) | rl | -0.60 ± 1.19 | -1.0% | -6.5% | -6.7% | 149.1× | 0.85 | 7.9% (t=0.5) | +0.58 (p=0.216) | 0.44 | 3 |
-| 4 | [DDPG](../submissions/ddpg/) | rl | -0.63 ± 0.24 | -2.2% | -14.8% | -9.2% | 153.9× | 1.19 | 5.6% (t=0.3) | +0.30 (p=0.284) | 0.40 | 3 |
-| 5 | [Inverse volatility](../submissions/inverse-volatility/) | baseline | -0.73 | -1.3% | -9.2% | -5.5% | 9.5× | 0.73 | 3.1% (t=0.5) | +0.27 (p=0.285) | 0.40 | 1 |
-| 6 | [SAC](../submissions/sac/) | rl | -0.96 ± 0.15 | -2.4% | -16.3% | -7.1% | 62.4× | 1.03 | 0.4% (t=0.2) | +0.03 (p=0.463) | 0.36 | 3 |
-| 7 | **1/N buy and hold** ◆ | baseline | -1.00 | -2.4% | -16.2% | -7.3% | 7.4× | 1.00 | 0.0% | – | 0.36 | – |
-| 8 | [1/N monthly rebalance](../submissions/equal-weight-monthly/) | baseline | -1.01 | -2.4% | -16.5% | -7.4% | 7.7× | 1.01 | -0.1% (t=-0.4) | -0.01 (p=0.637) | 0.36 | 1 |
-| 9 | [Trend following (200d SMA)](../submissions/trend-following/) | baseline | -1.02 | -1.7% | -11.8% | -5.0% | 7.4× | 0.69 | -0.7% (t=-0.1) | -0.02 (p=0.520) | 0.36 | 1 |
-| 10 | [A2C](../submissions/a2c/) | rl | -1.05 ± 0.10 | -2.3% | -16.0% | -6.7% | 20.9× | 0.94 | -0.9% (t=-0.3) | -0.06 (p=0.682) | 0.35 | 3 |
-| 11 | [PPO](../submissions/ppo/) | rl | -1.11 ± 0.18 | -2.4% | -16.2% | -6.8% | 31.5× | 0.91 | -1.7% (t=-0.9) | -0.11 (p=0.879) | 0.35 | 3 |
-| 12 | [LSTM forecast](../submissions/lstm-forecast/) | forecast | -1.63 ± 0.97 | -4.7% | -28.9% | -9.2% | 59.7× | 1.20 | -13.8% (t=-0.7) | -0.67 (p=0.898) | 0.28 | 3 |
+| 1 | [Minimum variance](../submissions/minimum-variance/) | baseline | -0.26 | -0.4% | -1.7% | -1.9% | 5.4× | 0.00 | -1.5% (t=-0.1) | +1.05 (p=0.382) | 0.45 | 1 |
+| 2 | [Trend following (200d SMA)](../submissions/trend-following/) | baseline | -0.87 | -1.8% | -8.3% | -5.0% | 4.7× | 0.59 | 3.1% (t=0.5) | +0.44 (p=0.288) | 0.34 | 1 |
+| 3 | [TD3](../submissions/td3/) | rl | -0.94 ± 0.59 | -2.9% | -12.9% | -7.1% | 142.7× | 0.90 | 4.5% (t=0.4) | +0.38 (p=0.246) | 0.34 | 3 |
+| 4 | [Momentum (top 3)](../submissions/momentum/) | baseline | -1.11 | -7.4% | -30.3% | -13.4% | 7.9× | 1.85 | 3.4% (t=0.2) | +0.20 (p=0.399) | 0.31 | 1 |
+| 5 | [DDPG](../submissions/ddpg/) | rl | -1.11 ± 0.52 | -4.9% | -20.6% | -9.2% | 154.7× | 1.15 | -0.1% (t=0.0) | +0.03 (p=0.485) | 0.28 | 3 |
+| 6 | [Inverse volatility](../submissions/inverse-volatility/) | baseline | -1.14 | -2.7% | -11.9% | -5.5% | 6.0× | 0.70 | 1.3% (t=0.3) | +0.16 (p=0.385) | 0.30 | 1 |
+| 7 | [SAC](../submissions/sac/) | rl | -1.16 ± 0.02 | -3.9% | -17.1% | -7.1% | 55.4× | 1.02 | 1.9% (t=0.5) | +0.14 (p=0.268) | 0.30 | 3 |
+| 8 | [1/N monthly rebalance](../submissions/equal-weight-monthly/) | baseline | -1.31 | -4.3% | -18.5% | -7.4% | 4.8× | 1.01 | 0.0% (t=0.0) | +0.00 (p=0.473) | 0.28 | 1 |
+| 9 | **1/N buy and hold** ◆ | baseline | -1.31 | -4.2% | -18.3% | -7.3% | 4.7× | 1.00 | 0.0% | – | 0.28 | – |
+| 10 | [PPO](../submissions/ppo/) | rl | -1.39 ± 0.12 | -4.1% | -17.8% | -6.8% | 27.4× | 0.91 | -1.2% (t=-0.9) | -0.09 (p=0.847) | 0.26 | 3 |
+| 11 | [A2C](../submissions/a2c/) | rl | -1.39 ± 0.11 | -4.2% | -18.2% | -6.7% | 17.4× | 0.94 | -1.2% (t=-0.6) | -0.09 (p=0.812) | 0.26 | 3 |
+| 12 | [LSTM forecast](../submissions/lstm-forecast/) | forecast | -1.76 ± 0.54 | -6.9% | -28.3% | -9.7% | 47.9× | 1.20 | -9.2% (t=-0.8) | -0.49 (p=0.924) | 0.21 | 3 |
 | 13 | [Cash](../submissions/cash/) | baseline | – | 0.0% | 0.0% | 0.0% | 0.0× | 0.00 | 0.0% | – | – | 1 |
 
 ### US multi-asset allocation (published 2026-10-16) — `us-multi-asset`
 
-2026-10-19 to 2026-12-02 (32 sessions) · fee 0.05% per side · SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, VNQ
+2026-10-19 to 2026-12-31 (52 sessions) · fee 0.05% per side · SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, VNQ
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **1/N buy and hold** ◆ | benchmark | -1.08 | -2.4% | -17.7% | -7.3% | – | – | – | – | – | – |
-| 2 | [PPO (tuned)](../submissions/ppo-tuned/) | rl | -1.12 ± 0.11 | -2.3% | -17.0% | -6.8% | 33.4× | 0.93 | -0.6% (t=-0.3) | -0.04 (p=0.617) | 0.04 | 3 |
-| 3 | [SAC (tuned)](../submissions/sac-tuned/) | rl | -1.22 ± 0.10 | -2.5% | -18.0% | -6.7% | 30.6× | 0.91 | -2.0% (t=-1.1) | -0.13 (p=0.921) | 0.03 | 3 |
+| 1 | **1/N buy and hold** ◆ | benchmark | -1.37 | -4.3% | -19.3% | -7.3% | – | – | – | – | – | – |
+| 2 | [PPO (tuned)](../submissions/ppo-tuned/) | rl | -1.38 ± 0.09 | -4.0% | -18.1% | -6.8% | 29.2× | 0.93 | -0.1% (t=-0.1) | -0.01 (p=0.514) | 0.02 | 3 |
+| 3 | [SAC (tuned)](../submissions/sac-tuned/) | rl | -1.52 ± 0.16 | -4.3% | -19.3% | -6.7% | 27.2× | 0.91 | -2.0% (t=-1.3) | -0.14 (p=0.989) | 0.02 | 3 |
 
 ### US multi-asset allocation (published 2026-11-02) — `us-multi-asset`
 
-2026-11-03 to 2026-12-02 (21 sessions) · fee 0.05% per side · SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, VNQ
+2026-11-03 to 2026-12-31 (41 sessions) · fee 0.05% per side · SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, VNQ
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Decision Transformer](../submissions/decision-transformer/) | rl | -0.96 ± 0.24 | -1.4% | -15.4% | -5.5% | 20.2× | 0.77 | 1.6% (t=0.1) | +0.11 (p=0.376) | 0.08 | 3 |
-| 2 | [IQL](../submissions/iql/) | rl | -1.05 ± 0.05 | -1.8% | -19.8% | -6.9% | 23.2× | 0.95 | 1.2% (t=0.3) | +0.07 (p=0.425) | 0.07 | 3 |
-| 3 | [Behaviour cloning](../submissions/bc/) | rl | -1.09 ± 0.20 | -1.6% | -17.8% | -5.9% | 29.5× | 0.83 | 0.4% (t=0.5) | +0.03 (p=0.470) | 0.07 | 3 |
-| 4 | **1/N buy and hold** ◆ | benchmark | -1.11 | -2.0% | -21.8% | -7.4% | – | – | – | – | – | – |
-| 5 | [CVaR-PPO](../submissions/cvar-ppo/) | rl | -1.20 ± 0.05 | -1.9% | -20.8% | -6.7% | 37.6× | 0.89 | -1.6% (t=-0.8) | -0.09 (p=0.841) | 0.07 | 3 |
-| 6 | [CQL](../submissions/cql/) | rl | -1.22 ± 0.19 | -2.5% | -26.0% | -8.0% | 22.3× | 1.12 | -2.3% (t=-0.3) | -0.10 (p=0.601) | 0.07 | 3 |
+| 1 | [Decision Transformer](../submissions/decision-transformer/) | rl | -1.17 ± 0.28 | -2.6% | -15.0% | -5.5% | 13.7× | 0.78 | 2.4% (t=0.4) | +0.20 (p=0.270) | 0.05 | 3 |
+| 2 | [CQL](../submissions/cql/) | rl | -1.31 ± 0.14 | -4.1% | -22.6% | -8.0% | 14.7× | 1.11 | 1.7% (t=0.2) | +0.10 (p=0.349) | 0.05 | 3 |
+| 3 | [IQL](../submissions/iql/) | rl | -1.40 ± 0.12 | -3.7% | -20.5% | -6.9% | 15.7× | 0.95 | 0.2% (t=0.1) | +0.01 (p=0.492) | 0.04 | 3 |
+| 4 | **1/N buy and hold** ◆ | benchmark | -1.41 | -3.9% | -21.7% | -7.4% | – | – | – | – | – | – |
+| 5 | [CVaR-PPO](../submissions/cvar-ppo/) | rl | -1.44 ± 0.01 | -3.5% | -19.9% | -6.7% | 29.5× | 0.89 | -0.4% (t=-0.3) | -0.03 (p=0.681) | 0.04 | 3 |
+| 6 | [Behaviour cloning](../submissions/bc/) | rl | -1.45 ± 0.19 | -3.3% | -18.6% | -5.9% | 22.6× | 0.83 | -0.6% (t=0.2) | -0.04 (p=0.572) | 0.04 | 3 |
+
+### US multi-asset allocation (published 2026-12-23) — `us-multi-asset`
+
+2026-12-24 to 2026-12-31 (5 sessions) · fee 0.05% per side · SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, VNQ
+
+*Fewer than 20 sessions: ranked by return; annualised, regression and inferential statistics are not shown yet.*
+
+| # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [Breadth Budget](../submissions/breadth-budget/) | other | – | -1.5% | – | -1.7% | – | – | – | – | – | 1 |
+| 2 | **1/N buy and hold** ◆ | benchmark | – | -1.9% | – | -2.1% | – | – | – | – | – | – |
+
+### US multi-asset allocation (published 2026-12-30) — `us-multi-asset`
+
+2026-12-31 to 2026-12-31 (1 sessions) · fee 0.05% per side · SPY, QQQ, IWM, EFA, EEM, TLT, IEF, LQD, GLD, VNQ
+
+*Fewer than 20 sessions: ranked by return; annualised, regression and inferential statistics are not shown yet.*
+
+| # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [Window Utility](../submissions/crra-window/) | other | – | -0.6% | – | -0.6% | – | – | – | – | – | 1 |
+| 2 | **1/N buy and hold** ◆ | benchmark | – | -0.6% | – | -0.6% | – | – | – | – | – | – |
 
 ### US sector rotation (published 2026-10-14) — `us-sectors`
 
-2026-10-15 to 2026-12-02 (34 sessions) · fee 0.05% per side · XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY
+2026-10-15 to 2026-12-31 (54 sessions) · fee 0.05% per side · XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [Inverse volatility](../submissions/inverse-volatility/) | baseline | 1.04 | 2.3% | 18.0% | -7.0% | 9.2× | 1.00 | 5.6% (t=1.4) | +0.32 (p=0.084) | 0.65 | 1 |
-| 2 | [DDPG](../submissions/ddpg/) | rl | 0.86 ± 0.61 | 2.2% | 18.3% | -8.6% | 165.4× | 1.02 | 5.6% (t=0.2) | +0.23 (p=0.367) | 0.64 | 3 |
-| 3 | **1/N buy and hold** ◆ | baseline | 0.72 | 1.5% | 11.6% | -7.1% | 7.4× | 1.00 | 0.0% | – | 0.60 | – |
-| 4 | [1/N monthly rebalance](../submissions/equal-weight-monthly/) | baseline | 0.69 | 1.4% | 10.9% | -7.2% | 7.8× | 1.01 | -0.7% (t=-1.1) | -0.04 (p=0.856) | 0.60 | 1 |
-| 5 | [PPO](../submissions/ppo/) | rl | 0.65 ± 0.25 | 1.2% | 9.2% | -6.4% | 30.5× | 0.89 | -1.1% (t=-0.2) | -0.08 (p=0.661) | 0.59 | 3 |
-| 6 | [A2C](../submissions/a2c/) | rl | 0.63 ± 0.14 | 1.2% | 9.1% | -6.5% | 15.7× | 0.91 | -1.4% (t=-0.4) | -0.09 (p=0.766) | 0.59 | 3 |
-| 7 | [SAC](../submissions/sac/) | rl | 0.56 ± 1.14 | 1.4% | 12.4% | -6.3% | 109.0× | 0.90 | 0.4% (t=-0.3) | +0.01 (p=0.508) | 0.60 | 3 |
-| 8 | [Minimum variance](../submissions/minimum-variance/) | baseline | 0.10 | 0.1% | 0.4% | -6.2% | 8.8× | 0.86 | -9.1% (t=-0.9) | -0.62 (p=0.821) | 0.51 | 1 |
-| 9 | [TD3](../submissions/td3/) | rl | -0.08 ± 0.14 | -0.4% | -2.8% | -7.2% | 109.1× | 0.89 | -12.4% (t=-0.7) | -0.81 (p=0.804) | 0.49 | 3 |
-| 10 | [LSTM forecast](../submissions/lstm-forecast/) | forecast | -0.29 ± 0.93 | -1.2% | -7.6% | -8.6% | 77.3× | 1.05 | -20.2% (t=-0.8) | -1.10 (p=0.879) | 0.45 | 3 |
-| 11 | [Trend following (200d SMA)](../submissions/trend-following/) | baseline | -0.39 | -0.8% | -6.0% | -6.1% | 6.8× | 0.78 | -15.0% (t=-2.8) | -1.11 (p=0.942) | 0.44 | 1 |
-| 12 | [Momentum (top 3)](../submissions/momentum/) | baseline | -1.75 | -5.4% | -33.8% | -12.3% | 12.8× | 1.06 | -52.1% (t=-1.7) | -2.48 (p=0.940) | 0.25 | 1 |
+| 1 | [DDPG](../submissions/ddpg/) | rl | 0.17 ± 0.59 | 0.4% | 2.3% | -8.6% | 154.9× | 1.00 | 8.3% (t=0.5) | +0.49 (p=0.213) | 0.54 | 3 |
+| 2 | [Inverse volatility](../submissions/inverse-volatility/) | baseline | -0.11 | -0.7% | -3.2% | -8.0% | 5.8× | 0.99 | 2.8% (t=0.9) | +0.17 (p=0.186) | 0.48 | 1 |
+| 3 | [SAC](../submissions/sac/) | rl | -0.17 ± 0.67 | -0.7% | -2.8% | -6.9% | 110.6× | 0.88 | 2.2% (t=0.0) | +0.15 (p=0.348) | 0.48 | 3 |
+| 4 | **1/N buy and hold** ◆ | baseline | -0.28 | -1.3% | -5.9% | -8.2% | 4.7× | 1.00 | 0.0% | – | 0.45 | – |
+| 5 | [1/N monthly rebalance](../submissions/equal-weight-monthly/) | baseline | -0.28 | -1.3% | -6.0% | -8.3% | 4.9× | 1.01 | -0.0% (t=-0.0) | -0.00 (p=0.494) | 0.45 | 1 |
+| 6 | [PPO](../submissions/ppo/) | rl | -0.32 ± 0.18 | -1.3% | -5.8% | -7.4% | 26.8× | 0.90 | -0.7% (t=-0.1) | -0.04 (p=0.668) | 0.44 | 3 |
+| 7 | [A2C](../submissions/a2c/) | rl | -0.33 ± 0.07 | -1.3% | -5.9% | -7.5% | 13.1× | 0.91 | -0.7% (t=-0.3) | -0.05 (p=0.710) | 0.44 | 3 |
+| 8 | [LSTM forecast](../submissions/lstm-forecast/) | forecast | -0.45 ± 0.56 | -2.2% | -9.6% | -9.0% | 77.8× | 1.02 | -4.0% (t=0.0) | -0.21 (p=0.651) | 0.41 | 3 |
+| 9 | [Minimum variance](../submissions/minimum-variance/) | baseline | -0.68 | -2.4% | -10.8% | -8.4% | 5.6× | 0.88 | -6.1% (t=-0.8) | -0.39 (p=0.804) | 0.38 | 1 |
+| 10 | [TD3](../submissions/td3/) | rl | -0.94 ± 0.68 | -3.3% | -14.4% | -8.5% | 111.9× | 0.87 | -10.4% (t=-0.8) | -0.68 (p=0.885) | 0.33 | 3 |
+| 11 | [Trend following (200d SMA)](../submissions/trend-following/) | baseline | -0.99 | -2.7% | -12.2% | -6.5% | 4.3× | 0.72 | -8.9% (t=-1.4) | -0.71 (p=0.910) | 0.32 | 1 |
+| 12 | [Momentum (top 3)](../submissions/momentum/) | baseline | -1.46 | -7.2% | -29.4% | -15.1% | 8.0× | 1.15 | -26.9% (t=-1.2) | -1.18 (p=0.874) | 0.25 | 1 |
 | 13 | [Cash](../submissions/cash/) | baseline | – | 0.0% | 0.0% | 0.0% | 0.0× | 0.00 | 0.0% | – | – | 1 |
 
 ### US sector rotation (published 2026-10-16) — `us-sectors`
 
-2026-10-19 to 2026-12-02 (32 sessions) · fee 0.05% per side · XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY
+2026-10-19 to 2026-12-31 (52 sessions) · fee 0.05% per side · XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **1/N buy and hold** ◆ | benchmark | 0.58 | 1.1% | 9.2% | -7.1% | – | – | – | – | – | – |
-| 2 | [SAC (tuned)](../submissions/sac-tuned/) | rl | 0.57 ± 0.17 | 1.0% | 8.1% | -6.5% | 25.1× | 0.91 | -0.3% (t=-0.1) | -0.02 (p=0.581) | 0.11 | 3 |
-| 3 | [PPO (tuned)](../submissions/ppo-tuned/) | rl | 0.45 ± 0.05 | 0.8% | 6.1% | -6.5% | 34.6× | 0.91 | -2.1% (t=-0.8) | -0.13 (p=0.841) | 0.10 | 3 |
+| 1 | [SAC (tuned)](../submissions/sac-tuned/) | rl | -0.36 ± 0.07 | -1.4% | -6.5% | -7.3% | 21.1× | 0.91 | 0.5% (t=0.4) | +0.03 (p=0.352) | 0.05 | 3 |
+| 2 | **1/N buy and hold** ◆ | benchmark | -0.39 | -1.7% | -7.8% | -8.2% | – | – | – | – | – | – |
+| 3 | [PPO (tuned)](../submissions/ppo-tuned/) | rl | -0.44 ± 0.03 | -1.6% | -7.6% | -7.5% | 29.8× | 0.91 | -0.7% (t=-0.3) | -0.04 (p=0.676) | 0.05 | 3 |
 
 ### US sector rotation (published 2026-11-02) — `us-sectors`
 
-2026-11-03 to 2026-12-02 (21 sessions) · fee 0.05% per side · XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY
+2026-11-03 to 2026-12-31 (41 sessions) · fee 0.05% per side · XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | [IQL](../submissions/iql/) | rl | -0.15 ± 0.49 | -0.4% | -4.5% | -5.9% | 31.9× | 0.83 | 4.0% (t=0.3) | +0.23 (p=0.263) | 0.11 | 3 |
-| 2 | [CVaR-PPO](../submissions/cvar-ppo/) | rl | -0.28 ± 0.10 | -0.6% | -6.7% | -6.4% | 36.1× | 0.89 | 2.6% (t=0.7) | +0.14 (p=0.194) | 0.11 | 3 |
-| 3 | [CQL](../submissions/cql/) | rl | -0.37 ± 0.80 | -0.8% | -8.7% | -5.0% | 26.7× | 0.77 | -1.4% (t=-0.0) | -0.05 (p=0.543) | 0.10 | 3 |
-| 4 | [Behaviour cloning](../submissions/bc/) | rl | -0.39 ± 0.19 | -0.8% | -8.7% | -6.3% | 32.6× | 0.86 | 0.1% (t=0.1) | +0.01 (p=0.491) | 0.10 | 3 |
-| 5 | **1/N buy and hold** ◆ | benchmark | -0.41 | -0.9% | -10.4% | -7.2% | – | – | – | – | – | – |
-| 6 | [Decision Transformer](../submissions/decision-transformer/) | rl | -1.07 ± 1.29 | -0.3% | -3.0% | -2.4% | 11.8× | 0.33 | 0.2% (t=-0.3) | +0.02 (p=0.480) | 0.10 | 3 |
+| 1 | [IQL](../submissions/iql/) | rl | -1.06 ± 0.12 | -3.0% | -16.8% | -7.3% | 24.0× | 0.85 | 0.4% (t=-0.0) | +0.03 (p=0.451) | 0.05 | 3 |
+| 2 | [CVaR-PPO](../submissions/cvar-ppo/) | rl | -1.08 ± 0.06 | -3.1% | -17.7% | -7.3% | 30.7× | 0.89 | 0.5% (t=0.2) | +0.03 (p=0.402) | 0.05 | 3 |
+| 3 | **1/N buy and hold** ◆ | benchmark | -1.11 | -3.6% | -20.1% | -8.3% | – | – | – | – | – | – |
+| 4 | [Behaviour cloning](../submissions/bc/) | rl | -1.28 ± 0.10 | -3.7% | -20.7% | -7.7% | 24.4× | 0.89 | -3.3% (t=-0.5) | -0.19 (p=0.756) | 0.04 | 3 |
+| 5 | [CQL](../submissions/cql/) | rl | -1.34 ± 0.42 | -3.6% | -19.8% | -6.4% | 16.9× | 0.74 | -5.7% (t=-0.4) | -0.30 (p=0.637) | 0.04 | 3 |
+| 6 | [Decision Transformer](../submissions/decision-transformer/) | rl | -1.49 ± 0.72 | -1.3% | -7.4% | -3.1% | 8.1× | 0.35 | -0.2% (t=-0.4) | -0.02 (p=0.540) | 0.05 | 3 |
+
+### US sector rotation (published 2026-12-23) — `us-sectors`
+
+2026-12-24 to 2026-12-31 (5 sessions) · fee 0.05% per side · XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY
+
+*Fewer than 20 sessions: ranked by return; annualised, regression and inferential statistics are not shown yet.*
+
+| # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | [Breadth Budget](../submissions/breadth-budget/) | other | – | -0.8% | – | -1.5% | – | – | – | – | – | 1 |
+| 2 | **1/N buy and hold** ◆ | benchmark | – | -1.2% | – | -1.7% | – | – | – | – | – | – |
 
 ## Ledger track: decisions committed before each open
 
@@ -251,39 +284,39 @@ Each decision is committed to the repository by a scheduled workflow before the 
 
 ### AAPL (TradingAgents paper window) (decisions from 2026-10-23) — `us-aapl`
 
-2026-10-26 to 2026-12-02 (27 sessions) · fee 0.05% per side · AAPL
+2026-10-26 to 2026-12-31 (47 sessions) · fee 0.05% per side · AAPL
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **1/N buy and hold** ◆ | benchmark | 0.87 | 2.1% | 21.1% | -4.9% | – | – | – | – | – | – |
-| 1 | [Ledger canary (1/N)](../submissions/ledger-canary/) | baseline | 0.87 | 2.1% | 21.1% | -4.9% | 9.3× | 1.00 | 0.0% | +0.00 (p=1.000) | 0.61 | 1 |
+| 1 | **1/N buy and hold** ◆ | benchmark | -0.32 | -1.9% | -9.7% | -8.9% | – | – | – | – | – | – |
+| 1 | [Ledger canary (1/N)](../submissions/ledger-canary/) | baseline | -0.32 | -1.9% | -9.7% | -8.9% | 5.4× | 1.00 | 0.0% | +0.00 (p=1.000) | 0.45 | 1 |
 
 ### AAPL (TradingAgents paper window) (decisions from 2026-10-28) — `us-aapl`
 
-2026-10-29 to 2026-12-02 (24 sessions) · fee 0.05% per side · AAPL
+2026-10-29 to 2026-12-31 (44 sessions) · fee 0.05% per side · AAPL
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **1/N buy and hold** ◆ | benchmark | 0.47 | 0.9% | 9.6% | -4.9% | – | – | – | – | – | – |
-| 1 | [TradingAgents](../submissions/tradingagents/) | llm | 0.47 | 0.9% | 9.6% | -4.9% | 10.5× | 1.00 | 0.0% | +0.00 (p=1.000) | 0.56 | 1 |
+| 1 | **1/N buy and hold** ◆ | benchmark | -0.63 | -3.0% | -16.2% | -8.9% | – | – | – | – | – | – |
+| 1 | [TradingAgents](../submissions/tradingagents/) | llm | -0.63 | -3.0% | -16.2% | -8.9% | 5.7× | 1.00 | 0.0% | +0.00 (p=1.000) | 0.40 | 1 |
 
 ### AMZN (TradingAgents paper window) (decisions from 2026-10-28) — `us-amzn`
 
-2026-10-29 to 2026-12-02 (24 sessions) · fee 0.05% per side · AMZN
+2026-10-29 to 2026-12-31 (44 sessions) · fee 0.05% per side · AMZN
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **1/N buy and hold** ◆ | benchmark | 1.68 | 6.2% | 88.7% | -9.8% | – | – | – | – | – | – |
-| 2 | [TradingAgents](../submissions/tradingagents/) | llm | -2.16 | -8.6% | -60.9% | -14.8% | 73.5× | 0.78 | -142.3% (t=-1.8) | -3.84 (p=0.953) | 0.25 | 1 |
+| 1 | **1/N buy and hold** ◆ | benchmark | 1.62 | 9.3% | 66.3% | -9.8% | – | – | – | – | – | – |
+| 2 | [TradingAgents](../submissions/tradingagents/) | llm | -0.89 | -5.9% | -29.5% | -14.8% | 40.1× | 0.82 | -76.0% (t=-1.6) | -2.50 (p=0.950) | 0.36 | 1 |
 
 ### GOOGL (TradingAgents paper window) (decisions from 2026-10-28) — `us-googl`
 
-2026-10-29 to 2026-12-02 (24 sessions) · fee 0.05% per side · GOOGL
+2026-10-29 to 2026-12-31 (44 sessions) · fee 0.05% per side · GOOGL
 
 | # | Strategy | Kind | Sharpe | Return | CAGR | Max DD | Turnover/yr | Beta | Alpha (t) | ΔSharpe vs 1/N | DSR | Seeds |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **1/N buy and hold** ◆ | benchmark | 0.59 | 1.6% | 18.2% | -11.2% | – | – | – | – | – | – |
-| 2 | [TradingAgents](../submissions/tradingagents/) | llm | -0.99 | -1.5% | -15.1% | -3.1% | 42.0× | 0.11 | -18.1% (t=-0.5) | -1.57 (p=0.674) | 0.39 | 1 |
+| 1 | **1/N buy and hold** ◆ | benchmark | -0.11 | -1.9% | -10.6% | -12.4% | – | – | – | – | – | – |
+| 2 | [TradingAgents](../submissions/tradingagents/) | llm | -0.74 | -1.5% | -8.5% | -3.1% | 22.9× | 0.08 | -8.0% (t=-0.4) | -0.63 (p=0.575) | 0.38 | 1 |
 
 ◆ marks the 1/N buy-and-hold benchmark (equal weights at the start of the period, never rebalanced); every ΔSharpe is measured against it over the same sessions.
 
